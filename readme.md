@@ -139,11 +139,11 @@ pnpm test:integration:promotion
 
 Run `node wikipedia/cli/index.js <command> [options]` to build FootballData-format JSON directly from Wikipedia tables.
 
-| Command    | Purpose                                                                                                             | Default output                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `build`    | Legacy/historical promotion-relegation scraper for classic Football League season pages, mainly Tier 1 and Tier 2.  | `data-output/wiki_promotion_relegations_by_season.json`  |
-| `overview` | Primary maintained parser. Reads overview pages (e.g. “2015–16 in English football”) and captures all listed tiers. | `data-output/wiki_overview_tables_by_season.json`        |
-| `combined` | Legacy bridge command: run `build` first, then backfill missing seasons with `overview`.                            | Both files above, reusing the same `--output` directory. |
+| Command       | Purpose                                                                                                             | Default output                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `build`       | Legacy/historical promotion-relegation scraper for classic Football League season pages, mainly Tier 1 and Tier 2.  | `data-output/wiki_promotion_relegations_by_season.json` |
+| `overview`    | Primary maintained parser. Reads overview pages (e.g. “2015–16 in English football”) and captures all listed tiers. | `data-output/wiki_overview_tables_by_season.json`       |
+| `lower-tiers` | Supplement the overview dataset with configured lower-tier competition pages.                                       | `data-output/wiki_overview_tables_by_season.json`       |
 
 Common flags across commands:
 
@@ -157,7 +157,7 @@ Common flags across commands:
 | `--ignore-war-years`         | `false`         | Skip WWI/WWII suspension years entirely.                           |
 | `--include-war-placeholders` | `false`         | Emit metadata-only wartime placeholder seasons in overview output. |
 
-Each run saves season-by-season progress immediately, so reruns are fast. The `combined` command exists for legacy mixed-source rebuilds, but the checked-in maintained path is now `overview`.
+Each run saves season-by-season progress immediately, so reruns are fast. The checked-in maintained path is `overview`. Use `pnpm -s wiki:build:combined` separately to generate the merged JSON dataset from the overview output.
 
 > Tip: for the checked-in overview dataset we now run `overview` across the full supported range. Keep `build` around for legacy comparisons, targeted fixture repair, and classic-season parser regressions.
 
