@@ -2338,6 +2338,55 @@ describe('verify-club-continuity CLI', () => {
 });
 
 describe('analyzeClubContinuity', () => {
+  test('checks actual tables rather than cached observations, including missing season records', () => {
+    const dataset = {
+      seasons: {
+        1950: { tier1: { table: [{ team: 'Arsenal' }] } },
+        1951: { tier2: { divisions: [{ table: [{ team: 'Arsenal' }] }] } },
+        1953: { tier1: { table: [{ team: 'Another Club' }] } },
+        1954: { tier1: { table: [] } },
+        1955: { tier1: { table: [{ team: 'Arsenal' }] } },
+      },
+    };
+    const clubMetadata = {
+      clubs: {
+        arsenal: {
+          canonicalName: 'Arsenal',
+          derived: { seasonsSeen: [1950, 1951, 1952, 1953, 1954, 1955] },
+          history: {
+            trackedMembership: [{ fromSeason: 1950, toSeason: null }],
+            absenceExplanations: [{ fromSeason: 1953, reason: 'dissolved' }],
+          },
+        },
+      },
+    };
+
+    expect(analyzeClubContinuity(dataset, clubMetadata)).toEqual([
+      expect.objectContaining({ clubKey: 'arsenal', missingSeasons: [1952] }),
+      expect.objectContaining({ clubKey: 'arsenal', missingSeasons: [1954] }),
+    ]);
+  });
+
+  test('skips absent wartime seasons and resolves historical aliases', () => {
+    const dataset = {
+      seasons: {
+        1913: { tier2: { table: [{ team: 'Woolwich Arsenal' }] } },
+        1914: { tier2: { table: [{ team: 'Arsenal' }] } },
+        1919: { tier1: { table: [{ team: 'Arsenal' }] } },
+      },
+    };
+    const clubMetadata = {
+      clubs: {
+        arsenal: {
+          canonicalName: 'Arsenal',
+          history: { trackedMembership: [{ fromSeason: 1913, toSeason: null }] },
+        },
+      },
+    };
+
+    expect(analyzeClubContinuity(dataset, clubMetadata)).toEqual([]);
+  });
+
   test('reports missing expected seasons outside official pauses and explanations', () => {
     const dataset = {
       seasons: {

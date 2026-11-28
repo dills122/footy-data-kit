@@ -5,9 +5,17 @@ import { Command } from 'commander';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isWikipediaWarSuspensionYear } from '../config.js';
 import { loadFootballData } from './generate-output-files.ts';
 import { CLUB_LINEAGE_AUDIT_RULES } from './club-identity-config.js';
-import { isHistoricalPlaceholderSeason, parseSeasonNumber, sortSeasonKeys } from './season-rules.ts';
+import { resolveClubKey } from './generate-club-metadata-seed.js';
+import {
+  getTierKeys,
+  getTierTable,
+  isHistoricalPlaceholderSeason,
+  parseSeasonNumber,
+  sortSeasonKeys,
+} from './season-rules.ts';
 import { addWikipediaStatusReasonSuggestions } from './suggest-club-status-reasons.js';
 
 const DEFAULT_DATASET_FILE = './data-output/all-seasons.json';
@@ -293,11 +301,11 @@ export function analyzeHistoricalStatusReasons(clubMetadata) {
 function analyzeClubContinuityForRecord({
   clubKey,
   club,
-  availableSeasons,
+  observedSeasons,
+  earliestSeason,
   latestSeason,
   officialPausedSeasons,
 }) {
-  const observedSeasons = new Set(club?.derived?.seasonsSeen || []);
   const memberships = Array.isArray(club?.history?.trackedMembership)
     ? club.history.trackedMembership
     : [];
@@ -312,8 +320,11 @@ function analyzeClubContinuityForRecord({
     if (fromSeason == null || toSeason == null || toSeason < fromSeason) continue;
 
     const missingSeasons = [];
-    for (const season of availableSeasons) {
-      if (season < fromSeason || season > toSeason) continue;
+    for (
+      let season = Math.max(fromSeason, earliestSeason);
+      season <= Math.min(toSeason, latestSeason);
+      season += 1
+    ) {
       if (observedSeasons.has(season)) continue;
       if (officialPausedSeasons.has(season)) continue;
       if (seasonIsCoveredByAbsenceExplanation(season, absenceExplanations)) continue;
@@ -335,8 +346,27 @@ function analyzeClubContinuityForRecord({
 export function analyzeClubContinuity(dataset, clubMetadata) {
   const clubs = clubMetadata?.clubs || {};
   const availableSeasons = getSeasonNumbers(dataset);
-  const latestSeason = availableSeasons[availableSeasons.length - 1] ?? null;
+  if (!availableSeasons.length) return [];
+  const earliestSeason = availableSeasons[0];
+  const latestSeason = availableSeasons[availableSeasons.length - 1];
   const officialPausedSeasons = getOfficialPausedSeasons(dataset);
+  const observedByClub = new Map();
+  for (let season = earliestSeason; season <= latestSeason; season += 1) {
+    const record = dataset.seasons[String(season)];
+    if (!record && isWikipediaWarSuspensionYear(season)) officialPausedSeasons.add(season);
+  }
+  for (const [seasonKey, record] of Object.entries(dataset.seasons)) {
+    const season = parseSeasonNumber(seasonKey);
+    if (season == null) continue;
+    for (const tierKey of getTierKeys(record)) {
+      for (const row of getTierTable(record[tierKey])) {
+        if (typeof row?.team !== 'string' || !row.team.trim()) continue;
+        const { clubKey } = resolveClubKey(row.team.trim(), season);
+        if (!observedByClub.has(clubKey)) observedByClub.set(clubKey, new Set());
+        observedByClub.get(clubKey).add(season);
+      }
+    }
+  }
   const issues = [];
 
   for (const [clubKey, club] of Object.entries(clubs)) {
@@ -345,7 +375,8 @@ export function analyzeClubContinuity(dataset, clubMetadata) {
       ...analyzeClubContinuityForRecord({
         clubKey,
         club,
-        availableSeasons,
+        observedSeasons: observedByClub.get(clubKey) || new Set(),
+        earliestSeason,
         latestSeason,
         officialPausedSeasons,
       })
