@@ -1,7 +1,27 @@
+import type { CheerioAPI } from 'cheerio';
+import type { LeagueTableEntry } from '../models/output-file.ts';
+import type { WikipediaOverviewParsedTable } from '../models/wikipedia.ts';
 import { inferEnglishLeagueTier, WIKIPEDIA_OVERVIEW_CONFIG } from '../config.js';
 import { extractLegendForTable, parseLeagueTableRows } from './league-table-parser.js';
 
-export function shouldTreatAsTopFlight(title, context = {}) {
+type Selection = ReturnType<CheerioAPI>;
+type Label = string | null | undefined;
+type HeadingContext = { hasPremierLeagueHeading?: boolean };
+type HeadingOptions = { sectionHeadingIds?: readonly string[] };
+type LeagueFallback = { leagueTitle?: Label; leagueId?: Label };
+type OverviewTableLabel = { title?: Label; id?: Label };
+type OutcomeFlag =
+  'wasPromoted' | 'wasRelegated' | 'isExpansionTeam' | 'wasReElected' | 'wasReprieved';
+type OutcomeRow = Partial<Pick<LeagueTableEntry, 'team' | OutcomeFlag>>;
+type TableCandidate = OverviewTableLabel & {
+  season?: number | string | null;
+  isTopFlight?: boolean;
+  rows?: (OutcomeRow | null | undefined)[] | null;
+};
+type TableSlot = TableCandidate | null | undefined;
+type MajorTierIndexes = { topFlightIndex: number | null; secondTierIndex: number | null };
+
+export function shouldTreatAsTopFlight(title: Label, context: HeadingContext = {}): boolean {
   const normalized = String(title || '').toLowerCase();
   if (WIKIPEDIA_OVERVIEW_CONFIG.topFlightKeywords.some((keyword) => normalized.includes(keyword))) {
     return true;
@@ -13,7 +33,10 @@ export function shouldTreatAsTopFlight(title, context = {}) {
   return false;
 }
 
-export function findLeagueSectionHeading($, options = {}) {
+export function findLeagueSectionHeading(
+  $: CheerioAPI,
+  options: HeadingOptions = {}
+): Selection | null {
   const idCandidates = options.sectionHeadingIds || WIKIPEDIA_OVERVIEW_CONFIG.sectionHeadingIds;
 
   for (const id of idCandidates) {
@@ -21,7 +44,7 @@ export function findLeagueSectionHeading($, options = {}) {
     if (match.length) return match.first();
   }
 
-  let bestHeading = null;
+  let bestHeading: Selection | null = null;
   let bestScore = -Infinity;
 
   $('h2').each((_, el) => {
@@ -55,18 +78,18 @@ export function findLeagueSectionHeading($, options = {}) {
   return bestHeading;
 }
 
-export function headingHasLeagueKeyword(title) {
+export function headingHasLeagueKeyword(title: Label): boolean {
   const normalized = String(title || '').toLowerCase();
   return WIKIPEDIA_OVERVIEW_CONFIG.leagueKeywords.some((keyword) => normalized.includes(keyword));
 }
 
-export function isGenericLeagueHeading(title) {
+export function isGenericLeagueHeading(title: Label): boolean {
   if (!title) return false;
   const normalized = String(title).replace(/\s+/g, ' ').trim().toLowerCase();
   return WIKIPEDIA_OVERVIEW_CONFIG.genericLeagueHeadings.includes(normalized);
 }
 
-export function isExcludedOverviewCompetitionLabel(...labels) {
+export function isExcludedOverviewCompetitionLabel(...labels: Label[]): boolean {
   const combined = labels
     .map((label) =>
       String(label || '')
@@ -83,12 +106,13 @@ export function isExcludedOverviewCompetitionLabel(...labels) {
   );
 }
 
-export function getHeadingLevel($el) {
+export function getHeadingLevel($el: Selection | null | undefined): number | null {
   if (!$el || !$el.length) return null;
-  const tagName = String($el.get(0)?.tagName || '').toLowerCase();
+  const node = $el.get(0);
+  const tagName = String((node && 'tagName' in node && node.tagName) || '').toLowerCase();
   const tagMatch = tagName.match(/^h([2-5])$/);
   if (tagMatch) {
-    const level = Number.parseInt(tagMatch[1], 10);
+    const level = Number.parseInt(tagMatch[1] ?? '', 10);
     return Number.isFinite(level) ? level : null;
   }
   const classes = String($el.attr('class') || '');
@@ -100,13 +124,13 @@ export function getHeadingLevel($el) {
     }
   }
   if (!match) return null;
-  const level = Number.parseInt(match[1], 10);
+  const level = Number.parseInt(match[1] ?? '', 10);
   return Number.isFinite(level) ? level : null;
 }
 
-export function skipSection($, headingEl, level) {
+export function skipSection($: CheerioAPI, headingEl: Selection, level: number): Selection {
   if (!headingEl || !headingEl.length) return headingEl;
-  let cursor = headingEl.next();
+  let cursor: Selection = headingEl.next();
 
   while (cursor.length) {
     const cursorLevel = getHeadingLevel(cursor);
@@ -124,11 +148,11 @@ export function skipSection($, headingEl, level) {
 }
 
 export function parseOverviewTablesForHeading(
-  $,
-  headingWrapper,
-  { leagueTitle, leagueId } = {},
-  context = {}
-) {
+  $: CheerioAPI,
+  headingWrapper: Selection,
+  { leagueTitle, leagueId }: LeagueFallback = {},
+  context: HeadingContext = {}
+): WikipediaOverviewParsedTable[] {
   const level = getHeadingLevel(headingWrapper);
   if (!level) return [];
 
@@ -154,9 +178,9 @@ export function parseOverviewTablesForHeading(
   }
 
   const suppressPromotionFlags = shouldTreatAsTopFlight(tableTitle, context);
-  const tables = [];
-  const nestedEntries = [];
-  let searchNode = searchRoot
+  const tables: { element: Selection; legend: ReturnType<typeof extractLegendForTable> }[] = [];
+  const nestedEntries: WikipediaOverviewParsedTable[] = [];
+  let searchNode: Selection = searchRoot
     ? headingContainer.length
       ? headingContainer.next()
       : headingEl.next()
@@ -205,7 +229,7 @@ export function parseOverviewTablesForHeading(
     searchNode = searchNode.next();
   }
 
-  const overviewEntries = [];
+  const overviewEntries: WikipediaOverviewParsedTable[] = [];
   overviewEntries.push(...nestedEntries);
   tables.forEach((table, index) => {
     const rows = parseLeagueTableRows($, table.element, {
@@ -225,11 +249,14 @@ export function parseOverviewTablesForHeading(
   return overviewEntries;
 }
 
-export function inferOverviewTierNumber(table, seasonNumber) {
+export function inferOverviewTierNumber(
+  table: OverviewTableLabel | null | undefined,
+  seasonNumber?: number | null
+) {
   return inferEnglishLeagueTier(`${table?.title || ''} ${table?.id || ''}`, seasonNumber);
 }
 
-export function deriveMajorTierIndexes(tables) {
+export function deriveMajorTierIndexes(tables: TableSlot[]): MajorTierIndexes {
   if (!Array.isArray(tables) || !tables.length) {
     return { topFlightIndex: null, secondTierIndex: null };
   }
@@ -258,7 +285,7 @@ export function deriveMajorTierIndexes(tables) {
     topFlightIndex = tables.length ? 0 : -1;
   }
 
-  const isSecondTierTitle = (table) => {
+  const isSecondTierTitle = (table: TableSlot) => {
     const title = table?.title;
     const normalized = String(title || '').toLowerCase();
     if (!normalized) return false;
@@ -296,12 +323,16 @@ export function deriveMajorTierIndexes(tables) {
   };
 }
 
-export function collectOutcomeTeams(tables, flag, options = {}) {
+export function collectOutcomeTeams(
+  tables: TableSlot[],
+  flag: OutcomeFlag,
+  options: { includeIndexes?: number[] } = {}
+): string[] {
   const indexes = Array.isArray(options?.includeIndexes)
     ? options.includeIndexes.filter((index) => Number.isInteger(index) && index >= 0)
     : [];
   const allowedIndexes = indexes.length ? new Set(indexes) : null;
-  const teams = new Set();
+  const teams = new Set<string>();
 
   tables.forEach((table, index) => {
     if (allowedIndexes && !allowedIndexes.has(index)) return;

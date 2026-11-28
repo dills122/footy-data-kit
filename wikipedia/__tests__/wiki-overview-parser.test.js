@@ -3,12 +3,13 @@ import {
   collectOutcomeTeams,
   deriveMajorTierIndexes,
   findLeagueSectionHeading,
+  getHeadingLevel,
   headingHasLeagueKeyword,
   inferOverviewTierNumber,
   isExcludedOverviewCompetitionLabel,
   isGenericLeagueHeading,
   parseOverviewTablesForHeading,
-} from '../parser-core/wiki-overview-parser.js';
+} from '../parser-core/wiki-overview-parser.ts';
 
 describe('wiki-overview-parser', () => {
   test('locates league section headings using heuristic scoring', () => {
@@ -158,6 +159,88 @@ describe('wiki-overview-parser', () => {
 
     expect(collectOutcomeTeams(tables, 'wasRelegated')).toEqual(['A', 'C']);
     expect(collectOutcomeTeams(tables, 'wasRelegated', { includeIndexes: [1] })).toEqual(['C']);
+  });
+
+  test('uses heuristic scores when configured heading IDs do not match', () => {
+    const $ = cheerio.load(`
+      <h2>League tables for women</h2>
+      <h2>League season</h2>
+      <h2>League tables for men</h2>
+    `);
+    expect(findLeagueSectionHeading($)?.text()).toBe('League tables for men');
+    expect(findLeagueSectionHeading(cheerio.load('<h2>Honours</h2>'))).toBeNull();
+  });
+
+  test('parses nested section tables with inherited generic titles and stable indexes', () => {
+    const table = (team) => `<table class="wikitable">
+      <tr><th>Pos</th><th>Team</th><th>Pts</th></tr>
+      <tr><td>1</td><th scope="row">${team}</th><td>40</td></tr>
+    </table>`;
+    const $ = cheerio.load(`<section id="root">
+      <h3 id="First_Division">First Division</h3>
+      <section><h4>Final league table</h4><div>${table('A')}${table('B')}</div></section>
+      <section><h4>Southern Football League</h4>${table('Excluded')}</section>
+    </section>`);
+    expect(getHeadingLevel($('#root'))).toBe(3);
+    const entries = parseOverviewTablesForHeading($, $('#root'), undefined, {
+      hasPremierLeagueHeading: true,
+    });
+    expect(
+      entries.map(({ title, id, tableIndex, isTopFlight, rows }) => ({
+        title,
+        id,
+        tableIndex,
+        isTopFlight,
+        teams: rows.map((row) => row.team),
+      }))
+    ).toEqual([
+      {
+        title: 'First Division',
+        id: 'First_Division',
+        tableIndex: 0,
+        isTopFlight: false,
+        teams: ['A'],
+      },
+      {
+        title: 'First Division',
+        id: 'First_Division',
+        tableIndex: 1,
+        isTopFlight: false,
+        teams: ['B'],
+      },
+    ]);
+  });
+
+  test('falls back to the first table and ignores empty second-tier candidates', () => {
+    expect(deriveMajorTierIndexes([])).toEqual({ topFlightIndex: null, secondTierIndex: null });
+    expect(
+      deriveMajorTierIndexes([
+        { title: 'Unknown league', rows: [{}] },
+        { title: 'Second Division', rows: [] },
+        { title: 'Second Division', rows: [{}] },
+      ])
+    ).toEqual({ topFlightIndex: 0, secondTierIndex: 2 });
+  });
+
+  test('deduplicates outcomes in table order and ignores invalid filters and missing rows', () => {
+    const tables = [
+      null,
+      { rows: [null, { team: 'A', wasPromoted: true }, { wasPromoted: true }] },
+      {
+        rows: [
+          { team: 'A', wasPromoted: true },
+          { team: 'B', wasPromoted: true },
+        ],
+      },
+    ];
+    expect(collectOutcomeTeams(tables, 'wasPromoted', { includeIndexes: [-1, 1.5] })).toEqual([
+      'A',
+      'B',
+    ]);
+    expect(collectOutcomeTeams(tables, 'wasPromoted', { includeIndexes: [2, 2] })).toEqual([
+      'A',
+      'B',
+    ]);
   });
 
   test('recognizes league heading keywords', () => {

@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import { isFirstDivision } from '../../shared/utils.js';
 import { findDivisionHeader } from '../parser-core/wiki-division-header-finder.js';
 import { extractLegendForTable, parseLeagueTableRows } from '../parser-core/league-table-parser.js';
-import { getHeadingLevel } from '../parser-core/wiki-overview-parser.js';
+import { getHeadingLevel } from '../parser-core/wiki-overview-parser.ts';
 
 function findTableInSection($, header, section) {
   const heading = header.closest('h2, h3, h4, h5, .mw-heading');

@@ -34,7 +34,7 @@ import {
   isGenericLeagueHeading,
   parseOverviewTablesForHeading,
   skipSection,
-} from '../parser-core/wiki-overview-parser.js';
+} from '../parser-core/wiki-overview-parser.ts';
 
 /**
  * @typedef {import('../models/wikipedia.ts').TierKey} TierKey
