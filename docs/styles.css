@@ -418,7 +418,13 @@ code {
 
 .schema-shell {
   width: min(1120px, calc(100% - 40px));
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
 }
 
 .schema-shell h1,

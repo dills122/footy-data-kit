@@ -3,18 +3,13 @@ import type { LeagueTableEntry, SeasonInfo } from './output-file.ts';
 export type WikipediaDataSourceKey = 'promotion' | 'overview';
 
 export type WikipediaDataSourceId =
-  | 'wikipedia-promotion'
-  | 'wikipedia-overview'
-  | 'wikipedia-combined'
-  | 'club-metadata-seed';
+  'wikipedia-promotion' | 'wikipedia-overview' | 'wikipedia-combined' | 'club-metadata-seed';
 
 export type TierNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type TierKey = `tier${TierNumber}`;
 
 export type WikipediaHistoricalPlaceholderStatus =
-  | 'wartime-special'
-  | 'abandoned-season'
-  | 'regional-bridge-season';
+  'wartime-special' | 'abandoned-season' | 'regional-bridge-season';
 
 export type WikipediaHistoricalSeasonFlags = Readonly<
   Pick<

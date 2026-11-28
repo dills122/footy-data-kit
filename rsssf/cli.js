@@ -208,8 +208,8 @@ program
     const files = Array.isArray(opts.fromFile)
       ? opts.fromFile
       : opts.fromFile
-      ? [opts.fromFile]
-      : [];
+        ? [opts.fromFile]
+        : [];
 
     const rangeSources = [];
     const hasStart = typeof start !== 'undefined';
