@@ -191,7 +191,8 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
     };
 
     let notesIdx = idxOf('notes');
-    if (notesIdx === -1 && headerMap.length > 0) {
+    // Only fall back to an unrecognized outcome column after the points column.
+    if (notesIdx === -1 && idxOf('points') >= 0 && idxOf('points') < headerMap.length - 1) {
       notesIdx = headerMap.length - 1;
     }
 
