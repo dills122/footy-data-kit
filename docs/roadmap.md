@@ -74,7 +74,7 @@ Current state:
   generated placeholders for researched clubs without usable crest sources.
   The asset review inventory tracks outstanding review issues.
 
-## V0.9.1: Data Label Correctness And V1 Prep
+## V0.9.1: Data Label Correctness And V1 Prep (Released)
 
 Purpose:
 
@@ -110,7 +110,7 @@ why one was intentionally deferred.
 | Coverage    | More seasons and league structures are tested directly                                  | integration coverage by season, boundary fixtures, weird-case matrix                                    |
 | Metadata    | Club and league metadata are clear enough for consumers to use safely                   | metadata inventory, source-backed fields, generated-field boundaries, documented gaps                   |
 
-## V1: Source-Of-Truth Readiness
+## V1: Source-Of-Truth Readiness (Released)
 
 Purpose:
 
@@ -206,53 +206,25 @@ TypeScript:
 - Known data limitations are documented in release notes or docs.
 - No generated data diff is released without human review.
 
-## V1.1: Tier 4 Hardening And TypeScript Progress
+## V1.1: Tier 4 Hardening And Lower-Tier Expansion (Released)
 
-Released as [`v1.1.0`](./release-notes/v1.1.0.md). The original scope below
-also led to generated tier 5 and level 6 backfills across 47 seasons and
-375 club metadata records. V1.2 carries forward lower-tier vetting.
+Released as [`v1.1.0`](./release-notes/v1.1.0.md). The release completed the
+planned tier 1-4 semantic hardening and TypeScript contract foundations, and
+went beyond the original tier 5 planning scope by shipping generated tier 5
+and level 6 backfills across 47 seasons (1979-2025).
 
-Purpose:
+Shipped scope:
 
-- Harden lower tiers through tier 4 while making visible progress on TypeScript
-  migration.
+- Preserve the top-four-tier contract, including parallel level 3 divisions,
+  true level 4 from 1958, naming shifts, restructure placements, and explicit
+  administrative outcomes.
+- Establish shared TypeScript contracts without rewriting parser behavior.
+- Expand generated club metadata from 232 to 375 records and add crest asset
+  metadata with provenance and review flags.
 
-### V1.1 Feature Scope
-
-Tier 1-4 data hardening:
-
-- Treat tier 1 through tier 4 as the main supported depth for this release.
-- Confirm `tierN` keys represent actual pyramid levels.
-- Lock the Third Division North/South model under `tier3.divisions[]` before 1958.
-- Confirm true level 4 begins in 1958.
-- Verify 1992 naming shifts and 2004 EFL rebrand behavior.
-- Preserve explicit 1957-58 restructure-placement semantics: Fourth Division placement rows are not ordinary relegation outcomes.
-- Preserve explicit 2019-20 administrative outcome semantics for Bury,
-  Stevenage, and Macclesfield Town with row-level `outcomeStatus`.
-
-Tier 5 discussion:
-
-- Light planning only.
-- Identify what needs to be true before tier 5 can be called vetted.
-- Avoid promoting tier 5 to stable support until parser identity, league levels,
-  and fixtures are strong enough.
-
-TypeScript:
-
-- Convert shared config, season rules, data models, and verification utilities
-  before parser-heavy modules.
-- Add typed return shapes for parser boundaries where the JS parser remains.
-- Keep CLI entry points thin and compatible.
-
-### V1.1 Definition Of Done
-
-- Tier 1-4 semantics are documented and covered by tests.
-- Boundary fixtures cover at least 1920, 1921, 1957, 1958, 1992, 2004, and 2019.
-- Verifier checks enforce `tierN` and `metadata.leagueLevel` consistency.
-- Tier 5 readiness notes exist, but tier 5 is not overclaimed.
-- Meaningful TypeScript progress is visible in core data/config/verifier modules.
-- `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, and
-  `pnpm -s verify:data` pass.
+The [completed phase 0-3 plan](./post-v1-phase-0-3-plan.md) records the original
+implementation scope. V1.2 carries forward tier 5/6 vetting and further
+TypeScript migration; generated coverage is not a claim of fully vetted data.
 
 ## V1.2: Tier 5/6 Vetting, Weird Cases, And Coverage Maturity
 
@@ -414,7 +386,7 @@ Future checks to consider:
 - How much post-v1 consumer documentation should be added around metadata
   caveats and lineage examples?
 - Is row-level `clubId` a v2 schema change or a v1.x additive field?
-- What should the minimum TypeScript conversion threshold be for v1.1 and v1.2?
+- What should the minimum TypeScript conversion threshold be for v1.2?
 - Which files should count toward the 95% maintained-code coverage target?
 
 ## Source Planning Docs
