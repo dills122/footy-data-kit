@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { analyzeClubContinuity } from '../data/verify-club-continuity.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -116,6 +117,10 @@ function expectObservedRow(expectedRow) {
 }
 
 describe('Club metadata integration', () => {
+  test('all expected tracked club memberships have actual season table appearances', () => {
+    expect(analyzeClubContinuity(dataset, clubMetadata)).toEqual([]);
+  });
+
   test('generated review artifact tracks unresolved lower-tier clubs and historical audit stays clean', () => {
     expect(clubMetadataReview.issueCount).toBe(clubMetadataReview.issues.length);
     expect(clubMetadataReview.issueCounts).toEqual({});

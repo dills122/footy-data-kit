@@ -178,7 +178,7 @@ function maybeUpdateCanonicalName(accumulator, teamName, seasonNumber) {
   }
 }
 
-function resolveClubKey(teamName, seasonNumber) {
+export function resolveClubKey(teamName, seasonNumber) {
   for (const rule of TEMPORAL_CLUB_IDENTITY_RULES) {
     if (teamName !== rule.name) continue;
     if (rule.startSeason != null && seasonNumber < rule.startSeason) continue;
