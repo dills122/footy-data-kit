@@ -1,5 +1,3 @@
-/* global document, localStorage */
-
 const CLUB_METADATA_URL = '../data/club-metadata.json';
 const REVIEW_URL = '../data/club-assets-review.json';
 const FLAGS_STORAGE_KEY = 'footy-data-kit:club-assets-review-flags:v1';
@@ -441,8 +439,8 @@ function renderClubList(records) {
         <span class="club-row-main">
           <strong>${escapeHtml(record.club.canonicalName)}</strong>
           <span class="status-chip" data-status="${escapeHtml(crest.status)}">${escapeHtml(
-        STATUS_LABELS[crest.status] || crest.status
-      )}</span>
+            STATUS_LABELS[crest.status] || crest.status
+          )}</span>
         </span>
         <span class="asset-muted">${candidateCountFor(record)}</span>
         <span class="club-row-meta">
@@ -511,8 +509,8 @@ function renderCandidate(candidate, record) {
       <div class="candidate-title">
         <h3>${escapeHtml(candidate.fileTitle || candidate.assetId)}</h3>
         <span class="status-chip" data-status="${escapeHtml(candidate.status)}">${escapeHtml(
-    STATUS_LABELS[candidate.status] || candidate.status
-  )}</span>
+          STATUS_LABELS[candidate.status] || candidate.status
+        )}</span>
         ${candidate.placeholder ? '<span class="issue-chip">generated</span>' : ''}
         ${flagged ? '<span class="flag-chip">flagged</span>' : ''}
       </div>
@@ -528,8 +526,8 @@ function renderCandidate(candidate, record) {
         <div>
           <dt>Verification</dt>
           <dd>${escapeHtml(candidate.verification?.identityMatch || '-')} / ${escapeHtml(
-    candidate.verification?.licenseCheck || '-'
-  )}</dd>
+            candidate.verification?.licenseCheck || '-'
+          )}</dd>
         </div>
         <div>
           <dt>Review reasons</dt>
@@ -568,13 +566,13 @@ function renderDetail(records) {
     <div class="detail-title-row">
       <h2>${escapeHtml(record.club.canonicalName)}</h2>
       <span class="status-chip" data-status="${escapeHtml(crest.status)}">${escapeHtml(
-    STATUS_LABELS[crest.status] || crest.status
-  )}</span>
+        STATUS_LABELS[crest.status] || crest.status
+      )}</span>
       <span class="issue-chip">${issueCountFor(record)} issues</span>
     </div>
     <p class="asset-muted">${escapeHtml(record.club.clubId || record.clubKey)} · ${escapeHtml(
-    record.club.status?.current || 'unknown'
-  )} · ${escapeHtml(record.club.status?.reasonLabel || record.club.status?.reason || '')}</p>
+      record.club.status?.current || 'unknown'
+    )} · ${escapeHtml(record.club.status?.reasonLabel || record.club.status?.reason || '')}</p>
     <div class="detail-links">
       ${renderSourceRefs(record)}
     </div>
@@ -597,13 +595,13 @@ function renderAuditClub(record) {
       <div>
         <h3>${escapeHtml(record.club.canonicalName)}</h3>
         <p class="asset-muted">${escapeHtml(record.club.clubId || record.clubKey)} · ${escapeHtml(
-    record.club.status?.current || 'unknown'
-  )}</p>
+          record.club.status?.current || 'unknown'
+        )}</p>
       </div>
       <div class="audit-badges">
         <span class="status-chip" data-status="${escapeHtml(crest.status)}">${escapeHtml(
-    STATUS_LABELS[crest.status] || crest.status
-  )}</span>
+          STATUS_LABELS[crest.status] || crest.status
+        )}</span>
         <span class="issue-chip">${candidateCountFor(record)} candidates</span>
         <span class="issue-chip">${issueCountFor(record)} issues</span>
       </div>

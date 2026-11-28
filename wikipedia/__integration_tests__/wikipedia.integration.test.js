@@ -465,7 +465,7 @@ async function assertSection(label, fn) {
       err.message = `[${label}] ${message}`.trim();
       throw err;
     }
-    throw new Error(`[${label}] ${String(err)}`);
+    throw new Error(`[${label}] ${String(err)}`, { cause: err });
   }
 }
 

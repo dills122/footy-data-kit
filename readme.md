@@ -19,7 +19,7 @@ This repo scrapes, normalises, and validates historic English league tables from
 
 ## Requirements
 
-- Node.js `>= 20`
+- Node.js `^20.19.0 || ^22.13.0 || >=24.0.0` (Node 22 LTS recommended)
 - `pnpm >= 8` (declared via `packageManager`)
 - macOS/Linux shell or Windows WSL for the scraping scripts
 
