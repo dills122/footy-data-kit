@@ -668,9 +668,9 @@ function tierHasContent(tierValue) {
   if (!tierValue || typeof tierValue !== 'object') return false;
   return Boolean(
     (Array.isArray(tierValue.table) && tierValue.table.length) ||
-      (Array.isArray(tierValue.divisions) && tierValue.divisions.length) ||
-      (Array.isArray(tierValue.promoted) && tierValue.promoted.length) ||
-      (Array.isArray(tierValue.relegated) && tierValue.relegated.length)
+    (Array.isArray(tierValue.divisions) && tierValue.divisions.length) ||
+    (Array.isArray(tierValue.promoted) && tierValue.promoted.length) ||
+    (Array.isArray(tierValue.relegated) && tierValue.relegated.length)
   );
 }
 

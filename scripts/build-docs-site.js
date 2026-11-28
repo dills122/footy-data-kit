@@ -21,7 +21,7 @@ const SCHEMA_OUTPUT_DIR = path.join(ROOT_DIR, 'docs/schema');
 const RELEASE_NOTES_DIR = path.join(ROOT_DIR, 'docs/release-notes');
 const RELEASE_MANIFEST_PATH = path.join(RELEASE_NOTES_DIR, 'releases.json');
 const RELEASE_OUTPUT_DIR = path.join(ROOT_DIR, 'docs/releases');
-const PRETTIER_OPTIONS = prettier.resolveConfig.sync(ROOT_DIR) || {};
+const PRETTIER_OPTIONS = (await prettier.resolveConfig(TEMPLATE_PATH)) || {};
 
 function formatGenerated(source, options) {
   return prettier.format(source, {
@@ -320,8 +320,8 @@ function renderPropertyRows(schema, currentSchemaFile) {
             <th scope="row"><code>${escapeHtml(row.name)}</code></th>
             <td>${row.type}</td>
             <td><span class="schema-requirement ${row.required ? 'is-required' : 'is-optional'}">${
-            row.required ? 'required' : 'optional'
-          }</span></td>
+              row.required ? 'required' : 'optional'
+            }</span></td>
             <td>${
               row.description
                 ? escapeHtml(row.description)
@@ -482,16 +482,18 @@ schemas/club-metadata.schema.json</code></pre>
   );
 }
 
-function renderSchemaDocs(schemaDocs) {
+async function renderSchemaDocs(schemaDocs) {
   return [
     {
       path: path.join(SCHEMA_OUTPUT_DIR, 'index.html'),
-      html: renderSchemaIndex(schemaDocs),
+      html: await renderSchemaIndex(schemaDocs),
     },
-    ...schemaDocs.map((schemaDoc) => ({
-      path: path.join(SCHEMA_OUTPUT_DIR, schemaDoc.docFile),
-      html: renderSchemaPage(schemaDoc, schemaDocs),
-    })),
+    ...(await Promise.all(
+      schemaDocs.map(async (schemaDoc) => ({
+        path: path.join(SCHEMA_OUTPUT_DIR, schemaDoc.docFile),
+        html: await renderSchemaPage(schemaDoc, schemaDocs),
+      }))
+    )),
   ];
 }
 
@@ -609,16 +611,18 @@ function renderReleaseIndex(releases) {
   );
 }
 
-function renderReleaseDocs(releases) {
+async function renderReleaseDocs(releases) {
   return [
     {
       path: path.join(RELEASE_OUTPUT_DIR, 'index.html'),
-      html: renderReleaseIndex(releases),
+      html: await renderReleaseIndex(releases),
     },
-    ...releases.map((release) => ({
-      path: path.join(RELEASE_OUTPUT_DIR, getReleasePageFile(release.tag)),
-      html: renderReleasePage(release),
-    })),
+    ...(await Promise.all(
+      releases.map(async (release) => ({
+        path: path.join(RELEASE_OUTPUT_DIR, getReleasePageFile(release.tag)),
+        html: await renderReleasePage(release),
+      }))
+    )),
   ];
 }
 
@@ -796,13 +800,13 @@ function buildSiteData() {
   };
 }
 
-function renderSite() {
+async function renderSite() {
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   const siteData = buildSiteData();
-  const schemaDocs = renderSchemaDocs(getSchemaFiles());
-  const releaseDocs = renderReleaseDocs(getReleaseManifest());
+  const schemaDocs = await renderSchemaDocs(getSchemaFiles());
+  const releaseDocs = await renderReleaseDocs(getReleaseManifest());
   return {
-    html: formatGenerated(Mustache.render(template, siteData), {
+    html: await formatGenerated(Mustache.render(template, siteData), {
       filepath: OUTPUT_PATH,
       parser: 'html',
     }),
@@ -812,10 +816,10 @@ function renderSite() {
   };
 }
 
-function run(argv = process.argv) {
+async function run(argv = process.argv) {
   const check = argv.includes('--check');
-  const { html, siteData, schemaDocs, releaseDocs } = renderSite();
-  const siteDataJson = formatGenerated(JSON.stringify(siteData), {
+  const { html, siteData, schemaDocs, releaseDocs } = await renderSite();
+  const siteDataJson = await formatGenerated(JSON.stringify(siteData), {
     filepath: SITE_DATA_PATH,
     parser: 'json',
   });
@@ -865,4 +869,4 @@ function run(argv = process.argv) {
   console.log(`Generated ${path.relative(ROOT_DIR, SITE_DATA_PATH)}`);
 }
 
-run();
+await run();

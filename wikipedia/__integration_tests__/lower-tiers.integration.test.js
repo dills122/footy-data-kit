@@ -25,8 +25,8 @@ function expectLowerTierSeason(season, fixture) {
     year < 2004
       ? 'pre-2004-conference-feeders'
       : year < 2015
-      ? 'conference-north-south'
-      : 'national-league-north-south';
+        ? 'conference-north-south'
+        : 'national-league-north-south';
   expect(season.tier5.metadata).toMatchObject({ tierKey: 'tier5', leagueLevel: 5 });
   expect(season.tier6.metadata).toMatchObject({
     tierKey: 'tier6',

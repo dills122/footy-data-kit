@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createSchemaValidator, validateSchemaTargets } from '../data/verify-json-schemas.js';
+// Jest transforms TypeScript directly; the CLI wrapper's Node loader is exercised in subprocesses.
+import { createSchemaValidator, validateSchemaTargets } from '../data/verify-json-schemas.ts';
 
 const CLI_PATH = fileURLToPath(new URL('../data/verify-json-schemas.js', import.meta.url));
 

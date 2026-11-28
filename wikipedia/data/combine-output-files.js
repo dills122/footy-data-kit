@@ -66,7 +66,7 @@ export function combineFootballDataFiles({
         );
       }
     } catch (error) {
-      throw new Error(`Failed to load ${input}: ${/** @type {Error} */ (error).message}`);
+      throw new Error(`Failed to load ${input}: ${/** @type {Error} */ (error).message}`, { cause: error });
     }
   }
 
