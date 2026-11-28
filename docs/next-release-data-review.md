@@ -148,13 +148,15 @@ into a temporary directory, produced 138 season records and 375 club metadata
 records, and passed data verification, club continuity verification, and JSON
 Schema verification against the dry-run output.
 
-Package version changes, generated release-note pages, and final release-note
-validation are intentionally left for the dedicated pre-release branch.
+At the time of this review, package version changes, generated release-note
+pages, and final release-note validation were left for the dedicated
+pre-release branch. The release has since shipped.
 
-## Final Release Gate Still Recommended Before Tagging
+## Historical Final Release Gate (Before Tagging)
 
-On the pre-release branch, repeat the full release-level gate from a clean tree
-after applying the package version and release-note changes:
+The original recommendation was to repeat the full release-level gate from a
+clean pre-release branch after applying the package version and release-note
+changes:
 
 ```bash
 pnpm test
@@ -169,15 +171,16 @@ pnpm -s release-notes:check
 pnpm -s release-notes:check:all
 ```
 
-Also rerun the release dry-run if the release process expects regenerated data:
+The review also recommended rerunning the release dry-run if the release
+process expected regenerated data:
 
 ```bash
 pnpm -s release:dry-run-data
 ```
 
-## Release Note Draft Points
+## Historical Release Note Draft Points
 
-Recommended user-facing points for the next release note:
+Original recommended user-facing points for the v1.1.0 release note:
 
 - Expanded generated lower-tier data: tier 5 and level 6 now cover 1979-2025
   where source pages expose usable tables.

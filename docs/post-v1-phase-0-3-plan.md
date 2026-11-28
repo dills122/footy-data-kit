@@ -1,8 +1,11 @@
 # Post-V1 Phase 0-3 Plan
 
-This plan defines the first post-v1 branch scope. It keeps TypeScript migration
-and lower-tier expansion moving together while preserving the v1 dataset
-contract and avoiding hand edits to generated `data-output/` files.
+This is the completed historical plan for the first post-v1 branch, shipped
+in [`v1.1.0`](./release-notes/v1.1.0.md). Its original acceptance criteria
+reflect the baseline at the time. See [Next Work](./next-work.md) for active
+priorities. The plan kept TypeScript migration and lower-tier expansion
+moving together while preserving the v1 dataset contract and avoiding hand
+edits to generated `data-output/` files.
 
 ## Overview
 
