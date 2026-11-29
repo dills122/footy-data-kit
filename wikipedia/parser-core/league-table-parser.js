@@ -120,6 +120,9 @@ function normalizeNumericText(value) {
   return Number.isNaN(parsed) ? null : parsed;
 }
 
+/**
+ * @returns {import('../models/wikipedia.ts').WikipediaParsedLeagueRow[]}
+ */
 export function parseLeagueTableRows($, tableEl, options = {}) {
   const {
     suppressPromotionFlags = false,

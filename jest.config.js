@@ -18,6 +18,7 @@ const config = {
     'wikipedia/**/*.js',
     'wikipedia/data/season-rules.ts',
     'wikipedia/data/verify-json-schemas.ts',
+    'wikipedia/parser-core/wiki-overview-parser.ts',
     'scripts/**/*.js',
     '!**/__tests__/**',
   ],

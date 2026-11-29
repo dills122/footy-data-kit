@@ -76,13 +76,23 @@ export interface WikipediaLeagueLevelRule {
   labels: readonly string[];
 }
 
+// Scraped rows can have missing numeric cells, before the builder normalizes them.
+type NullableScrapedStatistic =
+  'played' | 'won' | 'drawn' | 'lost' | 'goalsFor' | 'goalsAgainst' | 'points';
+export type WikipediaParsedLeagueRow = Omit<
+  LeagueTableEntry,
+  NullableScrapedStatistic | 'outcomeStatus'
+> & {
+  [Key in NullableScrapedStatistic]: number | null;
+};
+
 export interface WikipediaOverviewParsedTable {
   title: string;
   id: string | null;
   tableIndex: number;
   isTopFlight?: boolean;
   season?: number;
-  rows: LeagueTableEntry[];
+  rows: WikipediaParsedLeagueRow[];
 }
 
 export interface WikipediaOverviewTierProfile {
