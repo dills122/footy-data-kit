@@ -28,12 +28,12 @@ The current workflow creates new refs only; it refuses an existing branch or tag
 
 [The ruleset JSON](../.github/rulesets/release-branches.json) replaces the disabled release ruleset with an active branch ruleset. Its `refs/heads/release/*` pattern matches every observed release branch, including legacy names. GitHub's pathname matching means the wildcard does not span slashes; nested branch names are not part of the release convention. It excludes pre-release branches, main, tags and other branches.
 
-| Operation on matching branches | Expected result |
-| --- | --- |
-| Create with existing push permission | Allowed |
-| Fast-forward update with existing push permission | Allowed |
-| Delete | Blocked |
-| Rewrite history (non-fast-forward) | Blocked |
+| Operation on matching branches                    | Expected result |
+| ------------------------------------------------- | --------------- |
+| Create with existing push permission              | Allowed         |
+| Fast-forward update with existing push permission | Allowed         |
+| Delete                                            | Blocked         |
+| Rewrite history (non-fast-forward)                | Blocked         |
 
 There are intentionally no bypass actors. Creation and update restrictions are omitted, so the release token needs no ruleset bypass for branch creation or normal fast-forward pushes. An always bypass for GitHub Actions or repository administrators would also permit deletion and history rewrites, undermining the policy. Ordinary developers with existing write access can technically create or fast-forward release branches too; the normal creation process remains workflow-owned by convention, not by an access restriction. If exclusive bot writes are desired later, use a separate creation/update ruleset with the verified token principal as its narrowly scoped bypass, keeping deletion and non-fast-forward protection independent.
 
