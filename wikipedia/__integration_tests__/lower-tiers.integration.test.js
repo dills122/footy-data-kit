@@ -122,26 +122,31 @@ describeOverview('Wikipedia lower-tier competition pages', () => {
     savedSeasons = JSON.parse(input).seasons;
   });
 
-  test.each(lowerTierFixtures)(
-    '$year live and saved tier-five and level-six standings',
-    async (fixture) => {
-      const directory = await mkdtemp(join(tmpdir(), 'footy-lower-tier-integration-'));
-      try {
-        const { year, compareConferenceIntake } = fixture;
-        const live = await buildLowerTierSupplement(
-          year,
-          compareConferenceIntake ? year + 1 : year,
-          resolveWikipediaDatasetPath('overview', directory)
-        );
-        expectLowerTierSeason(live.seasons[year], fixture);
-        expectLowerTierSeason(savedSeasons[year], fixture);
-        if (compareConferenceIntake) {
-          expectConferenceRestructure(live.seasons[year], live.seasons[year + 1]);
-          expectConferenceRestructure(savedSeasons[year], savedSeasons[year + 1]);
-        }
-      } finally {
-        await rm(directory, { recursive: true, force: true });
-      }
+  test.each(lowerTierFixtures)('$year saved tier-five and level-six standings', (fixture) => {
+    expectLowerTierSeason(savedSeasons[fixture.year], fixture);
+    if (fixture.compareConferenceIntake) {
+      expectConferenceRestructure(savedSeasons[fixture.year], savedSeasons[fixture.year + 1]);
     }
-  );
+  });
+
+  test.each(lowerTierFixtures)('$year live tier-five and level-six standings', async (fixture) => {
+    const directory = await mkdtemp(join(tmpdir(), 'footy-lower-tier-integration-'));
+    try {
+      const { year, compareConferenceIntake } = fixture;
+      const live = await buildLowerTierSupplement(
+        year,
+        compareConferenceIntake ? year + 1 : year,
+        resolveWikipediaDatasetPath('overview', directory)
+      );
+      expectLowerTierSeason(live.seasons[year], {
+        ...fixture,
+        rows: [...(fixture.rows ?? []), ...(fixture.liveRows ?? [])],
+      });
+      if (compareConferenceIntake) {
+        expectConferenceRestructure(live.seasons[year], live.seasons[year + 1]);
+      }
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
 });

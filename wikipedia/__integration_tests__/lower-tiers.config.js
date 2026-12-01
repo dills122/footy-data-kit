@@ -11,6 +11,16 @@ export const lowerTierFixtures = [
       ['isthmian-premier', 22, 'Enfield', 84, 'Tilbury'],
     ],
     promoted: { 'southern-midland': [], 'southern-southern': [] },
+    relegated: { 'southern-midland': [], 'southern-southern': [] },
+    rows: [
+      ['southern-midland', { team: 'Gloucester City', pos: 18, won: 10, drawn: 14, points: 32 }],
+      [
+        'southern-southern',
+        { team: 'Dorchester Town', played: 46, won: 25, drawn: 12, lost: 9, goalDifference: 28 },
+      ],
+    ],
+    // The saved dataset predates the parser fix; check the corrected notes on fresh builds.
+    liveRows: [['southern-southern', { team: 'Dorchester Town', notes: null }]],
   },
   {
     year: 1980,
@@ -22,6 +32,8 @@ export const lowerTierFixtures = [
       ['isthmian-premier', 22, 'Slough Town', 82, 'Woking'],
     ],
     promoted: { 'southern-midland': ['Trowbridge Town'], 'southern-southern': ['Dartford'] },
+    relegated: { 'southern-midland': [], 'southern-southern': [] },
+    rows: [['southern-midland', { team: 'Alvechurch', wasPromoted: false }]],
   },
   {
     year: 1981,
@@ -34,7 +46,14 @@ export const lowerTierFixtures = [
     ],
     promoted: { 'southern-midland': ['Nuneaton Borough'], 'southern-southern': ['Wealdstone'] },
     rows: [
-      ['southern-midland', { team: 'Bedford Town', outcomeStatus: 'folded' }],
+      [
+        'southern-midland',
+        { team: 'Bedford Town', pos: 15, wasRelegated: false, outcomeStatus: 'folded' },
+      ],
+      ['southern-midland', { team: 'Barry Town', pos: 9, wasRelegated: false }],
+      ['southern-midland', { team: 'Merthyr Tydfil', pos: 11, wasRelegated: true }],
+      ['southern-southern', { team: 'Chelmsford City', pos: 10, wasRelegated: false }],
+      ['southern-southern', { team: 'Aylesbury United', pos: 11, wasRelegated: true }],
       ['southern-southern', { team: 'Thanet United', wasRelegated: true }],
     ],
   },
@@ -47,7 +66,14 @@ export const lowerTierFixtures = [
       ['isthmian-premier', 22, 'Wycombe Wanderers', 85, 'Leatherhead'],
     ],
     promoted: { 'southern-premier': ['Kidderminster Harriers'] },
-    rows: [['southern-premier', { team: 'AP Leamington', wasPromoted: false }]],
+    rows: [
+      ['southern-premier', { team: 'AP Leamington', wasPromoted: false }],
+      [
+        'southern-premier',
+        { team: 'Kidderminster Harriers', pos: 2, played: 38, points: 76, wasPromoted: true },
+      ],
+      ['southern-premier', { team: 'Witney Town', pos: 12, won: 12, drawn: 13, points: 47 }],
+    ],
   },
   {
     year: 1986,
@@ -193,6 +219,25 @@ export const lowerTierFixtures = [
       south: ['Grays Athletic'],
     },
     rows: [
+      ['national', { team: 'Tamworth', pos: 15, won: 14, drawn: 11, points: 50 }],
+      [
+        'national',
+        {
+          team: 'Northwich Victoria',
+          pos: 19,
+          won: 14,
+          drawn: 10,
+          points: 42,
+          wasRelegated: true,
+          outcomeStatus: 'demoted',
+        },
+      ],
+      ['north', { team: 'Worksop Town', pos: 17, won: 16, drawn: 12, points: 50 }],
+      [
+        'south',
+        { team: 'Hornchurch', pos: 17, won: 17, drawn: 10, points: 51, outcomeStatus: 'folded' },
+      ],
+      ['south', { team: 'Margate', pos: 21, points: 34, wasRelegated: true }],
       ['national', { team: 'Crawley Town' }],
       ['national', { team: 'Canvey Island' }],
       ['national', { team: 'Forest Green Rovers', wasReprieved: true, outcomeStatus: 'reprieved' }],
@@ -256,6 +301,29 @@ export const lowerTierFixtures = [
   },
   {
     year: 2025,
+    rows: [
+      [
+        'national',
+        {
+          team: 'Rochdale',
+          pos: 2,
+          played: 46,
+          won: 33,
+          drawn: 7,
+          lost: 6,
+          points: 106,
+          wasPromoted: true,
+        },
+      ],
+      ['national', { team: 'Carlisle United', pos: 3, points: 95, wasPromoted: false }],
+      ['north', { team: 'South Shields', pos: 2, points: 95, wasPromoted: false }],
+      [
+        'north',
+        { team: 'Kidderminster Harriers', pos: 3, played: 46, points: 87, wasPromoted: true },
+      ],
+      ['south', { team: 'Hornchurch', pos: 2, played: 46, points: 81, wasPromoted: true }],
+      ['south', { team: 'Torquay United', pos: 3, points: 80, wasPromoted: false }],
+    ],
     tables: [
       ['national', 24, 'York City', 108, 'Truro City'],
       ['north', 24, 'AFC Fylde', 100, 'Leamington'],

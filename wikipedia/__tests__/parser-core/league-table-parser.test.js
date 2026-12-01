@@ -89,6 +89,21 @@ describe('league-table-parser', () => {
     });
   });
 
+  test('does not parse points as notes when the standings lack an outcome column', () => {
+    // 1979–80 Southern Football League, Southern Division.
+    const $ = cheerio.load(`
+      <table>
+        <tr><th>Pos</th><th>Team</th><th>Pld</th><th>W</th><th>D</th><th>L</th>
+          <th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>
+        <tr><td>1</td><th scope="row">Dorchester Town</th><td>46</td><td>25</td>
+          <td>12</td><td>9</td><td>81</td><td>53</td><td>+28</td><td>62</td></tr>
+      </table>
+    `);
+    expect(parseLeagueTableRows($, $('table'))).toEqual([
+      expect.objectContaining({ team: 'Dorchester Town', points: 62, notes: null }),
+    ]);
+  });
+
   test('marks reprieved rows from re-election and relegation notes', () => {
     const html = `
       <table class="wikitable">
