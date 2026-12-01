@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>v1.2.0 release notes | footy-data-kit</title>
+    <meta
+      name="description"
+      content="Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings, checks season-to-season movement, and extends strict TypeScript to the data verifiers and club generators."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <p class="eyebrow">release notes</p>
+        <h1>v1.2.0</h1>
+        <p class="lede">
+          Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings,
+          checks season-to-season movement, and extends strict TypeScript to the data verifiers and
+          club generators.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Release</h2>
+        <ul class="release-meta">
+          <li>
+            <span>title</span
+            ><strong>Historical standings corrections and lower-tier audits</strong>
+          </li>
+          <li><span>date</span><strong>2026-11-30</strong></li>
+          <li><span>type</span><strong>data</strong></li>
+          <li><span>schema</span><strong>compatible</strong></li>
+        </ul>
+      </section>
+
+      <section class="panel release-notes-body">
+        <h2>Summary</h2>
+        <p>
+          This candidate refreshes English league standings from 1888–89 through 2025–26. It
+          corrects historical movement and points, checks lower-tier outcomes against adjacent
+          seasons and extends strict TypeScript through the maintained pipeline.
+        </p>
+        <h2>Breaking Changes</h2>
+        <p>
+          The published JSON schemas remain compatible. Direct CLI callers of the retired
+          <code>wiki-league combined</code> ingestion command should use <code>overview</code>. The
+          separate <code>pnpm wiki:build:combined</code> JSON merge command remains available.
+        </p>
+        <h2>Data Changes</h2>
+        <ul>
+          <li>
+            The release diff against the committed v1.1.0 combined dataset reports 24 changed
+            seasons, zero additions and zero removals across 138 season records. Comparing the
+            parsed season objects directly finds a 25th change, the 1961–62 historical club
+            spelling. Tier 5 and level 6 still cover 47 seasons starting in 1979–2025. The legacy
+            promotion/relegation files carry forward from v1.1.0.
+          </li>
+          <li>
+            Staines Town is listed as demoted in 1983–84. Croydon's 1984–85 total falls from 55 to
+            54 after a deduction. The promotion lists exclude Kidderminster Harriers (1993–94),
+            Macclesfield Town and Enfield (1994–95), and Stevenage Borough (1995–96).
+            <a href="https://github.com/dills122/footy-data-kit/pull/97"
+              >Revision-backed corrections</a
+            >
+          </li>
+          <li>
+            The 2003–04 feeder tables identify 41 same-level placements in the Conference
+            North/South intake and two promotions to Conference National. The 2004–05 outcomes
+            reflect Altrincham's playoff win, Eastbourne Borough's loss and Forest Green Rovers'
+            reprieve.
+          </li>
+          <li>
+            The refresh removed 85 points-only notes across 1904–05, 1979–80 and 2020–21. In 1912–13
+            Hull City conceded 55 and Leicester Fosse scored 49. All 22 Third Division South rows
+            gained goal averages in 1921–22. The 1961–62 table uses Hartlepools United.
+          </li>
+          <li>
+            Chesterfield's 1992–93 goals against rose to 63. Northampton Town's 1993–94 reprieve
+            note was corrected. In 1995–96 Chester City and Barnet exchanged eighth and ninth, and
+            Lincoln City and Mansfield Town exchanged eighteenth and nineteenth. Goal totals also
+            changed in 1996–97, 2006–07, 2007–08, 2012–13 and 2013–14.
+          </li>
+          <li>
+            Team Bath (2008–09), Chester City and Farsley Celtic (2009–10), and Rushden &amp;
+            Diamonds (2010–11) retain their closure or expulsion status and leave the relegation
+            lists. Wigan Athletic's 2022–23 points fell from 42 to 39. Ten League One notes changed
+            in 2023–24 with identical movement flags. In 2025–26 Port Vale (42 points) and Rotherham
+            United (41) are 22nd and 23rd.
+            <a href="https://github.com/dills122/footy-data-kit/pull/101">Complete refresh table</a>
+          </li>
+          <li>
+            Of 375 club records, only Hartlepool United's historical name observations changed. All
+            crest bundles matched the previous refresh and the lifecycle review recorded zero
+            findings.
+          </li>
+        </ul>
+        <h2>Parser And Verification</h2>
+        <ul>
+          <li>
+            Standings lookup handles section-wrapped tables and stops at the next peer heading.
+            Movement parsing recognizes explicit promotion denials and demotions, and leaves notes
+            empty when points are the final column.
+          </li>
+          <li>
+            Club continuity checks compare expected membership with actual division rows and detect
+            missing non-war seasons. Saved fixtures exercise historical elections, administrative
+            outcomes, lateral transfers, the regional restructure and early promotion build
+            finalization.
+          </li>
+          <li>
+            Strict TypeScript now covers season rules, the overview parser, schema verification,
+            release diff and note tooling, dataset persistence, output combination, shared
+            configuration, football-data and club continuity verification, club metadata and asset
+            generation, and crest discovery and status-reason helpers. JavaScript entry points
+            preserve the existing imports and commands for the migrated modules.
+          </li>
+        </ul>
+        <h2>Validation</h2>
+        <p>
+          Committed-data verification checked standings, historical club continuity and JSON
+          schemas. The release comparison used the repository's JSON and Markdown diff tooling on
+          the v1.1.0 tag and the candidate's committed combined dataset. The published v1.1.0
+          download contains the same season objects as the tag. The tag workflow produces a separate
+          diff comparing the candidate snapshot with its live rebuild.
+        </p>
+        <p>
+          The full live dry run rebuilt 138 seasons and 375 club records. All rebuilt season objects
+          matched the committed candidate. Standings, continuity and schema verification passed, as
+          did lint, formatting, strict typechecking and release-note and generated-docs checks.
+        </p>
+        <h3>Coverage Baseline</h3>
+        <p>Measured on November 30, 2026 on the release candidate based on main through PR #104.</p>
+        <ul>
+          <li>
+            <code>pnpm test:coverage --runInBand</code> passed 332 tests in 46 suites. Jest reported
+            <strong>87.11% statements, 75.20% branches, 92.71% functions and 90.17% lines</strong>.
+            Statement coverage is 7.89 percentage points below the 95% target.
+          </li>
+          <li>
+            <code>pnpm integration:coverage</code> counted
+            <strong>77 of 138 unique starting seasons (55.8%)</strong>, with 49 page fixtures, 33
+            saved overview fixtures and 11 lower-tier fixtures covering 43 tables. The inventory
+            also tracks 10 club fixtures.
+          </li>
+          <li>
+            The complete integration run, including live Wikipedia, passed 274 tests in nine suites.
+            The saved-fixture run passed 206 tests in eight suites. The fixture inventory counts
+            seasons represented by its inputs, including live-page fixtures.
+          </li>
+        </ul>
+        <h2>Consumer Notes</h2>
+        <p>
+          Interpret relegation and reprieve flags together when reconstructing next-season
+          membership. Regional placement at the same pyramid level has its own outcome. An
+          interrupted legacy promotion build can contain provisional movement lists until
+          finalization reconciles adjacent standings.
+        </p>
+        <h2>Known Limitations</h2>
+        <p>
+          Modern lower-tier live comparisons reached 2016–17 before Wikipedia rate limiting. Later
+          checks used saved rows and subsequent membership. Level 7 remains outside the supported
+          scope. Several parser and builder modules still use JavaScript. Club crest licensing and
+          outstanding asset review items carry forward from v1.1.0.
+        </p>
+        <p>
+          The five excluded files under <code>scripts/csv-data/</code> belong to the archived
+          <code>england.csv</code> workflow. <code>generate-tier-files.js</code> splits the CSV by
+          tier, <code>group-by-season-from-tier-files.js</code> partitions those files by season,
+          <code>generate-club-name-ids.js</code> extracts archive club names,
+          <code>tier1-league-tables-parser.js</code> reconstructs standings from grouped CSVs, and
+          <code>tier1-promotion-relegation-stats.js</code> summarizes movement in those standings.
+          Maintained Wikipedia data modules and their JavaScript entry points remain in the
+          denominator.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Links</h2>
+        <nav class="link-grid" aria-label="release links">
+          <a class="button-link button-link--secondary" href="./index.html">release history</a>
+          <a class="button-link button-link--secondary" href="../index.html">docs home</a>
+          <a
+            class="button-link button-link--secondary"
+            href="https://github.com/dills122/footy-data-kit/releases/tag/v1.2.0"
+            >github release</a
+          >
+          <a
+            class="button-link button-link--primary"
+            href="https://github.com/dills122/footy-data-kit/releases/download/v1.2.0/footy-data-kit-v1.2.0-data.zip"
+            >data zip</a
+          >
+        </nav>
+      </section>
+
+      <footer>
+        <span>v1.2.0</span>
+        <a href="./index.html">release history</a>
+      </footer>
+    </main>
+  </body>
+</html>

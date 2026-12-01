@@ -33,33 +33,16 @@ Operating principles:
 
 ## Current Baseline
 
-Current release:
+Published release: [v1.1.0](./release-notes/v1.1.0.md). The next candidate is
+[v1.2.0](./release-notes/v1.2.0.md), a compatible minor data release for the
+tier 5/6 audit, historical movement corrections, fixture expansion and TypeScript
+migration. The current release-preparation baseline includes PRs through #104.
 
-- [`v1.1.0`](./release-notes/v1.1.0.md)
-
-Current state:
-
-- The overview scraper is the maintained dataset path.
-- Release automation can rebuild data, generate release diffs, generate release
-  notes, publish assets, and deploy docs.
-- JSON Schema contracts exist for the season dataset and club metadata sidecar.
-- Data verification checks schema shape, table consistency, club continuity, and
-  historical club-reason coverage.
-- Release dry-run automation now fails closed when regenerated season or club
-  metadata output is incomplete.
-- The integration matrix covers 59 of 138 season records (42.8%), including
-  competition-page fixtures for the lower tiers. The
-  [next-work notes](./next-work.md#coverage-baseline) record the current
-  Jest coverage baseline and the gap to the 95% target.
-- Row-level administrative outcomes are represented with `outcomeStatus` for
-  reviewed expulsion, failed re-election, resignation, liquidation, merger, and
-  abandonment cases.
-- Strict TypeScript covers the output models and normalizers, season rules,
-  schema verifier, overview parser, release diff and release-note tooling.
-  Shared config, the football-data verifier, and several parsers and builders
-  remain JavaScript.
-- The club continuity verifier now has 99.60% statement and 94.57% branch
-  coverage. Season rules have 95.58% statement and 93.59% branch coverage.
+- The overview scraper supplies the maintained dataset. Data checks cover schema shape, standings, club membership across seasons and historical absence reasons.
+- Release automation checks rebuild completeness, generates diffs, publishes assets and deploys docs.
+- Row-level administrative outcomes use `outcomeStatus`. The audit distinguishes same-level placements, denied promotions, reprieves and club closures.
+- The [coverage baseline](./release-notes/v1.2.0.md#coverage-baseline) records the unit and integration measurements for this candidate.
+- Strict TypeScript now covers shared config, season rules, schema verification, persistence, normalizers, the overview parser, release diff and notes, football-data and club continuity verification, and club metadata and asset generation. Several parser and builder implementations remain JavaScript.
 - Club metadata has a documented v1 contract and audit boundary, including which
   fields are generated observations, curated/source-backed history, derived
   relationships, or intentionally incomplete.
@@ -70,7 +53,7 @@ Current state:
 - Lower-tier generated coverage now includes tier 5 and level 6 from 1979-2025,
   with level 6 represented as `tier6.divisions[]`. Audit passes for this range
   are complete. [Audit notes](./wikipedia-source-issues.md#audit-notes) identify
-  the saved-output discrepancies to resolve before declaring the data stable.
+  the corrected rows, retained reprieves and limits of live verification.
 - Club metadata now regenerates across the expanded season scope, using observed
   membership stints and `data/club-metadata-review.json` for lower-tier status
   findings that need curated rules. Review this file after the next refresh.
@@ -277,16 +260,11 @@ TypeScript:
 
 ### V1.2 Definition Of Done
 
-- Tier 5 and level 6 are vetted and documented as stable for the supported
-  seasons.
-- Integration tests cover all known weird cases.
-- Integration tests cover a large portion of seasons and leagues, with a clear
-  season matrix.
-- Jest coverage for maintained code is at least 95%.
-- TypeScript migration has covered the main data contract, verification, config,
-  and output-normalization paths.
-- `pnpm test:coverage`, `pnpm test:integration`, `pnpm typecheck`, and
-  `pnpm -s verify:data` pass.
+- **Tier 5/6 vetting — partial.** The audit covers 1979–2025, with corrected standings and fixtures for the disputed outcomes. Later modern checks used saved standings and subsequent membership after live comparisons reached 2016–17. Full live corroboration remains open.
+- **Weird cases and season matrix — expanded.** Fixtures cover elections, war boundaries, regional splits and transfers, playoff and restructure placements, deductions, reprieves, expulsions and COVID points per game. New cases compare adjacent seasons and check early promotion build finalization. The fixture inventory measures the starting seasons represented.
+- **Maintained-code coverage — below target.** The [candidate baseline](./release-notes/v1.2.0.md#coverage-baseline) gives all four Jest measures, the gap to 95% and the integration matrix.
+- **TypeScript — core paths covered.** Data contracts, shared config, normalization, persistence and the Wikipedia data verifiers now have strict implementations. Remaining JavaScript parser and builder boundaries are follow-up work.
+- **Validation.** See the [candidate validation results](./release-notes/v1.2.0.md#validation) for the checks run on the rebased branch.
 
 ## Post-V1.2 Candidates
 
@@ -382,17 +360,12 @@ Future checks to consider:
 - Cross-source comparison against legacy CSV/RSSSF data for selected seasons.
 - Row-count expectation rules by league era.
 - League identity checks independent from display title.
-- Coverage reporting for integration season matrix.
 
 ## Open Decisions
 
-- What exact integration coverage counting script or report should define the
-  30-40% v1 target?
 - How much post-v1 consumer documentation should be added around metadata
   caveats and lineage examples?
 - Is row-level `clubId` a v2 schema change or a v1.x additive field?
-- What should the minimum TypeScript conversion threshold be for v1.2?
-- Which files should count toward the 95% maintained-code coverage target?
 
 ## Source Planning Docs
 
