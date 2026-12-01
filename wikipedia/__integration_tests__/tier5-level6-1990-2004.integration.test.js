@@ -107,22 +107,20 @@ overview('Saved tier 5 and level 6 competition tables', () => {
             wasRelegated,
             wasReprieved: outcome === 'reprieved',
             outcomeStatus,
-            ...(outcome === 'denied-promotion' ? {} : { wasPromoted }),
+            wasPromoted,
           });
           if (wasPromoted) promoted.push(standing.team);
           if (wasRelegated) relegated.push(standing.team);
         });
-        expect(entry.promoted.filter((team) => !denied.includes(team))).toEqual(promoted);
+        expect(entry.promoted).toEqual(promoted);
         expect(entry.relegated).toEqual(relegated);
       });
-      // The shared parser currently treats explicit promotion denials as promotions.
-      // Each expected failure becomes actionable independently when the data is rebuilt.
       for (const team of denied) {
-        test.failing(slug + ' promotion flag for ' + team, () => {
+        test(slug + ' promotion flag for ' + team, () => {
           const row = division(index).table.find((r) => r.team === team);
           expect(row.wasPromoted).toBe(false);
         });
-        test.failing(slug + ' promotion list excludes ' + team, () => {
+        test(slug + ' promotion list excludes ' + team, () => {
           expect(division(index).promoted).not.toContain(team);
         });
       }

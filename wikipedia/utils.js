@@ -81,7 +81,7 @@ export function wasRelegated(note) {
   if (!n) return false;
 
   if (n.includes('relegat')) return true;
-  if (n.includes('demoted to the')) return true;
+  if (n.includes('demoted to ')) return true;
 
   if (n.includes('re-elected')) return false;
   if (n.includes('reprived from re-election') || n.includes('reprieved from re-election'))
@@ -91,9 +91,9 @@ export function wasRelegated(note) {
 }
 
 export function wasPromoted(note) {
-  return String(note || '')
-    .toLowerCase()
-    .includes('promot');
+  const n = String(note || '').toLowerCase();
+  if (/\bno promotion\b|\bpromotion\b[^.;]*\bwas rejected\b/.test(n)) return false;
+  return n.includes('promot');
 }
 
 export function wasReprieved(note) {
