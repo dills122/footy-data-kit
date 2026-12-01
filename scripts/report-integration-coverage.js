@@ -5,6 +5,8 @@ import { clubMetadataFixtures } from '../wikipedia/__integration_tests__/club-me
 import testPages from '../wikipedia/__integration_tests__/config.js';
 import { lowerTierFixtures } from '../wikipedia/__integration_tests__/lower-tiers.config.js';
 
+import { roadmapBoundaryFixtures } from '../wikipedia/__integration_tests__/roadmap-boundaries.config.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, '..');
@@ -30,7 +32,12 @@ function buildPercentage(value, total) {
   return Number(((value / total) * 100).toFixed(1));
 }
 
-export function buildIntegrationCoverageReport({ pages, dataset, lowerTierFixtures = [] }) {
+export function buildIntegrationCoverageReport({
+  pages,
+  dataset,
+  lowerTierFixtures = [],
+  savedOverviewFixtures = [],
+}) {
   const seasonKeys = sortNumericStrings(Object.keys(dataset?.seasons || {}));
   const coveredSeasons = new Set();
   const sourceCounts = new Map();
@@ -41,7 +48,7 @@ export function buildIntegrationCoverageReport({ pages, dataset, lowerTierFixtur
   let seasonInfoAssertionCount = 0;
   let transitionAssertionCount = 0;
 
-  for (const page of pages) {
+  for (const page of [...pages, ...savedOverviewFixtures]) {
     coveredSeasons.add(String(page.season));
     increment(sourceCounts, page.source || 'promotion');
 
@@ -99,6 +106,7 @@ export function buildIntegrationCoverageReport({ pages, dataset, lowerTierFixtur
     coveredSeasonCount,
     seasonCoveragePercent: buildPercentage(coveredSeasonCount, totalSeasonCount),
     fixturePageCount: pages.length,
+    savedOverviewFixtureCount: savedOverviewFixtures.length,
     coveredSeasons: coveredSeasonKeys,
     sourceCounts: mapToSortedObject(sourceCounts),
     assertedTierCounts: mapToSortedObject(assertedTierCounts),
@@ -198,6 +206,7 @@ export function formatIntegrationCoverageReport(report) {
     'Integration Coverage',
     `- Season fixtures: ${report.coveredSeasonCount}/${report.totalSeasonCount} (${report.seasonCoveragePercent}%)`,
     `- Fixture pages: ${report.fixturePageCount}`,
+    `- Saved overview fixtures: ${report.savedOverviewFixtureCount ?? 0}`,
     `- Lower-tier fixtures: ${lowerTier?.fixtureCount ?? 0}`,
     `- Lower-tier tables: ${lowerTierTables || 'none'}`,
     `- Source modes: ${sourceSummary || 'none'}`,
@@ -248,7 +257,12 @@ function parseArgs(argv) {
 export function runIntegrationCoverageReport(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   const dataset = readJson(args.datasetPath);
-  const report = buildIntegrationCoverageReport({ pages: testPages, dataset, lowerTierFixtures });
+  const report = buildIntegrationCoverageReport({
+    pages: testPages,
+    dataset,
+    lowerTierFixtures,
+    savedOverviewFixtures: roadmapBoundaryFixtures,
+  });
 
   if (args.json) {
     console.log(JSON.stringify(report, null, 2));
