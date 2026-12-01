@@ -2,19 +2,19 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "club-metadata-review",
-    "generatedAt": "2026-06-20T03:17:26.323Z",
-    "gitSha": "fcf1637",
+    "generatedAt": "2026-12-01T01:25:35.504Z",
+    "gitSha": "08cbc55",
     "sourceFiles": [
-      "/Users/dsteele/repos/footy-data-kit/data-output/all-seasons.json",
-      "/Users/dsteele/repos/footy-data-kit/data/club-metadata.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data-output/all-seasons.json",
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data/club-metadata.json"
     ],
     "buildOptions": {
       "input": "./data-output/all-seasons.json",
       "clubMetadata": "./data/club-metadata.json"
     }
   },
-  "datasetPath": "/Users/dsteele/repos/footy-data-kit/data-output/all-seasons.json",
-  "clubMetadataPath": "/Users/dsteele/repos/footy-data-kit/data/club-metadata.json",
+  "datasetPath": "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data-output/all-seasons.json",
+  "clubMetadataPath": "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data/club-metadata.json",
   "clubCount": 375,
   "issueCount": 0,
   "issueCounts": {},
