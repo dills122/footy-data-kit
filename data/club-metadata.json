@@ -2,12 +2,11 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "club-assets",
-    "generatedAt": "2026-06-21T00:21:51.802Z",
-    "gitSha": "66329c3",
+    "generatedAt": "2026-12-01T01:25:36.467Z",
+    "gitSha": "08cbc55",
     "sourceFiles": [
-      "/Users/dsteele/repos/footy-data-kit/data-output/all-seasons.json",
-      "/Users/dsteele/repos/footy-data-kit-club-assets/data/club-metadata.json",
-      "/Users/dsteele/repos/footy-data-kit/data/club-metadata.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data-output/all-seasons.json",
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data/club-metadata.json"
     ],
     "buildOptions": {
       "input": "./data/club-metadata.json",
@@ -17,7 +16,7 @@
       "cache": true,
       "refreshAssets": false,
       "requestDelayMs": 0,
-      "inputGenerator": "club-assets"
+      "inputGenerator": "club-metadata-seed"
     }
   },
   "clubs": {
@@ -44516,6 +44515,7 @@
               1958,
               1959,
               1960,
+              1961,
               1962,
               1963,
               1964,
@@ -44529,12 +44529,32 @@
             ]
           },
           {
+            "rawName": "Hartlepool",
+            "normalizedName": "hartlepool",
+            "firstSeenSeason": 1968,
+            "lastSeenSeason": 1976,
+            "seasonsSeen": [
+              1968,
+              1969,
+              1970,
+              1971,
+              1972,
+              1973,
+              1974,
+              1975,
+              1976
+            ],
+            "tiersSeen": [
+              "tier3",
+              "tier4"
+            ]
+          },
+          {
             "rawName": "Hartlepool United",
             "normalizedName": "hartlepool united",
-            "firstSeenSeason": 1961,
+            "firstSeenSeason": 1977,
             "lastSeenSeason": 2025,
             "seasonsSeen": [
-              1961,
               1977,
               1978,
               1979,
@@ -44590,27 +44610,6 @@
               "tier4",
               "tier5"
             ]
-          },
-          {
-            "rawName": "Hartlepool",
-            "normalizedName": "hartlepool",
-            "firstSeenSeason": 1968,
-            "lastSeenSeason": 1976,
-            "seasonsSeen": [
-              1968,
-              1969,
-              1970,
-              1971,
-              1972,
-              1973,
-              1974,
-              1975,
-              1976
-            ],
-            "tiersSeen": [
-              "tier3",
-              "tier4"
-            ]
           }
         ],
         "observedNamePeriods": [
@@ -44622,16 +44621,6 @@
           {
             "name": "Hartlepools United",
             "startSeason": 1946,
-            "endSeason": 1960
-          },
-          {
-            "name": "Hartlepool United",
-            "startSeason": 1961,
-            "endSeason": 1961
-          },
-          {
-            "name": "Hartlepools United",
-            "startSeason": 1962,
             "endSeason": 1967
           },
           {
