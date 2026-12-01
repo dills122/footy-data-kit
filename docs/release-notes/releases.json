@@ -1,5 +1,13 @@
 [
   {
+    "tag": "v1.2.0",
+    "title": "Historical standings corrections and lower-tier audits",
+    "date": "2026-11-30",
+    "type": "data",
+    "schemaCompatibility": "compatible",
+    "summary": "Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings, and adds season-to-season checks for elections, reprieves and regional placements."
+  },
+  {
     "tag": "v1.1.0",
     "title": "Lower-tier expansion and club crest metadata",
     "date": "2026-06-21",

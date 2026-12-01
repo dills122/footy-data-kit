@@ -1,51 +1,17 @@
 # Next Work
 
-Use [roadmap.md](./roadmap.md) as the current release plan and source of truth.
-[`v1.1.0`](./release-notes/v1.1.0.md) has shipped; active work targets V1.2
-vetting and TypeScript progress.
+The published baseline is [v1.1.0](./release-notes/v1.1.0.md). The [v1.2.0 candidate](./release-notes/v1.2.0.md) includes changes through PR #102. The [roadmap](./roadmap.md#v12-definition-of-done) records the status of the milestone.
 
 ## Active Focus
 
-1. Triage the saved-output discrepancies from the completed 1979–2025 tier 5
-   and level 6 audit passes. Check denied promotions, reprieves, demotion lists
-   and Croydon's points against the [audit evidence](./wikipedia-source-issues.md#audit-notes).
-   Retire each pinned discrepancy once the corrected output agrees with the fixture.
-2. Continue TypeScript migration in shared config (`wikipedia/config.js`),
-   data verification (`wikipedia/data/verify-football-data.js`), and the
-   remaining JavaScript parsers and builders. Release diff generation,
-   release-note generation and validation, and the overview parser are typed.
-3. Close the gap to the 95% maintained-code coverage target. Start with
-   schema-verifier failure paths and release diff branches. Club continuity
-   and season-rule coverage have already risen substantially.
-4. After the next data refresh, inspect `data/club-metadata-review.json` and
-   curate lifecycle or status rules for any new lower-tier findings.
+1. Before opening the pre-release PR, incorporate the merged coverage and TypeScript work, rerun the checks, and update the [coverage baseline](#coverage-baseline).
+2. Increase branch coverage in the release diff and schema verifier. Finish typing the football-data verifier and remaining parser and builder boundaries.
+3. Complete live comparisons for the later tier 5 and level 6 seasons where rate limits interrupted the audit. The historical promotion denials, demotion, points and reprieve questions have been resolved. [Audit evidence](./wikipedia-source-issues.md#audit-notes)
+4. Review the release diff after the final rebuild. The latest metadata refresh generated zero lifecycle findings across 375 clubs.
 
 ## Coverage Baseline
 
-On November 30, 2026, `pnpm test:coverage --runInBand` passed 287 tests in
-30 suites. Jest reported **73.52% statements, 67.97% branches, 78.93% functions
-and 75.56% lines**. Statement coverage is 21.48 percentage points below 95%.
-
-| Maintained module                               | Statements | Branches |
-| ----------------------------------------------- | ---------: | -------: |
-| `wikipedia/data/verify-json-schemas.ts`         |     38.33% |   12.90% |
-| `wikipedia/data/compare-football-data.ts`       |     66.50% |   56.61% |
-| `wikipedia/data/build-release-notes.ts`         |     81.60% |   65.75% |
-| `scripts/validate-release-notes.ts`             |     76.53% |   67.07% |
-| `wikipedia/parser-core/wiki-overview-parser.ts` |     92.22% |   81.68% |
-| `wikipedia/data/verify-club-continuity.js`      |     99.60% |   94.57% |
-| `wikipedia/data/season-rules.ts`                |     95.58% |   93.59% |
-
-[Jest's collection rules](../jest.config.js) include JavaScript and TypeScript
-under `wikipedia/` and `scripts/`, including CLI wrappers and untested scripts.
-They exclude unit and integration test trees and the two type-only output and
-Wikipedia model files. Legacy RSSSF code, generated datasets, the Jest transformer
-and the local development setup script are outside the collection scope.
-
-`pnpm integration:coverage` reports 59 of 138 unique seasons (42.8%).
-Its inventory includes 49 page fixtures, 11 saved overview fixtures and
-11 lower-tier fixtures covering 43 tables. It also tracks 10 club metadata
-fixtures. The season count reflects the fixture inventory read by the report.
+The [v1.2.0 coverage baseline](./release-notes/v1.2.0.md#coverage-baseline) records Jest results and the season fixture inventory together. Refresh it with `pnpm test:coverage --runInBand` and `pnpm integration:coverage` on the candidate head.
 
 ## Reference Notes
 
