@@ -47,16 +47,19 @@ Current state:
   historical club-reason coverage.
 - Release dry-run automation now fails closed when regenerated season or club
   metadata output is incomplete.
-- The integration matrix covers 55 of 138 season records (39.9%), including
+- The integration matrix covers 59 of 138 season records (42.8%), including
   competition-page fixtures for the lower tiers. The
   [next-work notes](./next-work.md#coverage-baseline) record the current
-  Jest coverage baseline.
+  Jest coverage baseline and the gap to the 95% target.
 - Row-level administrative outcomes are represented with `outcomeStatus` for
   reviewed expulsion, failed re-election, resignation, liquidation, merger, and
   abandonment cases.
-- TypeScript is present but partial: the repo has strict TS settings and a small
-  number of `.ts` model/normalizer files, while most pipeline, parser, verifier,
-  and test code is still JavaScript.
+- Strict TypeScript covers the output models and normalizers, season rules,
+  schema verifier, overview parser, release diff and release-note tooling.
+  Shared config, the football-data verifier, and several parsers and builders
+  remain JavaScript.
+- The club continuity verifier now has 99.60% statement and 94.57% branch
+  coverage. Season rules have 95.58% statement and 93.59% branch coverage.
 - Club metadata has a documented v1 contract and audit boundary, including which
   fields are generated observations, curated/source-backed history, derived
   relationships, or intentionally incomplete.
@@ -65,10 +68,12 @@ Current state:
   baseline, advance TypeScript contracts, lock tier 1-4 semantics, and backfill
   generated tier 5 and level 6 output from per-competition source pages.
 - Lower-tier generated coverage now includes tier 5 and level 6 from 1979-2025,
-  with level 6 represented as `tier6.divisions[]`.
+  with level 6 represented as `tier6.divisions[]`. Audit passes for this range
+  are complete. [Audit notes](./wikipedia-source-issues.md#audit-notes) identify
+  the saved-output discrepancies to resolve before declaring the data stable.
 - Club metadata now regenerates across the expanded season scope, using observed
   membership stints and `data/club-metadata-review.json` for lower-tier status
-  findings that need curated rules.
+  findings that need curated rules. Review this file after the next refresh.
 - The club metadata sidecar includes `assets.crest` bundles with image URLs
   and provenance. It preserves license-restricted marks as backups and adds
   generated placeholders for researched clubs without usable crest sources.

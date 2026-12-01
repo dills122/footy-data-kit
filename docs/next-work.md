@@ -6,36 +6,46 @@ vetting and TypeScript progress.
 
 ## Active Focus
 
-1. Vet generated tier 5 and level 6 tables against their competition pages.
-   Start with the 1979–82 Southern League split, the 2004 pyramid restructure,
-   and the latest covered season. Add assertions for gaps found in that pass.
-2. Continue TypeScript migration at the shared config or parser/builder
-   boundary. Use the coverage baseline below to pick focused regression cases.
-3. Confirm `data/club-metadata-review.json` remains clean after the next data
-   refresh, then convert any new lower-tier manual review findings into curated
-   lifecycle/status rules.
-4. Track confirmed or suspected upstream Wikipedia defects in
-   [wikipedia-source-issues.md](./wikipedia-source-issues.md)
-   before adding local workarounds.
+1. Triage the saved-output discrepancies from the completed 1979–2025 tier 5
+   and level 6 audit passes. Check denied promotions, reprieves, demotion lists
+   and Croydon's points against the [audit evidence](./wikipedia-source-issues.md#audit-notes).
+   Retire each pinned discrepancy once the corrected output agrees with the fixture.
+2. Continue TypeScript migration in shared config (`wikipedia/config.js`),
+   data verification (`wikipedia/data/verify-football-data.js`), and the
+   remaining JavaScript parsers and builders. Release diff generation,
+   release-note generation and validation, and the overview parser are typed.
+3. Close the gap to the 95% maintained-code coverage target. Start with
+   schema-verifier failure paths and release diff branches. Club continuity
+   and season-rule coverage have already risen substantially.
+4. After the next data refresh, inspect `data/club-metadata-review.json` and
+   curate lifecycle or status rules for any new lower-tier findings.
 
 ## Coverage Baseline
 
-On the November 19, 2026 readiness pass, `pnpm test:coverage --runInBand`
-passed 247 tests across 26 suites. The current Jest configuration measured
-61.75% statements, 55.35% branches, 68.76% functions, and 63.54% lines.
-This includes scripts and CLI files covered by the Jest collection rules.
+On November 30, 2026, `pnpm test:coverage --runInBand` passed 287 tests in
+30 suites. Jest reported **73.52% statements, 67.97% branches, 78.93% functions
+and 75.56% lines**. Statement coverage is 21.48 percentage points below 95%.
 
 | Maintained module                               | Statements | Branches |
 | ----------------------------------------------- | ---------: | -------: |
-| `wikipedia/data/verify-json-schemas.js`         |      38.7% |    17.1% |
-| `wikipedia/data/verify-club-continuity.js`      |      79.7% |    56.4% |
-| `wikipedia/parser-core/wiki-overview-parser.js` |      74.0% |    67.3% |
-| `wikipedia/data/season-rules.js`                |      77.1% |    71.3% |
+| `wikipedia/data/verify-json-schemas.ts`         |     38.33% |   12.90% |
+| `wikipedia/data/compare-football-data.ts`       |     66.50% |   56.61% |
+| `wikipedia/data/build-release-notes.ts`         |     81.60% |   65.75% |
+| `scripts/validate-release-notes.ts`             |     76.53% |   67.07% |
+| `wikipedia/parser-core/wiki-overview-parser.ts` |     92.22% |   81.68% |
+| `wikipedia/data/verify-club-continuity.js`      |     99.60% |   94.57% |
+| `wikipedia/data/season-rules.ts`                |     95.58% |   93.59% |
 
-`pnpm integration:coverage` reports 55 of 138 seasons (39.9%) across the
-overview, promotion, and lower-tier suites. The 11 lower-tier fixtures cover
-43 tables and add six unique seasons. The report also tracks 10 club metadata
-fixtures.
+[Jest's collection rules](../jest.config.js) include JavaScript and TypeScript
+under `wikipedia/` and `scripts/`, including CLI wrappers and untested scripts.
+They exclude unit and integration test trees and the two type-only output and
+Wikipedia model files. Legacy RSSSF code, generated datasets, the Jest transformer
+and the local development setup script are outside the collection scope.
+
+`pnpm integration:coverage` reports 59 of 138 unique seasons (42.8%).
+Its inventory includes 49 page fixtures, 11 saved overview fixtures and
+11 lower-tier fixtures covering 43 tables. It also tracks 10 club metadata
+fixtures. The season count reflects the fixture inventory read by the report.
 
 ## Reference Notes
 
