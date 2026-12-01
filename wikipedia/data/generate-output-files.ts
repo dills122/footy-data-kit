@@ -1,8 +1,19 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- Club metadata normalization accepts legacy schema-loose JSON input. */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type {
   ClubMetadata,
+  ClubNamePeriod,
+  ClubFinancialEvent,
+  ClubLifecycleEvent,
+  ClubTrackedMembership,
+  ClubAbsenceExplanation,
+  ClubObservedNamePeriod,
+  ClubObservedName,
+  ClubIdentitySource,
+  ClubRelationship,
+  ClubTierSeasons,
+  ClubCoverageGap,
+  MetadataAssetCandidate,
   ClubsMap,
   DatasetMetadata,
   FootballData,
@@ -24,7 +35,34 @@ import { normaliseSeasonInfo, normaliseSeasonRecord } from './output-season-norm
 export { buildDatasetMetadata } from './output-dataset-metadata.ts';
 export { normaliseLeagueTableEntry } from './output-entry-normalizer.ts';
 
-type AnyRecord = Record<string, any>;
+type JsonRecord = Record<string, unknown>;
+
+function isRecord(value: unknown): value is JsonRecord {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isObject(value: unknown): value is JsonRecord {
+  return !!value && typeof value === 'object';
+}
+
+// Filtering leaves every required scalar in place. Optional values may be omitted.
+type CleanedFields<T> = Partial<T> &
+  Pick<
+    T,
+    {
+      [K in keyof T]: T[K] extends string | number | boolean ? K : never;
+    }[keyof T]
+  >;
+
+function cleanFields<T extends JsonRecord>(fields: T, keepNull?: keyof T): CleanedFields<T> {
+  return Object.fromEntries(
+    Object.entries(fields).filter(
+      ([key, value]) =>
+        key === keepNull || (value != null && (!Array.isArray(value) || value.length > 0))
+    )
+  ) as CleanedFields<T>;
+}
+
 type SaveFootballDataOptions = {
   pretty?: boolean | number;
   metadata?: DatasetMetadata | Record<string, unknown>;
@@ -82,13 +120,13 @@ function toSeasonNumberOrNull(value: unknown): number | null {
 /**
  * @param {unknown} value
  */
-function normaliseClubNameHistory(value: any): any[] {
+function normaliseClubNameHistory(value: unknown): ClubNamePeriod[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set();
-  const history: AnyRecord[] = [];
+  const history: ClubNamePeriod[] = [];
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const name = toStringValue(item.name);
     if (!name) continue;
 
@@ -102,9 +140,7 @@ function normaliseClubNameHistory(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    history.push(
-      Object.fromEntries(Object.entries(normalizedItem).filter(([, entry]) => entry != null))
-    );
+    history.push(cleanFields(normalizedItem));
   }
 
   return history;
@@ -113,13 +149,13 @@ function normaliseClubNameHistory(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubFinancialEvents(value: any): any[] {
+function normaliseClubFinancialEvents(value: unknown): ClubFinancialEvent[] {
   if (!Array.isArray(value)) return [];
-  const events: AnyRecord[] = [];
+  const events: ClubFinancialEvent[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const type = toStringValue(item.type);
     if (!type) continue;
 
@@ -143,15 +179,7 @@ function normaliseClubFinancialEvents(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    events.push(
-      Object.fromEntries(
-        Object.entries(normalizedItem).filter(([key, entry]) => {
-          if (entry == null) return false;
-          if (Array.isArray(entry)) return key === 'seasonsMissed' ? entry.length > 0 : true;
-          return true;
-        })
-      )
-    );
+    events.push(cleanFields(normalizedItem));
   }
 
   return events;
@@ -160,13 +188,13 @@ function normaliseClubFinancialEvents(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubLifecycleEvents(value: any): any[] {
+function normaliseClubLifecycleEvents(value: unknown): ClubLifecycleEvent[] {
   if (!Array.isArray(value)) return [];
-  const events: AnyRecord[] = [];
+  const events: ClubLifecycleEvent[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const type = toStringValue(item.type);
     if (!type) continue;
 
@@ -187,15 +215,7 @@ function normaliseClubLifecycleEvents(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    events.push(
-      Object.fromEntries(
-        Object.entries(normalizedItem).filter(([, entry]) => {
-          if (entry == null) return false;
-          if (Array.isArray(entry)) return entry.length > 0;
-          return true;
-        })
-      )
-    );
+    events.push(cleanFields(normalizedItem));
   }
 
   return events.sort((a, b) => {
@@ -213,13 +233,13 @@ function normaliseClubLifecycleEvents(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubTrackedMembership(value: any): any[] {
+function normaliseClubTrackedMembership(value: unknown): ClubTrackedMembership[] {
   if (!Array.isArray(value)) return [];
-  const memberships: AnyRecord[] = [];
+  const memberships: ClubTrackedMembership[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const fromSeason = toSeasonNumberOrNull(item.fromSeason);
     if (fromSeason == null) continue;
 
@@ -235,16 +255,7 @@ function normaliseClubTrackedMembership(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    memberships.push(
-      Object.fromEntries(
-        Object.entries(normalizedItem).filter(([key, entry]) => {
-          if (key === 'toSeason') return true;
-          if (entry == null) return false;
-          if (Array.isArray(entry)) return entry.length > 0;
-          return true;
-        })
-      )
-    );
+    memberships.push(cleanFields(normalizedItem, 'toSeason'));
   }
 
   return memberships.sort((a, b) => a.fromSeason - b.fromSeason);
@@ -253,13 +264,13 @@ function normaliseClubTrackedMembership(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubAbsenceExplanations(value: any): any[] {
+function normaliseClubAbsenceExplanations(value: unknown): ClubAbsenceExplanation[] {
   if (!Array.isArray(value)) return [];
-  const explanations: AnyRecord[] = [];
+  const explanations: ClubAbsenceExplanation[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const fromSeason = toSeasonNumberOrNull(item.fromSeason);
     const reason = toStringValue(item.reason);
     if (fromSeason == null || !reason) continue;
@@ -277,15 +288,7 @@ function normaliseClubAbsenceExplanations(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    explanations.push(
-      Object.fromEntries(
-        Object.entries(normalizedItem).filter(([, entry]) => {
-          if (entry == null) return false;
-          if (Array.isArray(entry)) return entry.length > 0;
-          return true;
-        })
-      )
-    );
+    explanations.push(cleanFields(normalizedItem));
   }
 
   return explanations.sort((a, b) => a.fromSeason - b.fromSeason);
@@ -294,8 +297,8 @@ function normaliseClubAbsenceExplanations(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubHistory(value: any): AnyRecord {
-  const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+function normaliseClubHistory(value: unknown): JsonRecord {
+  const source = isRecord(value) ? value : {};
   return {
     nameHistory: normaliseClubNameHistory(source.nameHistory),
     lifecycleEvents: normaliseClubLifecycleEvents(source.lifecycleEvents),
@@ -307,8 +310,8 @@ function normaliseClubHistory(value: any): AnyRecord {
 /**
  * @param {unknown} value
  */
-function normaliseClubStatus(value: any): AnyRecord | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+function normaliseClubStatus(value: unknown): JsonRecord | undefined {
+  if (!isRecord(value)) return undefined;
   const current = toStringValue(value.current);
   const status = {
     current,
@@ -336,12 +339,12 @@ function normaliseClubStatus(value: any): AnyRecord | undefined {
 /**
  * @param {unknown} value
  */
-function normaliseObservedNamePeriods(value: any): any[] {
+function normaliseObservedNamePeriods(value: unknown): ClubObservedNamePeriod[] {
   if (!Array.isArray(value)) return [];
-  const periods: AnyRecord[] = [];
+  const periods: ClubObservedNamePeriod[] = [];
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const name = toStringValue(item.name);
     const startSeason = toSeasonNumberOrNull(item.startSeason);
     const endSeason = toSeasonNumberOrNull(item.endSeason);
@@ -355,12 +358,12 @@ function normaliseObservedNamePeriods(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseObservedNames(value: any): any[] {
+function normaliseObservedNames(value: unknown): ClubObservedName[] {
   if (!Array.isArray(value)) return [];
-  const names: AnyRecord[] = [];
+  const names: ClubObservedName[] = [];
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const rawName = toStringValue(item.rawName);
     const normalizedName = toStringValue(item.normalizedName);
     const seasonsSeen = normalizeSeasonNumberArray(item.seasonsSeen);
@@ -369,27 +372,29 @@ function normaliseObservedNames(value: any): any[] {
     names.push({
       rawName,
       normalizedName,
-      firstSeenSeason: toSeasonNumberOrNull(item.firstSeenSeason) ?? seasonsSeen[0],
+      firstSeenSeason: toSeasonNumberOrNull(item.firstSeenSeason) ?? seasonsSeen[0]!,
       lastSeenSeason:
-        toSeasonNumberOrNull(item.lastSeenSeason) ?? seasonsSeen[seasonsSeen.length - 1],
+        toSeasonNumberOrNull(item.lastSeenSeason) ?? seasonsSeen[seasonsSeen.length - 1]!,
       seasonsSeen,
       tiersSeen: normalizeStringArray(item.tiersSeen).sort(),
     });
   }
 
-  return names.sort((a, b) => a.firstSeenSeason - b.firstSeenSeason || a.rawName.localeCompare(b.rawName));
+  return names.sort(
+    (a, b) => a.firstSeenSeason - b.firstSeenSeason || a.rawName.localeCompare(b.rawName)
+  );
 }
 
 /**
  * @param {unknown} value
  */
-function normaliseIdentitySources(value: any): any[] {
+function normaliseIdentitySources(value: unknown): ClubIdentitySource[] {
   if (!Array.isArray(value)) return [];
-  const sources: AnyRecord[] = [];
+  const sources: ClubIdentitySource[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const type = toStringValue(item.type);
     const sourceUrl = toStringValue(item.sourceUrl);
     if (!type || !sourceUrl) continue;
@@ -403,7 +408,7 @@ function normaliseIdentitySources(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    sources.push(Object.fromEntries(Object.entries(source).filter(([, entry]) => entry != null)));
+    sources.push(cleanFields(source));
   }
 
   return sources.sort((a, b) => {
@@ -415,13 +420,13 @@ function normaliseIdentitySources(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubRelationships(value: any): any[] {
+function normaliseClubRelationships(value: unknown): ClubRelationship[] {
   if (!Array.isArray(value)) return [];
-  const relationships: AnyRecord[] = [];
+  const relationships: ClubRelationship[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const clubKey = toStringValue(item.clubKey);
     const relationship = toStringValue(item.relationship);
     const direction = toStringValue(item.direction);
@@ -440,15 +445,7 @@ function normaliseClubRelationships(value: any): any[] {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    relationships.push(
-      Object.fromEntries(
-        Object.entries(normalized).filter(([, entry]) => {
-          if (entry == null) return false;
-          if (Array.isArray(entry)) return entry.length > 0;
-          return true;
-        })
-      )
-    );
+    relationships.push(cleanFields(normalized));
   }
 
   return relationships.sort((a, b) => {
@@ -461,12 +458,12 @@ function normaliseClubRelationships(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseTierSeasons(value: any): any[] {
+function normaliseTierSeasons(value: unknown): ClubTierSeasons[] {
   if (!Array.isArray(value)) return [];
-  const tiers: AnyRecord[] = [];
+  const tiers: ClubTierSeasons[] = [];
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const tierKey = toStringValue(item.tierKey);
     const seasons = normalizeSeasonNumberArray(item.seasons);
     if (!tierKey || !seasons.length) continue;
@@ -479,12 +476,12 @@ function normaliseTierSeasons(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseCoverageGaps(value: any): any[] {
+function normaliseCoverageGaps(value: unknown): ClubCoverageGap[] {
   if (!Array.isArray(value)) return [];
-  const gaps: AnyRecord[] = [];
+  const gaps: ClubCoverageGap[] = [];
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const startSeason = toSeasonNumberOrNull(item.startSeason);
     const endSeason = toSeasonNumberOrNull(item.endSeason);
     const length = toSeasonNumberOrNull(item.length);
@@ -498,8 +495,8 @@ function normaliseCoverageGaps(value: any): any[] {
 /**
  * @param {unknown} value
  */
-function normaliseClubDerivedMetadata(value: any): AnyRecord | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+function normaliseClubDerivedMetadata(value: unknown): JsonRecord | undefined {
+  if (!isRecord(value)) return undefined;
 
   const seasonsSeen = normalizeSeasonNumberArray(value.seasonsSeen);
   const totalSeasonsSeen = Number.isFinite(Number(value.totalSeasonsSeen))
@@ -543,8 +540,8 @@ function toBooleanOrNull(value: unknown): boolean | null {
   return null;
 }
 
-function normaliseAssetLicense(value: any): AnyRecord | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+function normaliseAssetLicense(value: unknown): JsonRecord | undefined {
+  if (!isRecord(value)) return undefined;
   const license = {
     shortName: toStringValue(value.shortName),
     usageTerms: toStringValue(value.usageTerms),
@@ -558,8 +555,8 @@ function normaliseAssetLicense(value: any): AnyRecord | undefined {
   return Object.keys(cleaned).length ? cleaned : undefined;
 }
 
-function normaliseAssetVerification(value: any): AnyRecord | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+function normaliseAssetVerification(value: unknown): JsonRecord | undefined {
+  if (!isRecord(value)) return undefined;
   const verification = {
     identityMatch: toStringValue(value.identityMatch),
     licenseCheck: toStringValue(value.licenseCheck),
@@ -578,13 +575,13 @@ function normaliseAssetVerification(value: any): AnyRecord | undefined {
   return Object.keys(cleaned).length ? cleaned : undefined;
 }
 
-function normaliseAssetCandidates(value: any, kind: string): AnyRecord[] {
+function normaliseAssetCandidates(value: unknown, kind: string): MetadataAssetCandidate[] {
   if (!Array.isArray(value)) return [];
-  const candidates: AnyRecord[] = [];
+  const candidates: MetadataAssetCandidate[] = [];
   const seen = new Set();
 
-  for (const item of value) {
-    if (!item || typeof item !== 'object') continue;
+  for (const item of value as unknown[]) {
+    if (!isObject(item)) continue;
     const assetId = toStringValue(item.assetId);
     const source = toStringValue(item.source);
     const status = toStringValue(item.status);
@@ -610,14 +607,15 @@ function normaliseAssetCandidates(value: any, kind: string): AnyRecord[] {
     const cleaned = Object.fromEntries(
       Object.entries(normalizedItem).filter(([, entry]) => {
         if (entry == null) return false;
-        if (typeof entry === 'object' && !Array.isArray(entry)) return Object.keys(entry).length > 0;
+        if (typeof entry === 'object' && !Array.isArray(entry))
+          return Object.keys(entry).length > 0;
         return true;
       })
     );
     const dedupeKey = JSON.stringify(cleaned);
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
-    candidates.push(cleaned);
+    candidates.push(cleaned as unknown as MetadataAssetCandidate);
   }
 
   return candidates
@@ -630,8 +628,8 @@ function normaliseAssetCandidates(value: any, kind: string): AnyRecord[] {
     .slice(0, 5);
 }
 
-function normaliseAssetBundle(value: any, kind: string): AnyRecord | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+function normaliseAssetBundle(value: unknown, kind: string): JsonRecord | undefined {
+  if (!isRecord(value)) return undefined;
   const candidates = normaliseAssetCandidates(value.candidates, kind);
   const bundle = {
     preferred: toStringValue(value.preferred),
@@ -649,9 +647,9 @@ function normaliseAssetBundle(value: any, kind: string): AnyRecord | undefined {
   return Object.keys(cleaned).length ? cleaned : undefined;
 }
 
-function normaliseMetadataAssets(value: any): AnyRecord | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
-  const assets: AnyRecord = {};
+function normaliseMetadataAssets(value: unknown): JsonRecord | undefined {
+  if (!isRecord(value)) return undefined;
+  const assets: JsonRecord = {};
 
   for (const [kind, bundle] of Object.entries(value)) {
     const assetKind = toStringValue(kind);
@@ -668,12 +666,13 @@ function normaliseMetadataAssets(value: any): AnyRecord | undefined {
  * @param {string} fallbackKey
  * @returns {ClubMetadata | null}
  */
-function normaliseClubRecord(value: any, fallbackKey: string): ClubMetadata | null {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+function normaliseClubRecord(value: unknown, fallbackKey: string): ClubMetadata | null {
+  if (!isRecord(value)) return null;
 
   const canonicalName = toStringValue(value.canonicalName) || toStringValue(fallbackKey);
   if (!canonicalName) return null;
 
+  const historyInput = isObject(value.history) ? value.history : undefined;
   const hasHistoryInput =
     (value.history && typeof value.history === 'object' && !Array.isArray(value.history)) ||
     value.lifecycleEvents ||
@@ -684,9 +683,9 @@ function normaliseClubRecord(value: any, fallbackKey: string): ClubMetadata | nu
         ...(value.history && typeof value.history === 'object' && !Array.isArray(value.history)
           ? value.history
           : {}),
-        lifecycleEvents: value.history?.lifecycleEvents || value.lifecycleEvents,
-        trackedMembership: value.history?.trackedMembership || value.trackedMembership,
-        absenceExplanations: value.history?.absenceExplanations || value.absenceExplanations,
+        lifecycleEvents: historyInput?.lifecycleEvents || value.lifecycleEvents,
+        trackedMembership: historyInput?.trackedMembership || value.trackedMembership,
+        absenceExplanations: historyInput?.absenceExplanations || value.absenceExplanations,
       })
     : undefined;
 
@@ -723,8 +722,8 @@ function normaliseClubRecord(value: any, fallbackKey: string): ClubMetadata | nu
  * @param {unknown} value
  * @returns {ClubsMap | undefined}
  */
-export function normaliseClubsMap(value: any): ClubsMap | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+export function normaliseClubsMap(value: unknown): ClubsMap | undefined {
+  if (!isRecord(value)) return undefined;
 
   const clubs: ClubsMap = {};
 
@@ -759,8 +758,12 @@ export function mergeClubsMap(
       continue;
     }
 
-    const existingNameHistory = Array.isArray(existingClub.nameHistory) ? existingClub.nameHistory : [];
-    const incomingNameHistory = Array.isArray(incomingClub.nameHistory) ? incomingClub.nameHistory : [];
+    const existingNameHistory = Array.isArray(existingClub.nameHistory)
+      ? existingClub.nameHistory
+      : [];
+    const incomingNameHistory = Array.isArray(incomingClub.nameHistory)
+      ? incomingClub.nameHistory
+      : [];
     const existingFinancialEvents = Array.isArray(existingClub.financialEvents)
       ? existingClub.financialEvents
       : [];
@@ -774,7 +777,7 @@ export function mergeClubsMap(
       ...incomingFinancialEvents,
     ]);
 
-    merged[clubKey] = /** @type {ClubMetadata} */ ({
+    merged[clubKey] = /** @type {ClubMetadata} */ {
       canonicalName: incomingClub.canonicalName || existingClub.canonicalName || clubKey,
       derived: incomingClub.derived ?? existingClub.derived,
       assets: incomingClub.assets ?? existingClub.assets,
@@ -784,7 +787,7 @@ export function mergeClubsMap(
       sourceUrl: incomingClub.sourceUrl ?? existingClub.sourceUrl ?? null,
       ...(nameHistory.length ? { nameHistory } : {}),
       ...(financialEvents.length ? { financialEvents } : {}),
-    });
+    };
   }
 
   return merged;
@@ -795,7 +798,9 @@ export function mergeClubsMap(
  * @param {Partial<FootballData> | Record<string, unknown>} [initial]
  * @returns {FootballData}
  */
-export function createFootballData(initial: Partial<FootballData> | Record<string, unknown> = {}): FootballData {
+export function createFootballData(
+  initial: Partial<FootballData> | Record<string, unknown> = {}
+): FootballData {
   const metadata =
     initial && typeof initial === 'object' && 'metadata' in initial
       ? normaliseDatasetMetadata(initial.metadata)
@@ -806,7 +811,7 @@ export function createFootballData(initial: Partial<FootballData> | Record<strin
       : undefined;
   const seasonsSource: Record<string, unknown> =
     initial && typeof initial === 'object' && 'seasons' in initial
-      ? ((initial as AnyRecord).seasons as Record<string, unknown>)
+      ? ((initial as JsonRecord).seasons as Record<string, unknown>)
       : initial && typeof initial === 'object' && ('clubs' in initial || 'metadata' in initial)
         ? {}
         : (initial as Record<string, unknown>);
@@ -814,17 +819,14 @@ export function createFootballData(initial: Partial<FootballData> | Record<strin
   const seasons: SeasonsMap = {};
   for (const [seasonKey, seasonValue] of Object.entries(seasonsSource)) {
     if (!seasonValue || typeof seasonValue !== 'object') continue;
-    seasons[seasonKey] = normaliseSeasonRecord(
-      seasonValue as Record<string, unknown>,
-      seasonKey
-    );
+    seasons[seasonKey] = normaliseSeasonRecord(seasonValue as Record<string, unknown>, seasonKey);
   }
 
-  return /** @type {FootballData} */ ({
+  return /** @type {FootballData} */ {
     ...(metadata ? { metadata } : {}),
     ...(clubs ? { clubs } : {}),
     seasons,
-  });
+  };
 }
 
 /**
@@ -936,11 +938,13 @@ export function upsertSeasonTier(
   const seasonRecord = ensureSeason(dataset, key);
 
   if (Array.isArray(tierValue)) {
-    (seasonRecord as AnyRecord)[tierKey] = tierValue.map((row) =>
-      normaliseLeagueTableEntry(row as unknown as Partial<LeagueTableEntry> & Record<string, unknown>)
+    (seasonRecord as JsonRecord)[tierKey] = tierValue.map((row) =>
+      normaliseLeagueTableEntry(
+        row as unknown as Partial<LeagueTableEntry> & Record<string, unknown>
+      )
     );
   } else if (tierValue && typeof tierValue === 'object') {
-    (seasonRecord as AnyRecord)[tierKey] = normaliseTierData(
+    (seasonRecord as JsonRecord)[tierKey] = normaliseTierData(
       tierValue as unknown as Record<string, unknown>,
       key
     );
@@ -968,7 +972,7 @@ export function setSeasonRecord(
 
   const key = String(seasonKey);
   dataset.seasons[key] = normaliseSeasonRecord(
-    /** @type {Record<string, unknown>} */ (seasonValue),
+    /** @type {Record<string, unknown>} */ seasonValue,
     key
   );
   return dataset;
@@ -1009,8 +1013,8 @@ export function loadFootballData(filePath: string): FootballData {
     const raw = fs.readFileSync(filePath, 'utf8');
     const parsed = JSON.parse(raw);
     return createFootballData(parsed);
-  } catch (err: any) {
-    if (err && err.code === 'ENOENT') {
+  } catch (err) {
+    if (isObject(err) && err.code === 'ENOENT') {
       return createFootballData();
     }
     throw err;
@@ -1033,7 +1037,7 @@ export function saveFootballData(
   const metadata = options?.metadata
     ? buildDatasetMetadata({
         .../** @type {Record<string, unknown>} */ (data.metadata || {}),
-        .../** @type {Record<string, unknown>} */ (options.metadata),
+        .../** @type {Record<string, unknown>} */ options.metadata,
       })
     : normaliseDatasetMetadata(data.metadata);
 
