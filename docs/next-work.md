@@ -11,7 +11,11 @@ The published baseline is [v1.1.0](./release-notes/v1.1.0.md). The [v1.2.0 candi
 
 ## Coverage Baseline
 
-The [v1.2.0 coverage baseline](./release-notes/v1.2.0.md#coverage-baseline) records Jest results and the season fixture inventory together. Refresh it with `pnpm test:coverage --runInBand` and `pnpm integration:coverage` on the candidate head.
+Measured on November 30, 2026 on the release candidate based on main through PR #104.
+
+- `pnpm test:coverage --runInBand` passed 332 tests in 46 suites. Jest reported **87.11% statements, 75.20% branches, 92.71% functions and 90.17% lines**. Statement coverage is 7.89 percentage points below the 95% target.
+- `pnpm integration:coverage` counted **77 of 138 unique starting seasons (55.8%)**, with 49 page fixtures, 33 saved overview fixtures and 11 lower-tier fixtures covering 43 tables. The inventory also tracks 10 club fixtures.
+- The complete integration run, including live Wikipedia, passed 274 tests in nine suites. The saved-fixture run passed 206 tests in eight suites. The fixture inventory counts seasons represented by its inputs, including live-page fixtures.
 
 The five excluded files under `scripts/csv-data/` belong to the archived `england.csv` workflow. `generate-tier-files.js` splits the CSV by tier, `group-by-season-from-tier-files.js` partitions those files by season, `generate-club-name-ids.js` extracts archive club names, `tier1-league-tables-parser.js` reconstructs standings from grouped CSVs, and `tier1-promotion-relegation-stats.js` summarizes movement in those standings. Maintained Wikipedia data modules and their JavaScript entry points remain in the denominator.
 

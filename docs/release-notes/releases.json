@@ -1,11 +1,11 @@
 [
   {
     "tag": "v1.2.0",
-    "title": "Historical standings corrections and lower-tier audits",
+    "title": "Historical standings and club movement corrections",
     "date": "2026-11-30",
     "type": "data",
     "schemaCompatibility": "compatible",
-    "summary": "Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings, checks season-to-season movement, and extends strict TypeScript to the data verifiers and club generators."
+    "summary": "Corrects standings, points and club movement across 25 of 138 seasons. No seasons were added or removed."
   },
   {
     "tag": "v1.1.0",

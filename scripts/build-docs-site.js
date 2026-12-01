@@ -635,7 +635,7 @@ function buildRelease(tag, summary) {
   };
 }
 
-function buildSiteData() {
+function buildSiteData(releases) {
   const packageJson = readJson('package.json');
   const allSeasons = readJson('data-output/all-seasons.json');
   const clubMetadata = readJson('data/club-metadata.json');
@@ -652,7 +652,9 @@ function buildSiteData() {
   const gitTags = getGitTags();
   const currentTag = getCurrentReleaseTag(packageJson.version, gitTags);
   const tags = [...new Set([currentTag, ...gitTags])].sort(compareTagsDescending);
-  const releaseSummary = `${firstSeason}-${latestSeason}. ${seasonCount} seasons. ${clubCount} club metadata records.`;
+  const releaseSummary =
+    releases.find((release) => release.tag === currentTag)?.summary ||
+    `${firstSeason}-${latestSeason}. ${seasonCount} seasons. ${clubCount} club metadata records.`;
   const latestRelease = {
     ...buildRelease(currentTag, releaseSummary),
     notesUrl: `${REPO_URL}/releases/latest`,
@@ -802,9 +804,10 @@ function buildSiteData() {
 
 async function renderSite() {
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
-  const siteData = buildSiteData();
+  const releases = getReleaseManifest();
+  const siteData = buildSiteData(releases);
   const schemaDocs = await renderSchemaDocs(getSchemaFiles());
-  const releaseDocs = await renderReleaseDocs(getReleaseManifest());
+  const releaseDocs = await renderReleaseDocs(releases);
   return {
     html: await formatGenerated(Mustache.render(template, siteData), {
       filepath: OUTPUT_PATH,

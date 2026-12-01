@@ -54,14 +54,13 @@ jobs:
           TAG_NAME="${GITHUB_REF#refs/tags/}"
           echo "tag=${TAG_NAME}" >> "$GITHUB_OUTPUT"
 
+      - name: Load previous release dataset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/release-baseline.sh "$GITHUB_REF_NAME" release-baseline/all-seasons.previous.json
+
       - name: Generate Wikipedia datasets
         run: |
-          mkdir -p release-baseline
-          if [ -f data-output/all-seasons.json ]; then
-            cp data-output/all-seasons.json release-baseline/all-seasons.previous.json
-          else
-            printf '%s\n' '{"seasons":{}}' > release-baseline/all-seasons.previous.json
-          fi
           rm -rf data-output
           mkdir -p data-output
           pnpm wiki:build:overview
@@ -76,8 +75,6 @@ jobs:
           pnpm exec node wikipedia/data/build-release-notes.js \
             --tag "${{ steps.release_meta.outputs.tag }}" \
             --diff ./data-output/release-diff.json \
-            --current ./data-output/all-seasons.json \
-            --club-metadata ./data/club-metadata.json \
             --manual "./docs/release-notes/${{ steps.release_meta.outputs.tag }}.md" \
             --output ./data-output/release-notes.md
 

@@ -107,51 +107,9 @@ test('release diff and Markdown preserve division changes and season order', () 
 
     Curated.
 
-    ## Published Data
+    ## Data Changes
 
-    - Season coverage: 1900-1902 (3 season records)
-    - League table records: 1 tier tables
-    - Club metadata records: 0
-    - Club status split: 0 active, 0 historical, 0 unknown
-    - Clubs with source-backed lifecycle events: 0
-    - Clubs with tracked absence explanations: 0
-
-    ## Data Change Summary
-
-    - Seasons before: 1
-    - Seasons after: 3
-    - Added seasons: 2
-    - Removed seasons: 0
-    - Changed seasons: 1
-    - Added season keys: 1901, 1902
-
-    Changed seasons:
-    - 1900: 1 changed tier(s)
-
-    ## Validation
-
-    Release data is regenerated from the Wikipedia overview pipeline and checked before publishing.
-
-    - Jest unit tests
-    - Wikipedia integration tests
-    - ESLint
-    - Prettier format check
-    - FootballData structural validation
-    - Club continuity and historical-reason validation
-    - Table points-order validation, with known points-per-game and source-order exceptions explicitly exempted
-
-    ## Assets
-
-    - \`all-seasons.json\`
-    - \`all-seasons.min.json\`
-    - \`wiki_overview_tables_by_season.json\`
-    - \`wiki_overview_tables_by_season.min.json\`
-    - \`club-metadata.json\`
-    - \`release-diff.json\`
-    - \`release-diff.md\`
-    - \`release-notes.md\`
-
-    The detailed machine diff is attached as \`release-diff.json\`; the compact markdown diff is attached as \`release-diff.md\`.
+    Season comparison: 1 before, 3 after, 2 added, 0 removed, 1 changed.
     "
   `);
 });

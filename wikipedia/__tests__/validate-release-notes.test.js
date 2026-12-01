@@ -92,3 +92,17 @@ Ready.
     expect(result.errors).toEqual([]);
   });
 });
+
+test('modern notes reject internal sections, coverage details and overlong copy', () => {
+  const note = '# v1.2.0\n\n## Summary\nCorrections.\n\n## Data Changes\nRevised standings.';
+  const validate = (extra) => validateReleaseNoteMarkdown(note + extra, { tag: 'v1.2.0' });
+  expect(validate('')).toEqual([]);
+  for (const extra of [
+    '\n## Worker notes\nDraft.',
+    '\n### Coverage Baseline',
+    '\nPassed 100 tests.',
+    ' details'.repeat(250),
+  ]) {
+    expect(validate(extra).length).toBeGreaterThan(0);
+  }
+});
