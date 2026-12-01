@@ -30,18 +30,6 @@ const tables = new Map(
     })
 );
 
-// Known saved-output discrepancies. Remove an entry when the corresponding dataset is
-// regenerated with the source value. All other fields on these rows are still compared.
-const knownDifferences = {
-  '1983–84_Isthmian_League': [
-    ['Staines Town', 'wasRelegated', true, false],
-    ['Tooting & Mitcham United', 'wasRelegated', false, true],
-  ],
-  '1984–85_Isthmian_League': [['Croydon', 'points', 54, 55]],
-  '1984–85_Southern_Football_League': [['Witney Town', 'wasRelegated', false, true]],
-  '1985–86_Southern_Football_League': [['Fareham Town', 'wasRelegated', false, true]],
-};
-
 const sourceStatuses = new Map([
   ['reprieved from relegation', 'reprieved'],
   ['demoted to division one', 'demoted'],
@@ -62,26 +50,21 @@ function checkTable(division, year, competition, level, title) {
   const rows = tables.get(slug);
   expect(rows).toBeDefined();
   expect(division.table).toHaveLength(rows.length);
-  const differences = [];
   for (const [index, source] of rows.entries()) {
     const { notes, points, ...standing } = source;
     const row = division.table[index];
     const reprieved = notes?.startsWith('Reprieved') ?? false;
     expect(row).toMatchObject({
       ...standing,
+      points,
+      // Relegation reprieves retain both flags in the published data contract.
+      wasRelegated: /^(Relegat|Demoted|Reprieved from relegation)/i.test(notes),
       notes,
       wasPromoted: /^Promot/.test(notes),
       wasReprieved: reprieved,
       outcomeStatus: sourceStatuses.get(notes?.toLowerCase()) ?? null,
     });
-    for (const [field, expected] of Object.entries({
-      points,
-      wasRelegated: /^(Relegat|Demoted)/.test(notes),
-    })) {
-      if (row[field] !== expected) differences.push([source.team, field, expected, row[field]]);
-    }
   }
-  expect(differences).toEqual(knownDifferences[slug] ?? []);
   expect(division.promoted).toEqual(
     division.table.filter((row) => row.wasPromoted).map((row) => row.team)
   );

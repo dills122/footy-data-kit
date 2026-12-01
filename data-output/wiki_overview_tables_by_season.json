@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-overview",
-    "generatedAt": "2026-11-20T02:48:42.586Z",
-    "gitSha": "ad3d930",
+    "generatedAt": "2026-12-01T00:42:57.535Z",
+    "gitSha": "e7d8b18",
     "buildOptions": {
       "startYear": 1888,
       "endYear": 2025,
@@ -141010,6 +141010,7 @@
           "Gosport Borough",
           "Dorchester Town",
           "Stourbridge",
+          "Staines Town",
           "Tooting & Mitcham United",
           "Bromley"
         ],
@@ -142197,7 +142198,7 @@
                 "goalAverage": null,
                 "points": 54,
                 "notes": "Demoted to Division One",
-                "wasRelegated": false,
+                "wasRelegated": true,
                 "wasPromoted": false,
                 "isExpansionTeam": false,
                 "wasReElected": false,
@@ -142366,6 +142367,7 @@
               }
             ],
             "relegated": [
+              "Staines Town",
               "Tooting & Mitcham United",
               "Bromley"
             ],
@@ -145978,7 +145980,7 @@
                 "goalsAgainst": 63,
                 "goalDifference": -1,
                 "goalAverage": null,
-                "points": 55,
+                "points": 54,
                 "notes": null,
                 "wasRelegated": false,
                 "wasPromoted": false,
@@ -179172,7 +179174,7 @@
             "points": 75,
             "notes": "No promotion",
             "wasRelegated": false,
-            "wasPromoted": true,
+            "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -179604,9 +179606,7 @@
           "Slough Town",
           "Witton Albion"
         ],
-        "promoted": [
-          "Kidderminster Harriers"
-        ],
+        "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
           "sourceUrl": "https://en.wikipedia.org/wiki/1993–94_Football_Conference",
@@ -183051,7 +183051,7 @@
             "points": 80,
             "notes": "No promotion",
             "wasRelegated": false,
-            "wasPromoted": true,
+            "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -183483,9 +183483,7 @@
           "Stafford Rangers",
           "Yeovil Town"
         ],
-        "promoted": [
-          "Macclesfield Town"
-        ],
+        "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
           "sourceUrl": "https://en.wikipedia.org/wiki/1994–95_Football_Conference",
@@ -183516,7 +183514,6 @@
         "promoted": [
           "Morecambe",
           "Hednesford Town",
-          "Enfield",
           "Slough Town"
         ],
         "metadata": {
@@ -184483,7 +184480,7 @@
                 "points": 93,
                 "notes": "Due to Financial concerns, promotion to the Football Conference was rejected",
                 "wasRelegated": false,
-                "wasPromoted": true,
+                "wasPromoted": false,
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
@@ -184916,7 +184913,6 @@
               "Wokingham Town"
             ],
             "promoted": [
-              "Enfield",
               "Slough Town"
             ],
             "metadata": {
@@ -186926,7 +186922,7 @@
             "points": 91,
             "notes": "No promotion",
             "wasRelegated": false,
-            "wasPromoted": true,
+            "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -187358,9 +187354,7 @@
           "Runcorn",
           "Dagenham & Redbridge"
         ],
-        "promoted": [
-          "Stevenage Borough"
-        ],
+        "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
           "sourceUrl": "https://en.wikipedia.org/wiki/1995–96_Football_Conference",

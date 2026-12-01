@@ -104,6 +104,24 @@ describe('league-table-parser', () => {
     ]);
   });
 
+  test.each([
+    ['No promotion', false, false],
+    ['Due to Financial concerns, promotion to the Football Conference was rejected', false, false],
+    ['Promotion to the Football Conference', true, false],
+    ['Demoted to Division One', false, true],
+  ])('parses the movement note "%s"', (note, wasPromoted, wasRelegated) => {
+    const $ = cheerio.load(`
+      <table><tr><th>Pos</th><th>Team</th><th>Pts</th><th>Notes</th></tr>
+        <tr><td>1</td><th scope="row">Club</th><td>54<sup class="reference">[a]</sup></td><td>${note}</td></tr>
+      </table>
+    `);
+    expect(parseLeagueTableRows($, $('table'))[0]).toMatchObject({
+      points: 54,
+      wasPromoted,
+      wasRelegated,
+    });
+  });
+
   test('marks reprieved rows from re-election and relegation notes', () => {
     const html = `
       <table class="wikitable">
