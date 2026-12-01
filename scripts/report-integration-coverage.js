@@ -6,6 +6,7 @@ import testPages from '../wikipedia/__integration_tests__/config.js';
 import { lowerTierFixtures } from '../wikipedia/__integration_tests__/lower-tiers.config.js';
 
 import { roadmapBoundaryFixtures } from '../wikipedia/__integration_tests__/roadmap-boundaries.config.js';
+import { seasonPlacements } from '../wikipedia/__integration_tests__/season-placements.config.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -261,7 +262,7 @@ export function runIntegrationCoverageReport(argv = process.argv.slice(2)) {
     pages: testPages,
     dataset,
     lowerTierFixtures,
-    savedOverviewFixtures: roadmapBoundaryFixtures,
+    savedOverviewFixtures: [...roadmapBoundaryFixtures, ...seasonPlacements],
   });
 
   if (args.json) {
