@@ -19,6 +19,12 @@ const config = {
     // data-output/, and development/test tooling (.mjs/.cjs) are outside scope.
     'wikipedia/**/*.{js,ts}',
     'scripts/**/*.{js,ts}',
+    // Archive CSV workflow (scripts/csv-data/README.md), outside the Wikipedia pipeline.
+    '!scripts/csv-data/generate-tier-files.js', // Split england.csv by tier.
+    '!scripts/csv-data/group-by-season-from-tier-files.js', // Partition those CSVs by season.
+    '!scripts/csv-data/generate-club-name-ids.js', // Extract the archive club-name list.
+    '!scripts/csv-data/tier1-league-tables-parser.js', // Reconstruct standings from grouped CSVs.
+    '!scripts/csv-data/tier1-promotion-relegation-stats.js', // Summarize archive standings.
     // Test harnesses and fixtures exercise the pipeline.
     '!**/__tests__/**',
     '!**/__integration_tests__/**',

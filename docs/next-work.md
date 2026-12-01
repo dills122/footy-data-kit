@@ -1,17 +1,19 @@
 # Next Work
 
-The published baseline is [v1.1.0](./release-notes/v1.1.0.md). The [v1.2.0 candidate](./release-notes/v1.2.0.md) includes changes through PR #102. The [roadmap](./roadmap.md#v12-definition-of-done) records the status of the milestone.
+The published baseline is [v1.1.0](./release-notes/v1.1.0.md). The [v1.2.0 candidate](./release-notes/v1.2.0.md) includes changes through PR #104. The [roadmap](./roadmap.md#v12-definition-of-done) records the status of the milestone.
 
 ## Active Focus
 
-1. Before opening the pre-release PR, incorporate the merged coverage and TypeScript work, rerun the checks, and update the [coverage baseline](#coverage-baseline).
-2. Increase branch coverage in the release diff and schema verifier. Finish typing the football-data verifier and remaining parser and builder boundaries.
+1. Review the v1.2.0 pre-release checks and data diff before the maintainer merges the PR.
+2. Increase branch coverage in the release diff and schema verifier. The overview parser, release diff and notes, persistence and config, football-data and club continuity verifiers, and club metadata and asset generators now use strict TypeScript. Continue with the remaining JavaScript parser and builder boundaries.
 3. Complete live comparisons for the later tier 5 and level 6 seasons where rate limits interrupted the audit. The historical promotion denials, demotion, points and reprieve questions have been resolved. [Audit evidence](./wikipedia-source-issues.md#audit-notes)
 4. Review the release diff after the final rebuild. The latest metadata refresh generated zero lifecycle findings across 375 clubs.
 
 ## Coverage Baseline
 
 The [v1.2.0 coverage baseline](./release-notes/v1.2.0.md#coverage-baseline) records Jest results and the season fixture inventory together. Refresh it with `pnpm test:coverage --runInBand` and `pnpm integration:coverage` on the candidate head.
+
+The five excluded files under `scripts/csv-data/` belong to the archived `england.csv` workflow. `generate-tier-files.js` splits the CSV by tier, `group-by-season-from-tier-files.js` partitions those files by season, `generate-club-name-ids.js` extracts archive club names, `tier1-league-tables-parser.js` reconstructs standings from grouped CSVs, and `tier1-promotion-relegation-stats.js` summarizes movement in those standings. Maintained Wikipedia data modules and their JavaScript entry points remain in the denominator.
 
 ## Reference Notes
 

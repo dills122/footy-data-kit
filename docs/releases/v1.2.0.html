@@ -6,7 +6,7 @@
     <title>v1.2.0 release notes | footy-data-kit</title>
     <meta
       name="description"
-      content="Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings, and adds season-to-season checks for elections, reprieves and regional placements."
+      content="Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings, checks season-to-season movement, and extends strict TypeScript to the data verifiers and club generators."
     />
     <link rel="stylesheet" href="../styles.css" />
   </head>
@@ -16,8 +16,9 @@
         <p class="eyebrow">release notes</p>
         <h1>v1.2.0</h1>
         <p class="lede">
-          Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings, and
-          adds season-to-season checks for elections, reprieves and regional placements.
+          Corrects promotion denials, demotions and points, refreshes the 1888–2025 standings,
+          checks season-to-season movement, and extends strict TypeScript to the data verifiers and
+          club generators.
         </p>
       </header>
 
@@ -110,9 +111,10 @@
           </li>
           <li>
             Strict TypeScript now covers season rules, the overview parser, schema verification,
-            release diff and note tooling, dataset persistence, output combination and shared
-            configuration. JavaScript entry points preserve the existing imports and commands for
-            the migrated modules.
+            release diff and note tooling, dataset persistence, output combination, shared
+            configuration, football-data and club continuity verification, club metadata and asset
+            generation, and crest discovery and status-reason helpers. JavaScript entry points
+            preserve the existing imports and commands for the migrated modules.
           </li>
         </ul>
         <h2>Validation</h2>
@@ -129,15 +131,12 @@
           did lint, formatting, strict typechecking and release-note and generated-docs checks.
         </p>
         <h3>Coverage Baseline</h3>
-        <p>
-          Measured on November 30, 2026 on the release candidate based on main through PR #102.
-          Refresh these numbers together before opening the pre-release PR.
-        </p>
+        <p>Measured on November 30, 2026 on the release candidate based on main through PR #104.</p>
         <ul>
           <li>
-            <code>pnpm test:coverage --runInBand</code> passed 307 tests in 37 suites. Jest reported
-            <strong>79.77% statements, 70.67% branches, 85.88% functions and 82.44% lines</strong>.
-            Statement coverage is 15.23 percentage points below the 95% target.
+            <code>pnpm test:coverage --runInBand</code> passed 332 tests in 46 suites. Jest reported
+            <strong>87.11% statements, 75.20% branches, 92.71% functions and 90.17% lines</strong>.
+            Statement coverage is 7.89 percentage points below the 95% target.
           </li>
           <li>
             <code>pnpm integration:coverage</code> counted
@@ -146,8 +145,9 @@
             also tracks 10 club fixtures.
           </li>
           <li>
-            The saved-fixture integration run passed 206 tests in eight suites. The fixture
-            inventory counts seasons represented by its inputs, including live-page fixtures.
+            The complete integration run, including live Wikipedia, passed 274 tests in nine suites.
+            The saved-fixture run passed 206 tests in eight suites. The fixture inventory counts
+            seasons represented by its inputs, including live-page fixtures.
           </li>
         </ul>
         <h2>Consumer Notes</h2>
@@ -161,9 +161,18 @@
         <p>
           Modern lower-tier live comparisons reached 2016–17 before Wikipedia rate limiting. Later
           checks used saved rows and subsequent membership. Level 7 remains outside the supported
-          scope. The football-data verifier and several parser and builder modules still use
-          JavaScript. Club crest licensing and outstanding asset review items carry forward from
-          v1.1.0.
+          scope. Several parser and builder modules still use JavaScript. Club crest licensing and
+          outstanding asset review items carry forward from v1.1.0.
+        </p>
+        <p>
+          The five excluded files under <code>scripts/csv-data/</code> belong to the archived
+          <code>england.csv</code> workflow. <code>generate-tier-files.js</code> splits the CSV by
+          tier, <code>group-by-season-from-tier-files.js</code> partitions those files by season,
+          <code>generate-club-name-ids.js</code> extracts archive club names,
+          <code>tier1-league-tables-parser.js</code> reconstructs standings from grouped CSVs, and
+          <code>tier1-promotion-relegation-stats.js</code> summarizes movement in those standings.
+          Maintained Wikipedia data modules and their JavaScript entry points remain in the
+          denominator.
         </p>
       </section>
 
