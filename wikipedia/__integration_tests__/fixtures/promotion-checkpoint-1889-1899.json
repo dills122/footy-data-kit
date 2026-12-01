@@ -1,0 +1,238 @@
+{
+  "1889": {
+    "promoted": [],
+    "relegated": ["Stoke"],
+    "topFlight": [
+      "Preston North End",
+      "Everton",
+      "Blackburn Rovers",
+      "Wolverhampton Wanderers",
+      "West Bromwich Albion",
+      "Accrington",
+      "Derby County",
+      "Aston Villa",
+      "Bolton Wanderers",
+      "Notts County",
+      "Burnley",
+      "Stoke"
+    ]
+  },
+  "1890": {
+    "promoted": [],
+    "relegated": [],
+    "topFlight": [
+      "Everton",
+      "Preston North End",
+      "Notts County",
+      "Wolverhampton Wanderers",
+      "Bolton Wanderers",
+      "Blackburn Rovers",
+      "Sunderland",
+      "Burnley",
+      "Aston Villa",
+      "Accrington",
+      "Derby County",
+      "West Bromwich Albion"
+    ]
+  },
+  "1891": {
+    "promoted": [],
+    "relegated": ["Darwen"],
+    "topFlight": [
+      "Sunderland",
+      "Preston North End",
+      "Bolton Wanderers",
+      "Aston Villa",
+      "Everton",
+      "Wolverhampton Wanderers",
+      "Burnley",
+      "Notts County",
+      "Blackburn Rovers",
+      "Derby County",
+      "Accrington",
+      "West Bromwich Albion",
+      "Stoke",
+      "Darwen"
+    ]
+  },
+  "1892": {
+    "promoted": ["Sheffield United", "Darwen"],
+    "relegated": [],
+    "topFlight": [
+      "Sunderland",
+      "Preston North End",
+      "Everton",
+      "Aston Villa",
+      "Bolton Wanderers",
+      "Burnley",
+      "Stoke",
+      "West Bromwich Albion",
+      "Blackburn Rovers",
+      "Nottingham Forest",
+      "Wolverhampton Wanderers",
+      "The Wednesday",
+      "Derby County",
+      "Notts County",
+      "Accrington",
+      "Newton Heath"
+    ]
+  },
+  "1893": {
+    "promoted": ["Liverpool", "Small Heath"],
+    "relegated": [],
+    "topFlight": [
+      "Aston Villa",
+      "Sunderland",
+      "Derby County",
+      "Blackburn Rovers",
+      "Burnley",
+      "Everton",
+      "Nottingham Forest",
+      "West Bromwich Albion",
+      "Wolverhampton Wanderers",
+      "Sheffield United",
+      "Stoke",
+      "The Wednesday",
+      "Bolton Wanderers",
+      "Preston North End",
+      "Darwen",
+      "Newton Heath"
+    ]
+  },
+  "1894": {
+    "promoted": ["Bury"],
+    "relegated": [],
+    "topFlight": [
+      "Sunderland",
+      "Everton",
+      "Aston Villa",
+      "Preston North End",
+      "Blackburn Rovers",
+      "Sheffield United",
+      "Nottingham Forest",
+      "The Wednesday",
+      "Burnley",
+      "Bolton Wanderers",
+      "Wolverhampton Wanderers",
+      "Small Heath",
+      "West Bromwich Albion",
+      "Stoke",
+      "Derby County",
+      "Liverpool"
+    ]
+  },
+  "1895": {
+    "promoted": ["Liverpool"],
+    "relegated": [],
+    "topFlight": [
+      "Aston Villa",
+      "Derby County",
+      "Everton",
+      "Bolton Wanderers",
+      "Sunderland",
+      "Stoke",
+      "The Wednesday",
+      "Blackburn Rovers",
+      "Preston North End",
+      "Burnley",
+      "Bury",
+      "Sheffield United",
+      "Nottingham Forest",
+      "Wolverhampton Wanderers",
+      "Small Heath",
+      "West Bromwich Albion"
+    ]
+  },
+  "1896": {
+    "promoted": ["Notts County"],
+    "relegated": [],
+    "topFlight": [
+      "Aston Villa",
+      "Sheffield United",
+      "Derby County",
+      "Preston North End",
+      "Liverpool",
+      "The Wednesday",
+      "Everton",
+      "Bolton Wanderers",
+      "Bury",
+      "Wolverhampton Wanderers",
+      "Nottingham Forest",
+      "West Bromwich Albion",
+      "Stoke",
+      "Blackburn Rovers",
+      "Sunderland",
+      "Burnley"
+    ]
+  },
+  "1897": {
+    "promoted": ["Burnley", "Newcastle United"],
+    "relegated": [],
+    "topFlight": [
+      "Sheffield United",
+      "Sunderland",
+      "Wolverhampton Wanderers",
+      "Everton",
+      "The Wednesday",
+      "Aston Villa",
+      "West Bromwich Albion",
+      "Nottingham Forest",
+      "Liverpool",
+      "Derby County",
+      "Bolton Wanderers",
+      "Preston North End",
+      "Notts County",
+      "Bury",
+      "Blackburn Rovers",
+      "Stoke"
+    ]
+  },
+  "1898": {
+    "promoted": ["Manchester City", "Glossop North End"],
+    "relegated": ["Bolton Wanderers", "The Wednesday"],
+    "topFlight": [
+      "Aston Villa",
+      "Liverpool",
+      "Burnley",
+      "Everton",
+      "Notts County",
+      "Blackburn Rovers",
+      "Sunderland",
+      "Wolverhampton Wanderers",
+      "Derby County",
+      "Bury",
+      "Nottingham Forest",
+      "Stoke",
+      "Newcastle United",
+      "West Bromwich Albion",
+      "Preston North End",
+      "Sheffield United",
+      "Bolton Wanderers",
+      "The Wednesday"
+    ]
+  },
+  "1899": {
+    "promoted": ["The Wednesday", "Bolton Wanderers"],
+    "relegated": ["Burnley", "Glossop"],
+    "topFlight": [
+      "Aston Villa",
+      "Sheffield United",
+      "Sunderland",
+      "Wolverhampton Wanderers",
+      "Newcastle United",
+      "Derby County",
+      "Manchester City",
+      "Nottingham Forest",
+      "Stoke",
+      "Liverpool",
+      "Everton",
+      "Bury",
+      "West Bromwich Albion",
+      "Blackburn Rovers",
+      "Notts County",
+      "Preston North End",
+      "Burnley",
+      "Glossop"
+    ]
+  }
+}
