@@ -1,13 +1,13 @@
 # Next Work
 
-The published baseline is [v1.1.0](./release-notes/v1.1.0.md). The [v1.2.0 candidate](./release-notes/v1.2.0.md) includes changes through PR #104. The [roadmap](./roadmap.md#v12-definition-of-done) records the status of the milestone.
+The published baseline is [v1.2.0](./release-notes/v1.2.0.md). The [next release plan](./next-release-plan.md) sets out proposed v1.3 and v2.0 scope, owners and decisions.
 
 ## Active Focus
 
-1. Review the v1.2.0 pre-release checks and data diff before the maintainer merges the PR.
+1. Agree on the v1.3 coverage gates and v2.0 contract scope in the next release plan.
 2. Increase branch coverage in the release diff and schema verifier. The overview parser, release diff and notes, persistence and config, football-data and club continuity verifiers, and club metadata and asset generators now use strict TypeScript. Continue with the remaining JavaScript parser and builder boundaries.
 3. Complete live comparisons for the later tier 5 and level 6 seasons where rate limits interrupted the audit. The historical promotion denials, demotion, points and reprieve questions have been resolved. [Audit evidence](./wikipedia-source-issues.md#audit-notes)
-4. Review the release diff after the final rebuild. The latest metadata refresh generated zero lifecycle findings across 375 clubs.
+4. Review the release diff after the next rebuild. The latest metadata refresh generated zero lifecycle findings across 375 clubs.
 
 ## Coverage Baseline
 

@@ -33,15 +33,12 @@ Operating principles:
 
 ## Current Baseline
 
-Published release: [v1.1.0](./release-notes/v1.1.0.md). The next candidate is
-[v1.2.0](./release-notes/v1.2.0.md), a compatible minor data release for the
-tier 5/6 audit, historical movement corrections, fixture expansion and TypeScript
-migration. The current release-preparation baseline includes PRs through #104.
+[v1.2.0](./release-notes/v1.2.0.md) shipped the tier 5/6 audit, historical movement corrections, fixture expansion and TypeScript migration. The [next release plan](./next-release-plan.md) proposes v1.3 and the path to v2.0.
 
 - The overview scraper supplies the maintained dataset. Data checks cover schema shape, standings, club membership across seasons and historical absence reasons.
 - Release automation checks rebuild completeness, generates diffs, publishes assets and deploys docs.
 - Row-level administrative outcomes use `outcomeStatus`. The audit distinguishes same-level placements, denied promotions, reprieves and club closures.
-- The [coverage baseline](./next-work.md#coverage-baseline) records the unit and integration measurements for this candidate.
+- The [coverage baseline](./next-work.md#coverage-baseline) records the unit and integration measurements for v1.2.0.
 - Strict TypeScript now covers shared config, season rules, schema verification, persistence, normalizers, the overview parser, release diff and notes, football-data and club continuity verification, and club metadata and asset generation. Several parser and builder implementations remain JavaScript.
 - Club metadata has a documented v1 contract and audit boundary, including which
   fields are generated observations, curated/source-backed history, derived
@@ -211,10 +208,10 @@ Shipped scope:
   metadata with provenance and review flags.
 
 The [completed phase 0-3 plan](./post-v1-phase-0-3-plan.md) records the original
-implementation scope. V1.2 carries forward tier 5/6 vetting and further
+implementation scope. V1.2 continued tier 5/6 vetting and further
 TypeScript migration; generated coverage is not a claim of fully vetted data.
 
-## V1.2: Tier 5/6 Vetting, Weird Cases, And Coverage Maturity
+## V1.2: Tier 5/6 Vetting, Weird Cases, And Coverage Maturity (Released)
 
 Purpose:
 
@@ -262,7 +259,7 @@ TypeScript:
 
 - **Tier 5/6 vetting — partial.** The audit covers 1979–2025, with corrected standings and fixtures for the disputed outcomes. Later modern checks used saved standings and subsequent membership after live comparisons reached 2016–17. Full live corroboration remains open.
 - **Weird cases and season matrix — expanded.** Fixtures cover elections, war boundaries, regional splits and transfers, playoff and restructure placements, deductions, reprieves, expulsions and COVID points per game. New cases compare adjacent seasons and check early promotion build finalization. The fixture inventory measures the starting seasons represented.
-- **Maintained-code coverage — below target.** The [candidate baseline](./next-work.md#coverage-baseline) gives all four Jest measures, the gap to 95% and the integration matrix.
+- **Maintained-code coverage — below target.** The [release baseline](./next-work.md#coverage-baseline) gives all four Jest measures, the gap to 95% and the integration matrix.
 - **TypeScript — core paths covered.** Data contracts, shared config, normalization, persistence and the Wikipedia data verifiers now have strict implementations. Remaining JavaScript parser and builder boundaries are follow-up work.
 - **Validation.** See the [coverage baseline](./next-work.md#coverage-baseline) for unit and integration results.
 
