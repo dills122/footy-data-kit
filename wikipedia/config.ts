@@ -759,6 +759,14 @@ export const WIKIPEDIA_LOWER_TIER_COMPETITION_SOURCES = Object.freeze([
     startSeason: 2015,
     competitionSlug: 'National_League',
     levels: Object.freeze([5, 6]),
+    rowFlagOverrides: Object.freeze({
+      2018: Object.freeze({
+        'National League': Object.freeze({
+          // Aldershot’s points footnote records the reprieve after Gateshead’s demotion.
+          'Aldershot Town': Object.freeze({ wasReprieved: true, outcomeStatus: 'reprieved' }),
+        }),
+      }),
+    }),
   }),
 ]);
 
