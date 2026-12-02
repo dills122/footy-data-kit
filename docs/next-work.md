@@ -4,18 +4,18 @@ The published baseline is [v1.2.0](./release-notes/v1.2.0.md). The [next release
 
 ## Active Focus
 
-1. Agree on the v1.3 coverage gates and v2.0 contract scope in the next release plan.
-2. Increase branch coverage in the release diff and schema verifier. The overview parser, release diff and notes, persistence and config, football-data and club continuity verifiers, and club metadata and asset generators now use strict TypeScript. Continue with the remaining JavaScript parser and builder boundaries.
-3. Complete live comparisons for the later tier 5 and level 6 seasons where rate limits interrupted the audit. The historical promotion denials, demotion, points and reprieve questions have been resolved. [Audit evidence](./wikipedia-source-issues.md#audit-notes)
-4. Review the release diff after the next rebuild. The latest metadata refresh generated zero lifecycle findings across 375 clubs.
+1. Land the upcoming Aldershot Town reprieve fix and check the Gateshead and Aldershot rows against their next-season divisions. Capture the other reprieve cases identified in the [source audit handoff](./wikipedia-source-issues.md#v13-audit-handoffs).
+2. Review the candidate rebuild against the shipped v1.2.0 assets. Explain changed rows, verify the schemas and refresh the measurements below last. Confirm the release credential before the pre-release merge.
+3. Continue saved-fixture work in the early First and Second Division seasons. The new regional and national Third Division fixtures check champions against next-season membership, and the wartime fixtures check suspension and the absence of official tables. [Fixture expansion](https://github.com/dills122/footy-data-kit/pull/109)
+4. Use the typed classic division parser as the starting point for further behavior-preserving conversions. For v2, decide how cited history should interact with observed table events. [Release plan](./next-release-plan.md)
 
 ## Coverage Baseline
 
-Measured on November 30, 2026 on the release candidate based on main through PR #104.
-
-- `pnpm test:coverage --runInBand` passed 332 tests in 46 suites. Jest reported **87.11% statements, 75.20% branches, 92.71% functions and 90.17% lines**. Statement coverage is 7.89 percentage points below the 95% target.
-- `pnpm integration:coverage` counted **77 of 138 unique starting seasons (55.8%)**, with 49 page fixtures, 33 saved overview fixtures and 11 lower-tier fixtures covering 43 tables. The inventory also tracks 10 club fixtures.
-- The complete integration run, including live Wikipedia, passed 274 tests in nine suites. The saved-fixture run passed 206 tests in eight suites. The fixture inventory counts seasons represented by its inputs, including live-page fixtures.
+> **Provisional v1.3 batch measurements — release prep refreshes this block last.**
+>
+> - Maintained-code statement coverage met the 95% target. The PR run measured 95.01% statements, 82.87% branches, 98.23% functions and 97.14% lines. [Unit coverage](https://github.com/dills122/footy-data-kit/pull/114)
+> - Integration fixtures represented 119/138 unique starting seasons (86.2%). The remaining gaps were 1893–1897, 1899–1904 and 1906–1913 inclusive. Every roadmap structural category had fixture representation. [Season inventory](https://github.com/dills122/footy-data-kit/pull/109)
+> - On the release candidate, rerun `pnpm test:coverage --runInBand` and `pnpm integration:coverage`. Replace the PR measurements here and check the season total against the rebuilt export.
 
 The five excluded files under `scripts/csv-data/` belong to the archived `england.csv` workflow. `generate-tier-files.js` splits the CSV by tier, `group-by-season-from-tier-files.js` partitions those files by season, `generate-club-name-ids.js` extracts archive club names, `tier1-league-tables-parser.js` reconstructs standings from grouped CSVs, and `tier1-promotion-relegation-stats.js` summarizes movement in those standings. Maintained Wikipedia data modules and their JavaScript entry points remain in the denominator.
 
