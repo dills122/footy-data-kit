@@ -253,3 +253,31 @@ describe('parseDivisionTable', () => {
     });
   });
 });
+
+describe('classic division header precedence', () => {
+  const section = (heading, team) => `
+    <section>
+      <h2>${heading}</h2>
+      <h3>Final standings</h3>
+      <div><table class="wikitable">
+        <tr><th>Pos</th><th>Club</th><th>Pts</th></tr>
+        <tr><td>1</td><td>${team}</td><td>42</td></tr>
+      </table></div>
+    </section>`;
+
+  const generic = section('<span id="League_table">League table</span>', 'Generic');
+  const headline = section('<span class="mw-headline">Second Division</span>', 'Headline');
+  const alias = section('<span id="Football_League_Second_Division"></span>', 'Alias');
+  const canonical = section('<span id="Second_Division"></span>', 'Canonical');
+
+  test.each([
+    [generic + headline + alias + canonical, 'Canonical'],
+    [generic + headline + alias, 'Alias'],
+    [generic + headline, 'Headline'],
+    [generic, 'Generic'],
+  ])('selects the expected nested standings (case %#)', (html, team) => {
+    expect(parseDivisionTable(html, 'second').map((row) => [row.team, row.points])).toEqual([
+      [team, 42],
+    ]);
+  });
+});
