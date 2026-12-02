@@ -38,7 +38,7 @@ Operating principles:
 - The overview scraper supplies the maintained dataset. Data checks cover schema shape, standings, club membership across seasons and historical absence reasons.
 - Release automation checks rebuild completeness, generates diffs, publishes assets and deploys docs.
 - Row-level administrative outcomes use `outcomeStatus`. The audit distinguishes same-level placements, denied promotions, reprieves and club closures.
-- The [coverage baseline](./next-work.md#coverage-baseline) records the unit and integration measurements for v1.2.0.
+- The [coverage baseline](./next-work.md#coverage-baseline) holds the provisional v1.3 batch measurements for release prep.
 - Strict TypeScript now covers shared config, season rules, schema verification, persistence, normalizers, the overview parser, release diff and notes, football-data and club continuity verification, and club metadata and asset generation. Several parser and builder implementations remain JavaScript.
 - Club metadata has a documented v1 contract and audit boundary, including which
   fields are generated observations, curated/source-backed history, derived
@@ -257,11 +257,19 @@ TypeScript:
 
 ### V1.2 Definition Of Done
 
-- **Tier 5/6 vetting — partial.** The audit covers 1979–2025, with corrected standings and fixtures for the disputed outcomes. Later modern checks used saved standings and subsequent membership after live comparisons reached 2016–17. Full live corroboration remains open.
+- **Tier 5/6 vetting — partial.** The audit covers 1979–2025, with corrected standings and fixtures for the disputed outcomes. Later modern checks used saved standings and subsequent membership after live comparisons reached 2016–17. The v1.3 audit subsequently checked the outstanding seasons.
 - **Weird cases and season matrix — expanded.** Fixtures cover elections, war boundaries, regional splits and transfers, playoff and restructure placements, deductions, reprieves, expulsions and COVID points per game. New cases compare adjacent seasons and check early promotion build finalization. The fixture inventory measures the starting seasons represented.
-- **Maintained-code coverage — below target.** The [release baseline](./next-work.md#coverage-baseline) gives all four Jest measures, the gap to 95% and the integration matrix.
+- **Maintained-code coverage — below target.** The v1.2 release missed the statement target. The v1.3 test batch subsequently met it.
 - **TypeScript — core paths covered.** Data contracts, shared config, normalization, persistence and the Wikipedia data verifiers now have strict implementations. Remaining JavaScript parser and builder boundaries are follow-up work.
-- **Validation.** See the [coverage baseline](./next-work.md#coverage-baseline) for unit and integration results.
+- **Validation.** See the [v1.2.0 release notes](./release-notes/v1.2.0.md) for the shipped baseline.
+
+## V1.3 batch on main
+
+- Offline discovery and dataset validation tests met the maintained-code statement target. Saved fixtures now cover every structural category below, including regional Third Division champions and wartime suspensions. [Provisional measurements](./next-work.md#coverage-baseline)
+- The classic First and Second Division table selector and header finder now use strict TypeScript and retain their JavaScript exports. [Parser migration](https://github.com/dills122/footy-data-kit/pull/110)
+- The lower-tier and wartime revision audit is complete. The upcoming Aldershot fix and remaining fixture cases are tracked in the [source register](./wikipedia-source-issues.md#v13-audit-handoffs).
+- Cited inputs for Stoke, Woolwich Arsenal and Bury support future history decisions. Applying overrides and setting precedence remain v2 contract work. [History evidence](./club-history-evidence-v1.3.md)
+- Release tooling drafts notes from a supplied diff, keeps JSON Hero optional and rehearses deterministic R2 archives locally. Uploads and backfill remain future work. [Tooling rehearsal](https://github.com/dills122/footy-data-kit/pull/112)
 
 ## Post-V1.2 Candidates
 
