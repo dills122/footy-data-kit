@@ -270528,8 +270528,8 @@
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 22,
@@ -295981,10 +295981,10 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-combined",
-    "generatedAt": "2026-12-01T01:25:34.459Z",
-    "gitSha": "08cbc55",
+    "generatedAt": "2026-12-02T23:09:13.012Z",
+    "gitSha": "f004749",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-23/data-output/wiki_overview_tables_by_season.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-38/data-output/wiki_overview_tables_by_season.json"
     ],
     "buildOptions": {
       "includeEmpty": false,

@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-overview",
-    "generatedAt": "2026-12-01T01:00:40.953Z",
-    "gitSha": "08cbc55",
+    "generatedAt": "2026-12-02T23:09:12.057Z",
+    "gitSha": "f004749",
     "buildOptions": {
       "startYear": 1888,
       "endYear": 2025,
@@ -270528,8 +270528,8 @@
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 22,
