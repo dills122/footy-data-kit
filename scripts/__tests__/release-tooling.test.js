@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+
+const run = (script, args, cwd) =>
+  execFileSync(
+    process.execPath,
+    [fileURLToPath(new URL('../' + script, import.meta.url)), ...args],
+    { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+  );
+function temporary(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'footy-release-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+test('draft uses diff facts and leaves rationale and migration decisions to the author', (t) => {
+  const dir = temporary(t);
+  const args = ['--tag', 'v1.3.0', '--diff', 'diff.json'];
+  writeFileSync(
+    join(dir, 'diff.json'),
+    JSON.stringify({
+      summary: {
+        beforeSeasonCount: 138,
+        afterSeasonCount: 138,
+        addedSeasonCount: 0,
+        removedSeasonCount: 0,
+        changedSeasonCount: 25,
+      },
+    })
+  );
+  const draft = run('draft-release-notes.js', args, dir);
+  assert.match(draft, /## Summary\n\n\[Explain why/);
+  assert.match(draft, /138 before, 138 after, 0 added, 0 removed, 25 changed\./);
+  assert.match(draft, /## Compatibility\n\n\[Describe migration/);
+  writeFileSync(join(dir, 'diff.json'), '{"summary":{}}');
+  assert.throws(() => run('draft-release-notes.js', args, dir), /Invalid release diff count/);
+});
+test('archive rehearsal orders and verifies immutable objects across reruns', (t) => {
+  const dir = temporary(t);
+  const git = (...args) => execFileSync('git', args, { cwd: dir });
+  git('init', '-q');
+  mkdirSync(join(dir, 'docs/release-notes'), { recursive: true });
+  writeFileSync(
+    join(dir, 'docs/release-notes/releases.json'),
+    JSON.stringify([{ tag: 'v1.2.0', date: '2026-11-30', schemaCompatibility: 'compatible' }])
+  );
+  writeFileSync(join(dir, 'package.json'), '{"version":"1.2.0"}');
+  git('add', '.');
+  git(
+    '-c',
+    'user.name=Test',
+    '-c',
+    'user.email=test@example.org',
+    '-c',
+    'commit.gpgSign=false',
+    '-c',
+    'core.hooksPath=/dev/null',
+    'commit',
+    '-qm',
+    'release'
+  );
+  git('-c', 'tag.gpgSign=false', 'tag', 'v1.2.0');
+  const name = 'all-seasons.json';
+  const raw = '{"metadata":{"schemaVersion":1},"seasons":{"1888":{}}}';
+  writeFileSync(join(dir, name), raw);
+  writeFileSync(join(dir, 'notes.md'), 'Notes');
+  const prefix = join(dir, 'snapshot');
+  mkdirSync(prefix);
+  const cli = (args) => run('archive-release.js', args, dir);
+  const plan = (...files) =>
+    JSON.parse(cli(['--dry-run', '--tag', 'v1.2.0', '--existing', prefix, ...files]));
+  const result = plan('notes.md', name);
+  assert.deepEqual(result, plan(name, 'notes.md'));
+  const { manifest, checksums } = result;
+  assert.equal(manifest.counts.seasons, 1);
+  assert.deepEqual(
+    result.plan.map((x) => x.key),
+    [name + '.gz', 'notes.md', 'SHA256SUMS', 'manifest.json'].map((n) => 'releases/v1.2.0/' + n)
+  );
+  assert.ok(result.plan.every((x) => x.action === 'would-create'));
+  const gz = gzipSync(raw, { level: 9 });
+  gz[9] = 255;
+  const digest = createHash('sha256').update(gz).digest('hex');
+  assert.equal(manifest.files[0].sha256, digest);
+  assert.equal(manifest.files[0].bytes, gz.length);
+  assert.ok(checksums.startsWith(digest + '  ' + name + '.gz\n'));
+  writeFileSync(join(prefix, name + '.gz'), gz);
+  assert.equal(plan(name, 'notes.md').plan[0].action, 'skip');
+  writeFileSync(join(prefix, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  assert.throws(() => plan(name, 'notes.md'), /Missing or conflicting/);
+  writeFileSync(join(prefix, 'notes.md'), 'Notes');
+  writeFileSync(join(prefix, 'SHA256SUMS'), checksums);
+  assert.ok(plan(name, 'notes.md').plan.every((x) => x.action === 'skip'));
+  for (const path of ['manifest.json', 'SHA256SUMS', name + '.gz']) {
+    const bytes = readFileSync(join(prefix, path));
+    writeFileSync(join(prefix, path), 'corrupt');
+    assert.throws(() => plan(name, 'notes.md'), /Missing or conflicting/);
+    writeFileSync(join(prefix, path), bytes);
+  }
+  assert.throws(() => cli(['--tag', 'v1.2.0', name]), /Usage:/);
+});
+test('release and backfill enable fallback, and docs dispatch tolerates optional job failure', () => {
+  const workflow = (name) =>
+    readFileSync(new URL('../../.github/workflows/' + name, import.meta.url), 'utf8');
+  for (const name of ['release.yml', 'release-explorer-links.yml'])
+    assert.match(
+      workflow(name),
+      /node scripts\/create-jsonhero-release-links\.js[^\n]*(?:\\\n[^\n]*)*--allow-fallback/m
+    );
+  assert.match(workflow('release.yml'), /jsonhero-release:\n {4}continue-on-error: true/);
+  assert.match(
+    workflow('release.yml'),
+    /dispatch-docs:\n {4}if: .* !cancelled\(\) && needs.release.result == 'success'/
+  );
+});
+
+test('backfill writes the create-from-URL link when a redirect is malformed', (t) => {
+  const dir = temporary(t);
+  const mock = join(dir, 'mock.cjs');
+  writeFileSync(
+    mock,
+    `
+const { EventEmitter } = require('node:events');
+require('node:https').request = (_url, _options, callback) => Object.assign(new EventEmitter(), {
+  setTimeout() {},
+  end() {
+    setImmediate(() => {
+      const response = Object.assign(new EventEmitter(), {statusCode: 302, headers: {location: 'https://['}, resume() {}});
+      callback(response);
+      response.emit('end');
+    });
+  },
+});
+`
+  );
+  const output = join(dir, 'release-assets', 'explorer-links.json');
+  const asset = 'all-seasons.json';
+  const url = execFileSync(
+    process.execPath,
+    [
+      '--require',
+      mock,
+      fileURLToPath(new URL('../create-jsonhero-release-links.js', import.meta.url)),
+      '--allow-fallback',
+      '--tag',
+      'v1.2.0',
+      '--repo',
+      'example/football',
+      '--asset',
+      asset,
+      '--output',
+      output,
+    ],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+  ).trim();
+  const {
+    explorer: { jsonHero },
+  } = JSON.parse(readFileSync(output, 'utf8'));
+  assert.equal(jsonHero.status, 'fallback');
+  assert.equal(jsonHero.url, null);
+  assert.equal(url, jsonHero.createUrl);
+  assert.equal(
+    new URL(url).searchParams.get('jsonUrl'),
+    'https://github.com/example/football/releases/download/v1.2.0/' + asset
+  );
+});

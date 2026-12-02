@@ -90,6 +90,7 @@ function requestUrl(url, { redirects = 0, timeoutMs }) {
         const statusCode = response.statusCode || 0;
         const redirectLocation = response.headers.location;
 
+        response.on('error', reject);
         response.resume();
 
         response.on('end', () => {
@@ -101,12 +102,16 @@ function requestUrl(url, { redirects = 0, timeoutMs }) {
               return;
             }
 
-            resolve(
-              requestUrl(new URL(redirectLocation, url).toString(), {
-                redirects: redirects + 1,
-                timeoutMs,
-              })
-            );
+            try {
+              resolve(
+                requestUrl(new URL(redirectLocation, url).toString(), {
+                  redirects: redirects + 1,
+                  timeoutMs,
+                })
+              );
+            } catch (error) {
+              reject(error);
+            }
             return;
           }
 
