@@ -1947,3 +1947,26 @@ describe('buildSeasonOverviewTierRecordsForSlug', () => {
     expect(result.tierRecords.tier6.table[0].team).toBe('AP Leamington');
   });
 });
+
+test('2018–19 Aldershot reprieve preserves the separate Gateshead demotion', async () => {
+  const html = fs.readFileSync(
+    new URL('./fixtures/aldershot-2018-19.html', import.meta.url),
+    'utf8'
+  );
+  const { tierRecords } = await buildSeasonOverviewTierRecordsForSlug('2018–19_National_League', {
+    fetchSeasonOverviewTables: async () => parseOverviewLeagueTables(html),
+  });
+  expect(tierRecords.tier5.table).toMatchObject([
+    { team: 'Gateshead', pos: 17, points: 57, wasRelegated: true, wasReprieved: false },
+    {
+      team: 'Aldershot Town',
+      pos: 21,
+      points: 44,
+      notes: null,
+      wasRelegated: false,
+      wasReprieved: true,
+      outcomeStatus: 'reprieved',
+    },
+  ]);
+  expect(tierRecords.tier5.relegated).toEqual(['Gateshead']);
+});
