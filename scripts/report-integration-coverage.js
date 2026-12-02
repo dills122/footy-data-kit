@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clubMetadataFixtures } from '../wikipedia/__integration_tests__/club-metadata.config.js';
 import testPages from '../wikipedia/__integration_tests__/config.js';
+import { historicalSeasonFixtures } from '../wikipedia/__integration_tests__/historical-seasons.config.js';
 import { lowerTierFixtures } from '../wikipedia/__integration_tests__/lower-tiers.config.js';
 
 import { roadmapBoundaryFixtures } from '../wikipedia/__integration_tests__/roadmap-boundaries.config.js';
@@ -262,7 +263,11 @@ export function runIntegrationCoverageReport(argv = process.argv.slice(2)) {
     pages: testPages,
     dataset,
     lowerTierFixtures,
-    savedOverviewFixtures: [...roadmapBoundaryFixtures, ...seasonPlacements],
+    savedOverviewFixtures: [
+      ...roadmapBoundaryFixtures,
+      ...seasonPlacements,
+      ...historicalSeasonFixtures,
+    ],
   });
 
   if (args.json) {
