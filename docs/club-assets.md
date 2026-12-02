@@ -205,6 +205,22 @@ is intentionally small:
   either reject the bad candidate, add a scoped rejection for a successor-club
   mismatch, or curate the identity in generator logic.
 
+## Evidence for a curated crest
+
+Record the file or club page that identifies the artwork, the club name used
+there and the period it represents when known. For clubs that folded, merged,
+relocated or reformed, check which entity actually used the badge. A shared
+town, nickname or successor website alone leaves the historical attribution
+open. See the [club history evidence](./club-history-evidence-v1.3.md) for
+examples of the distinction between a club and its league membership.
+
+Check the individual file’s license and attribution terms alongside its
+provenance. An official club page can establish identity while leaving reuse
+restricted. Keep that candidate as a restricted backup. When a file page
+supports reuse, also check that the image depicts the identified badge and
+remains legible at display size before promoting it. If research establishes
+only colours, cite the colour source and retain the placeholder designation.
+
 ## Release Checklist
 
 Before merging or tagging an asset refresh:
