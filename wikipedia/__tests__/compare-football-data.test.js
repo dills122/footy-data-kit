@@ -191,6 +191,7 @@ describe('compare-football-data', () => {
       {
         team: 'Sheffield Wednesday',
         fields: [
+          'team',
           'pos',
           'won',
           'lost',
@@ -302,4 +303,12 @@ describe('compare-football-data', () => {
     expect(markdown).toContain('- Added seasons: 1');
     expect(markdown).toContain('- 1900: changed tiers: 1 | season info: promoted list');
   });
+});
+
+test('an added season is not described as identical data', () => {
+  const before = { seasons: {} };
+  const after = { seasons: { 1900: {} } };
+  const markdown = renderMarkdownSummary(diffFootballData(before, after), before, after);
+  expect(markdown).toContain('Added seasons: 1');
+  expect(markdown).not.toContain('No season-level differences');
 });

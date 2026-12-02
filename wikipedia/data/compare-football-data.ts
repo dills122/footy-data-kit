@@ -1,4 +1,5 @@
 import { Command } from 'commander';
+import { isDeepStrictEqual } from 'node:util';
 import path from 'node:path';
 import { loadFootballData } from './generate-output-files.ts';
 import { canonicalizeTeamName } from './data-quality-config.js';
@@ -21,6 +22,7 @@ type Season = { seasonInfo?: Partial<SeasonInfo>; [key: string]: Tier | undefine
 type Dataset = { seasons?: Record<string, Season>; metadata?: DatasetMetadata } | null | undefined;
 
 const ROW_COMPARE_FIELDS = [
+  'team',
   'pos',
   'played',
   'won',
@@ -232,6 +234,8 @@ export function diffFootballData(beforeDataset: Dataset, afterDataset: Dataset) 
 
     const beforeRecord = beforeSeasons[seasonKey];
     const afterRecord = afterSeasons[seasonKey];
+    if (isDeepStrictEqual(beforeRecord, afterRecord)) continue;
+
     const beforeTierKeys = new Set(getTierKeys(beforeRecord));
     const afterTierKeys = new Set(getTierKeys(afterRecord));
     const tierKeys = sortSeasonKeys(new Set([...beforeTierKeys, ...afterTierKeys]));
@@ -244,15 +248,13 @@ export function diffFootballData(beforeDataset: Dataset, afterDataset: Dataset) 
       .filter((tier) => tier !== null);
     const seasonInfoChanges = compareSeasonInfo(beforeRecord, afterRecord);
 
-    if (addedTiers.length || removedTiers.length || changedTiers.length || seasonInfoChanges) {
-      changedSeasons.push({
-        season: seasonKey,
-        addedTiers,
-        removedTiers,
-        changedTiers,
-        seasonInfoChanges,
-      });
-    }
+    changedSeasons.push({
+      season: seasonKey,
+      addedTiers,
+      removedTiers,
+      changedTiers,
+      seasonInfoChanges,
+    });
   }
 
   return {
@@ -348,7 +350,11 @@ export function renderMarkdownSummary(
 
   lines.push('', '## Changed Seasons');
   if (!diff.changedSeasons.length) {
-    lines.push('- No season-level differences detected.');
+    lines.push(
+      diff.addedSeasons.length || diff.removedSeasons.length
+        ? '- No changes to seasons present in both releases.'
+        : '- No season-level differences detected.'
+    );
   } else {
     lines.push(...summarizeChangedSeasons(diff.changedSeasons, maxChangedSeasons));
     if (diff.changedSeasons.length > maxChangedSeasons) {

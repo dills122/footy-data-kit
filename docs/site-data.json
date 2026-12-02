@@ -83,7 +83,7 @@
   ],
   "latestRelease": {
     "tag": "v1.2.0",
-    "summary": "1888-2025. 138 seasons. 375 club metadata records.",
+    "summary": "Corrects standings, points and club movement across 25 of 138 seasons. No seasons were added or removed.",
     "notesUrl": "https://github.com/dills122/footy-data-kit/releases/latest",
     "zipUrl": "https://github.com/dills122/footy-data-kit/releases/latest/download/footy-data-kit-v1.2.0-data.zip"
   },

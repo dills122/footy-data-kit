@@ -67,3 +67,12 @@ gh api repos/dills122/footy-data-kit/rules/branches/release%2Fv0.6.0
 Both release branches should report deletion and non-fast-forward restrictions. Observe the next scheduled release's pre-release and Release jobs to verify end-to-end compatibility; do not test deletion or force pushes against real release branches. If creation fails, investigate the effective rules and authenticated actor before changing protection. Any emergency policy change requires maintainer approval; administrators should not be granted a standing bypass merely to enable normal release creation.
 
 References: [GitHub ruleset API](https://docs.github.com/en/rest/repos/rules#update-a-repository-ruleset), [available rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), and [ruleset targeting](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository).
+
+### Writing release notes
+
+Keep the Summary and Data Changes sections to roughly one screen (250 words
+total). Use v1.2.0 as the template. Include breaking changes, compatibility,
+parser and verification highlights, or known limitations when relevant. Keep
+test counts, coverage reports and PR histories in development documentation.
+The release workflow refreshes the “Season comparison” line from the previous
+release asset, falling back to the same tag's committed dataset.

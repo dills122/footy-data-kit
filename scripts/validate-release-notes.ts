@@ -104,7 +104,22 @@ export function validateReleaseNoteMarkdown(markdown: string, { tag }: { tag?: s
   }
 
   const sections = extractMarkdownSections(markdown);
-  for (const section of REQUIRED_SECTIONS) {
+  // Published notes through v1.1.x retain their original format.
+  const legacy = tag && /^v(?:0\.|1\.[01]\.)/.test(tag);
+  const required = legacy ? REQUIRED_SECTIONS : ['Summary', 'Data Changes'];
+  const allowed = [...required, ...OPTIONAL_SECTIONS, 'Compatibility', 'Parser and Verification'];
+  if (!legacy) {
+    if (markdown.trim().split(/\s+/).length > 250)
+      errors.push('Keep release notes to 250 words or fewer.');
+    if (
+      /^#{3,}\s|\b(?:Jest|worker|coverage baseline|PR #\d+|\d+ (?:tests|suites))\b/im.test(markdown)
+    )
+      errors.push('Move internal process and test details to the project documentation.');
+    for (const section of sections.keys()) {
+      if (!allowed.includes(section)) errors.push(`Unexpected release note section: ${section}.`);
+    }
+  }
+  for (const section of required) {
     if (!sections.has(section)) {
       errors.push(`Release note must include ## ${section}.`);
       continue;
@@ -117,7 +132,7 @@ export function validateReleaseNoteMarkdown(markdown: string, { tag }: { tag?: s
   for (const section of sections.keys()) {
     if (![...REQUIRED_SECTIONS, ...OPTIONAL_SECTIONS].includes(section)) continue;
     const body = sections.get(section);
-    if (!body && REQUIRED_SECTIONS.includes(section)) {
+    if (!body && required.includes(section)) {
       errors.push(`Release note section ## ${section} must not be empty.`);
     }
   }
