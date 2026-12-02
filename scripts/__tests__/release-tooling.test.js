@@ -92,6 +92,10 @@ test('archive rehearsal orders and verifies immutable objects across reruns', (t
   assert.ok(checksums.startsWith(digest + '  ' + name + '.gz\n'));
   writeFileSync(join(prefix, name + '.gz'), gz);
   assert.equal(plan(name, 'notes.md').plan[0].action, 'skip');
+  const extra = join(prefix, 'club-metadata.json.gz');
+  writeFileSync(extra, 'previously staged');
+  assert.throws(() => plan(name), /Unexpected archived object: club-metadata\.json\.gz/);
+  rmSync(extra);
   writeFileSync(join(prefix, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   assert.throws(() => plan(name, 'notes.md'), /Missing or conflicting/);
   writeFileSync(join(prefix, 'notes.md'), 'Notes');

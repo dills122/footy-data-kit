@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
@@ -56,19 +56,20 @@ if (
 }
 
 // A local snapshot stands in for an existing R2 release prefix during rehearsal.
-function existingObject(name) {
-  if (!values.existing) return null;
+function snapshotNames(prefix) {
+  if (!prefix) return [];
   try {
-    return readFileSync(join(values.existing, name));
+    return readdirSync(prefix);
   } catch (error) {
-    if (error.code === 'ENOENT') return null;
+    if (error.code === 'ENOENT') return [];
     throw error;
   }
 }
-const sealed = existingObject('manifest.json') !== null;
+const existingNames = new Set(snapshotNames(values.existing));
+const sealed = existingNames.has('manifest.json');
 const plan = [];
 function verifyAndPlan(name, bytes) {
-  const existing = existingObject(name);
+  const existing = existingNames.has(name) ? readFileSync(join(values.existing, name)) : null;
   if ((sealed && existing === null) || (existing !== null && !existing.equals(bytes))) {
     throw new Error(`Missing or conflicting archived object: ${name}`);
   }
@@ -94,6 +95,10 @@ for (const logicalName of [...inputs.keys()].sort()) {
     sha256: sha256(payload),
   });
   verifyAndPlan(path, payload);
+}
+const plannedNames = new Set([...files.map((file) => file.path), 'SHA256SUMS', 'manifest.json']);
+for (const name of existingNames) {
+  if (!plannedNames.has(name)) throw new Error(`Unexpected archived object: ${name}`);
 }
 const manifest = {
   tag,
