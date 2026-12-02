@@ -105,6 +105,48 @@ test('archive rehearsal orders and verifies immutable objects across reruns', (t
   }
   assert.throws(() => cli(['--tag', 'v1.2.0', name]), /Usage:/);
 });
+test('an explicit catalog can describe a release that predates the tagged catalog', (t) => {
+  const dir = temporary(t);
+  const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  git('init', '-q');
+  writeFileSync(join(dir, 'package.json'), '{"version":"0.8.2"}');
+  git('add', 'package.json');
+  git(
+    '-c',
+    'user.name=Test',
+    '-c',
+    'user.email=test@example.org',
+    '-c',
+    'commit.gpgSign=false',
+    '-c',
+    'core.hooksPath=/dev/null',
+    'commit',
+    '-qm',
+    'old release'
+  );
+  git('-c', 'tag.gpgSign=false', 'tag', 'v0.8.2');
+  writeFileSync(join(dir, 'package.json'), '{"version":"1.2.0"}');
+  writeFileSync(join(dir, 'all-seasons.json'), '{"seasons":{},"metadata":{"schemaVersion":1}}');
+  const catalog = join(dir, 'catalog.json');
+  writeFileSync(
+    catalog,
+    JSON.stringify([{ tag: 'v0.8.2', date: '2026-06-17', schemaCompatibility: 'compatible' }])
+  );
+  const archive = () =>
+    JSON.parse(
+      run(
+        'archive-release.js',
+        ['--dry-run', '--tag', 'v0.8.2', '--catalog', catalog, 'all-seasons.json'],
+        dir
+      )
+    );
+  const { manifest } = archive();
+  assert.equal(manifest.packageVersion, '0.8.2');
+  assert.equal(manifest.gitSha, git('rev-parse', 'HEAD'));
+  assert.equal(manifest.releasedAt, '2026-06-17');
+  writeFileSync(catalog, '[]');
+  assert.throws(archive, /Incomplete or inconsistent release metadata/);
+});
 test('release and backfill enable fallback, and docs dispatch tolerates optional job failure', () => {
   const workflow = (name) =>
     readFileSync(new URL('../../.github/workflows/' + name, import.meta.url), 'utf8');

@@ -12,18 +12,22 @@ const { values, positionals } = parseArgs({
     'dry-run': { type: 'boolean' },
     tag: { type: 'string' },
     existing: { type: 'string' },
+    catalog: { type: 'string' },
   },
 });
 const tag = values.tag;
 if (!values['dry-run'] || !/^v\d+\.\d+\.\d+$/.test(tag) || !positionals.length) {
   throw new Error(
-    'Usage: node scripts/archive-release.js --dry-run --tag vX.Y.Z [--existing LOCAL_RELEASE_PREFIX] <shipped-asset>...'
+    'Usage: node scripts/archive-release.js --dry-run --tag vX.Y.Z [--catalog RELEASES_JSON] [--existing LOCAL_RELEASE_PREFIX] <shipped-asset>...'
   );
 }
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', '--verify', `refs/tags/${tag}^{commit}`);
 const taggedJson = (file) => JSON.parse(git('show', `${gitSha}:${file}`));
-const release = taggedJson('docs/release-notes/releases.json').find((entry) => entry.tag === tag);
+const catalog = values.catalog
+  ? JSON.parse(readFileSync(values.catalog, 'utf8'))
+  : taggedJson('docs/release-notes/releases.json');
+const release = catalog.find((entry) => entry.tag === tag);
 const packageVersion = taggedJson('package.json').version;
 if (`v${packageVersion}` !== tag || !release?.date || !release.schemaCompatibility) {
   throw new Error(`Incomplete or inconsistent release metadata for ${tag}`);
