@@ -1,0 +1,57 @@
+{
+  "stoke-city": [
+    {
+      "type": "resigned-from-league",
+      "season": 1907,
+      "label": "Stoke resigned from the Football League at the end of 1907–08.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://mobile.historicalkits.co.uk/Stoke_City/Stoke_City.htm",
+          "notes": "Historical Football Kits, Background. The account dates the resignation to 1908."
+        }
+      ]
+    },
+    {
+      "type": "liquidated",
+      "season": 1907,
+      "label": "The old Stoke club went into liquidation in 1908.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://mobile.historicalkits.co.uk/Stoke_City/Stoke_City.htm",
+          "notes": "Historical Football Kits distinguishes the old club from the company formed to purchase its assets."
+        }
+      ]
+    }
+  ],
+  "arsenal": [
+    {
+      "type": "relocated",
+      "season": 1913,
+      "label": "Woolwich Arsenal moved from the Manor Ground in Plumstead to Highbury.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.arsenal.com/feature/highbury-aOvWp5K7lTf9",
+          "notes": "Arsenal's stadium history dates the first match at Highbury to 6 September 1913."
+        }
+      ]
+    }
+  ],
+  "bury": [
+    {
+      "type": "expelled",
+      "season": 2019,
+      "date": "2019-08-27",
+      "label": "The EFL withdrew Bury's league membership.",
+      "sourceRefs": [
+        {
+          "type": "league-statement",
+          "sourceUrl": "https://www.efl.com/news/2020/february/efl-statement-efl-governance-and-bury-fc-review/",
+          "notes": "The league's February 2020 review statement gives the date of the membership decision."
+        }
+      ]
+    }
+  ]
+}
