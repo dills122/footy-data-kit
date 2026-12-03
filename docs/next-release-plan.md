@@ -4,12 +4,12 @@
 
 ## Shipped baseline
 
-[v1.2.0](./release-notes/v1.2.0.md) is the published baseline. The v1.3 batch is merged on main. Release prep will verify the candidate against the [shipped assets](https://github.com/dills122/footy-data-kit/releases/tag/v1.2.0).
+[v1.2.0](./release-notes/v1.2.0.md) is the published baseline. The v1.3 batch is merged on main. The release comparison found one changed season, 2018–19, against the [shipped assets](https://github.com/dills122/footy-data-kit/releases/tag/v1.2.0).
 
 ### Completed in the v1.3 batch
 
-- **Fixtures and coverage.** Saved assertions cover regional Third Division champions, national Third and Fourth Division tables and wartime suspensions. Offline tests for discovery, licensing, retries and malformed datasets met the maintained-code statement target. Release prep owns the [provisional coverage and season measurements](./next-work.md#coverage-baseline). [Fixture PR](https://github.com/dills122/footy-data-kit/pull/109) · [Coverage PR](https://github.com/dills122/footy-data-kit/pull/114)
-- **Source verification.** Revision-pinned comparisons covered the 2004–05 intake, later National League seasons through the 2025–26 endpoint, and the war and restart boundaries. The register identifies the upcoming Aldershot fix, the reprieve fixtures and the upstream play-off date correction. [Revision ledger](./source-audit-v1.3.md) · [Owner handoffs](./wikipedia-source-issues.md#v13-audit-handoffs)
+- **Fixtures and coverage.** Saved assertions cover regional Third Division champions, national Third and Fourth Division tables and wartime suspensions. The combined candidate measured 93.74% statements, 81.95% branches, 97.56% functions and 95.82% lines. Fixtures cover 138/138 starting seasons (100%). [Coverage baseline](./next-work.md#coverage-baseline). [Fixture PR](https://github.com/dills122/footy-data-kit/pull/109) · [Coverage PR](https://github.com/dills122/footy-data-kit/pull/114)
+- **Source verification.** Revision-pinned comparisons covered the 2004–05 intake, later National League seasons through the 2025–26 endpoint, and the war and restart boundaries. The register identifies the Aldershot correction, the reprieve fixtures and the upstream play-off date correction. [Revision ledger](./source-audit-v1.3.md) · [Owner handoffs](./wikipedia-source-issues.md#v13-audit-handoffs)
 - **Classic parser.** First and Second Division table selection and header lookup now use strict TypeScript. Characterization tests cover header precedence and nested standings. The JavaScript exports used by the classic builder remain available. [Parser PR](https://github.com/dills122/footy-data-kit/pull/110)
 - **Club history and crests.** Four cited inputs across three identities document Stoke’s resignation and liquidation, Woolwich Arsenal’s move to Highbury and Bury’s loss of EFL membership. The crest guide covers period identity, licensing, quality and colour evidence. History overrides and precedence still need a contract decision. [History evidence](./club-history-evidence-v1.3.md) · [Crest policy](./club-assets.md)
 - **Release tooling.** The notes drafter takes a supplied release diff and prompts for rationale and migration guidance. JSON Hero creation and backfill retain the URL fallback. Local R2 dry runs on shipped assets produced identical checksums and manifests and can resume matching partial snapshots. Uploads and archive indexes remain future work. [Tooling PR](https://github.com/dills122/footy-data-kit/pull/112)
@@ -29,7 +29,7 @@ Use separate behavior-preserving PRs with strict typecheck, focused fixtures and
 
 ## Release gates
 
-**v1.3 — compatible hardening.** Review the Aldershot fix and reprieve fixtures against the revision ledger. Review the four non-license crest findings and confirm credential ownership, expiry and rotation before the pre-release merge. Recheck the coverage gates on the combined release candidate.
+**v1.3 — compatible hardening.** Review the Aldershot fix and reprieve fixtures against the revision ledger. Review the four non-license crest findings and confirm credential ownership, expiry and rotation before the pre-release merge. Statement coverage on the combined candidate is below the 95% target.
 
 **Done for v1.3:** both existing schemas accept regenerated assets, legacy readers and CLI paths pass fixtures, and each changed row or metadata record has an explained diff. Run unit/integration tests, typecheck, lint, formatting, data verification, release checks and the clean rebuild dry run. Review notes against the diff before tagging. Consumers can continue reading v1 fields and pin the v1.3 assets.
 

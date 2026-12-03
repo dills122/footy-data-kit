@@ -1,5 +1,13 @@
 [
   {
+    "tag": "v1.3.0",
+    "title": "Aldershot Town’s National League reprieve",
+    "date": "2026-12-02",
+    "type": "data",
+    "schemaCompatibility": "compatible",
+    "summary": "Records Aldershot Town’s 2018–19 reprieve. One of 138 seasons changed, and both JSON schemas remain compatible."
+  },
+  {
     "tag": "v1.2.0",
     "title": "Historical standings and club movement corrections",
     "date": "2026-11-30",

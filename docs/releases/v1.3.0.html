@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>v1.3.0 release notes | footy-data-kit</title>
+    <meta
+      name="description"
+      content="Records Aldershot Town’s 2018–19 reprieve. One of 138 seasons changed, and both JSON schemas remain compatible."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <p class="eyebrow">release notes</p>
+        <h1>v1.3.0</h1>
+        <p class="lede">
+          Records Aldershot Town’s 2018–19 reprieve. One of 138 seasons changed, and both JSON
+          schemas remain compatible.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Release</h2>
+        <ul class="release-meta">
+          <li><span>title</span><strong>Aldershot Town’s National League reprieve</strong></li>
+          <li><span>date</span><strong>2026-12-02</strong></li>
+          <li><span>type</span><strong>data</strong></li>
+          <li><span>schema</span><strong>compatible</strong></li>
+        </ul>
+      </section>
+
+      <section class="panel release-notes-body">
+        <h2>Summary</h2>
+        <p>
+          The 2018–19 National League table now records why Aldershot Town stayed up after finishing
+          21st. The dataset spans 1888–89 through 2025–26.
+        </p>
+        <h2>Data Changes</h2>
+        <p>Season comparison: 138 before, 138 after, 0 added, 0 removed, 1 changed.</p>
+        <p>
+          Aldershot Town’s row now sets <code>wasReprieved</code> to <code>true</code> and
+          <code>outcomeStatus</code> to <code>&quot;reprieved&quot;</code>. League positions, points
+          and movement lists are unchanged.
+        </p>
+        <h2>Compatibility</h2>
+        <p>Both JSON schemas are unchanged. Existing v1 readers need no migration.</p>
+        <h2>Parser and Verification</h2>
+        <p>
+          The classic First and Second Division parser retains its existing entry points.
+          Verification now covers every starting season. Cited club history documents Stoke’s
+          resignation and liquidation, Woolwich Arsenal’s move to Highbury and Bury’s loss of EFL
+          membership.
+        </p>
+        <h2>Known Limitations</h2>
+        <p>
+          Five pre-WWI test-match relegations are missing from the overview relegation lists and row
+          flags. Darwen and Newton Heath (1893–94), Liverpool (1894–95), Small Heath (1895–96) and
+          Burnley (1896–97) appear in the following season’s Second Division. The correction is
+          planned for the next release.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Links</h2>
+        <nav class="link-grid" aria-label="release links">
+          <a class="button-link button-link--secondary" href="./index.html">release history</a>
+          <a class="button-link button-link--secondary" href="../index.html">docs home</a>
+          <a
+            class="button-link button-link--secondary"
+            href="https://github.com/dills122/footy-data-kit/releases/tag/v1.3.0"
+            >github release</a
+          >
+          <a
+            class="button-link button-link--primary"
+            href="https://github.com/dills122/footy-data-kit/releases/download/v1.3.0/footy-data-kit-v1.3.0-data.zip"
+            >data zip</a
+          >
+        </nav>
+      </section>
+
+      <footer>
+        <span>v1.3.0</span>
+        <a href="./index.html">release history</a>
+      </footer>
+    </main>
+  </body>
+</html>
