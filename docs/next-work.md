@@ -11,7 +11,11 @@ The published baseline is [v1.2.0](./release-notes/v1.2.0.md). The [next release
 
 ## Coverage Baseline
 
-The v1.3.0 candidate measured 93.74% statements, 81.95% branches, 97.56% functions and 95.82% lines with `pnpm test:coverage --runInBand`. Statements are 1.26 percentage points below the 95% target.
+The v1.3.0 candidate measured 93.74% statements (5,099/5,439), 81.95% branches, 97.56% functions and 95.82% lines with `pnpm test:coverage --runInBand`. Statements are 1.26 percentage points below the 95% target.
+
+[PR #114](https://github.com/dills122/footy-data-kit/pull/114) measured 5,094/5,361 statements (95.01%) with the same Jest rules. Of the 78 additional statements, 65 belong to `archive-release.js` and nine to `draft-release-notes.js`. Their CLI tests run separately with Node’s test runner, so Jest reports zero hits in both files. JSON Hero added three statements and the classic parser migration added one net statement. Across all files, Jest covered five more statements.
+
+Jest runs the Wikipedia unit suite and collects JavaScript and TypeScript under `wikipedia/` and `scripts/`, including CLI wrappers. It excludes `__tests__/`, `__integration_tests__/`, the type-only `wikipedia/models/output-file.ts` and `wikipedia/models/wikipedia.ts`, and the archived scripts listed below. Legacy `rsssf/`, generated data and `.mjs`/`.cjs` tooling fall outside the collection patterns.
 
 `pnpm integration:coverage` counted fixtures for 138/138 unique starting seasons (100%), spanning 1888–89 through 2025–26 and every roadmap structural category.
 

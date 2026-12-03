@@ -265,7 +265,7 @@ TypeScript:
 
 ## V1.3 batch on main
 
-- The v1.3.0 candidate measured 93.74% statements, 81.95% branches, 97.56% functions and 95.82% lines. Saved fixtures cover 138/138 starting seasons (100%) and every structural category below. [Coverage baseline](./next-work.md#coverage-baseline)
+- The v1.3.0 candidate measured 93.74% statements (5,099/5,439), 81.95% branches, 97.56% functions and 95.82% lines. The 95% target was missed. Jest collects JavaScript and TypeScript under `wikipedia/` and `scripts/`, excluding test directories, two type-only models and five archived CSV scripts. Two new release CLIs contributed 74 statements. A separate Node suite tests those CLIs. Saved fixtures cover 138/138 starting seasons (100%) and every structural category below. [Coverage baseline](./next-work.md#coverage-baseline)
 - The classic First and Second Division table selector and header finder now use strict TypeScript and retain their JavaScript exports. [Parser migration](https://github.com/dills122/footy-data-kit/pull/110)
 - The lower-tier and wartime revision audit is complete. The Aldershot correction and remaining fixture cases are tracked in the [source register](./wikipedia-source-issues.md#v13-audit-handoffs).
 - Cited inputs for Stoke, Woolwich Arsenal and Bury support future history decisions. Applying overrides and setting precedence remain v2 contract work. [History evidence](./club-history-evidence-v1.3.md)
