@@ -7,6 +7,7 @@ on:
       - 'scripts/**'
       - 'wikipedia/data/build-release-notes.*'
       - '.github/workflows/release*.yml'
+      - '.github/workflows/pre-release.yml'
       - '.nvmrc'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -19,6 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify pre-release runs on closed pull requests to main
+        run: |
+          yq -e '
+            (.on | keys | join(",")) == "pull_request" and
+            (.on.pull_request.types | join(",")) == "closed" and
+            (.on.pull_request.branches | join(",")) == "main"
+          ' .github/workflows/pre-release.yml
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
