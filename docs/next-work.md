@@ -4,18 +4,20 @@ The published baseline is [v1.2.0](./release-notes/v1.2.0.md). The [next release
 
 ## Active Focus
 
-1. Land the upcoming Aldershot Town reprieve fix and check the Gateshead and Aldershot rows against their next-season divisions. Capture the other reprieve cases identified in the [source audit handoff](./wikipedia-source-issues.md#v13-audit-handoffs).
-2. Review the candidate rebuild against the shipped v1.2.0 assets. Explain changed rows, verify the schemas and refresh the measurements below last. Confirm the release credential before the pre-release merge.
-3. Continue saved-fixture work in the early First and Second Division seasons. The new regional and national Third Division fixtures check champions against next-season membership, and the wartime fixtures check suspension and the absence of official tables. [Fixture expansion](https://github.com/dills122/footy-data-kit/pull/109)
+1. Capture the remaining reprieve cases in the [source audit handoff](./wikipedia-source-issues.md#v13-audit-handoffs). The candidate includes Aldershot Town’s 2018–19 reprieve.
+2. Confirm the release credential’s expiry and repository permissions before merging the pre-release PR.
+3. Correct the five pre-WWI test-match relegations in the next release. The [v1.3.0 notes](./release-notes/v1.3.0.md#known-limitations) identify the affected clubs and seasons.
 4. Use the typed classic division parser as the starting point for further behavior-preserving conversions. For v2, decide how cited history should interact with observed table events. [Release plan](./next-release-plan.md)
 
 ## Coverage Baseline
 
-> **Provisional v1.3 batch measurements — release prep refreshes this block last.**
->
-> - Maintained-code statement coverage met the 95% target. The PR run measured 95.01% statements, 82.87% branches, 98.23% functions and 97.14% lines. [Unit coverage](https://github.com/dills122/footy-data-kit/pull/114)
-> - Integration fixtures represented 119/138 unique starting seasons (86.2%). The remaining gaps were 1893–1897, 1899–1904 and 1906–1913 inclusive. Every roadmap structural category had fixture representation. [Season inventory](https://github.com/dills122/footy-data-kit/pull/109)
-> - On the release candidate, rerun `pnpm test:coverage --runInBand` and `pnpm integration:coverage`. Replace the PR measurements here and check the season total against the rebuilt export.
+The v1.3.0 candidate measured 93.74% statements (5,099/5,439), 81.95% branches, 97.56% functions and 95.82% lines with `pnpm test:coverage --runInBand`. Statements are 1.26 percentage points below the 95% target.
+
+[PR #114](https://github.com/dills122/footy-data-kit/pull/114) measured 5,094/5,361 statements (95.01%) with the same Jest rules. Of the 78 additional statements, 65 belong to `archive-release.js` and nine to `draft-release-notes.js`. Their CLI tests run separately with Node’s test runner, so Jest reports zero hits in both files. JSON Hero added three statements and the classic parser migration added one net statement. Across all files, Jest covered five more statements.
+
+Jest runs the Wikipedia unit suite and collects JavaScript and TypeScript under `wikipedia/` and `scripts/`, including CLI wrappers. It excludes `__tests__/`, `__integration_tests__/`, the type-only `wikipedia/models/output-file.ts` and `wikipedia/models/wikipedia.ts`, and the archived scripts listed below. Legacy `rsssf/`, generated data and `.mjs`/`.cjs` tooling fall outside the collection patterns.
+
+`pnpm integration:coverage` counted fixtures for 138/138 unique starting seasons (100%), spanning 1888–89 through 2025–26 and every roadmap structural category.
 
 The five excluded files under `scripts/csv-data/` belong to the archived `england.csv` workflow. `generate-tier-files.js` splits the CSV by tier, `group-by-season-from-tier-files.js` partitions those files by season, `generate-club-name-ids.js` extracts archive club names, `tier1-league-tables-parser.js` reconstructs standings from grouped CSVs, and `tier1-promotion-relegation-stats.js` summarizes movement in those standings. Maintained Wikipedia data modules and their JavaScript entry points remain in the denominator.
 
