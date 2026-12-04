@@ -291,3 +291,32 @@ test('checks an elected club and a two-level demotion at their documented destin
     })
   );
 });
+
+test.each([
+  [2006, 4, 'Boston United', 'Relegation to Conference North', 10],
+  [2009, 5, 'Salisbury City', 'Demoted to the Southern League Premier Division', 10],
+  [2009, 5, 'Grays Athletic', 'Relegation to the Isthmian League Division One North', 2],
+  [2011, 5, 'Kettering Town', 'Relegation to the Southern League Premier Division', 3],
+])(
+  '%i level %i %s accepts only the standard points deduction suffix',
+  (year, level, team, clause, n) => {
+    const adjacent = { table: [row('Another club')] };
+    const next = { [year + 1]: { ['tier' + (level + 1)]: adjacent } };
+    const findings = (notes) =>
+      ids(
+        scan(
+          year,
+          'tier' + level,
+          {
+            table: [row(team, { wasRelegated: true, notes })],
+          },
+          next
+        )
+      );
+    expect(findings(clause)).not.toContain('relegated-membership');
+    expect(findings(clause + '; ' + n + ' points deducted')).not.toContain('relegated-membership');
+    expect(findings(clause + '; ' + n + ' points deducted on appeal')).toContain(
+      'relegated-membership'
+    );
+  }
+);

@@ -169,12 +169,13 @@ export function reviewedMovement(
   row: LeagueTableEntry,
   list: Movement['list']
 ) {
+  const movementNote = row.notes?.replace(/; [0-9]+ points deducted$/, '');
   return movements.find(
     (m) =>
       m.year === year &&
       m.level === level &&
       m.team === row.team &&
       m.list === list &&
-      m.notes === row.notes
+      m.notes === movementNote
   );
 }
