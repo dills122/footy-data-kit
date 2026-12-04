@@ -1,4 +1,8 @@
 import { readFile } from 'node:fs/promises';
+import {
+  buildSeasonOverviewSeasonRecord,
+  parseOverviewLeagueTables,
+} from '../builders/parse-ext-season-overview-pages.js';
 import { resolveWikipediaDatasetPath } from '../config.js';
 import { parseRequestedSources } from './source-selection.js';
 
@@ -20,6 +24,34 @@ overview('Saved Football League test-match outcomes', () => {
     seasons = JSON.parse(await readFile(resolveWikipediaDatasetPath('overview'), 'utf8')).seasons;
   });
 
+  test('the First Division legend distinguishes relegation from winning a test match', () => {
+    const tables = parseOverviewLeagueTables(`
+      <h2>Football League</h2><h3>First Division</h3>
+      <table class="wikitable">
+        <tr><th>Pos</th><th>Team</th><th>Pts</th><th>Relegation</th></tr>
+        <tr><td>14</td><th scope="row"><a>Preston North End</a> (O)</th><td>24</td>
+          <td rowspan="2">Qualification for test matches</td></tr>
+        <tr><td>15</td><th scope="row"><a>Darwen</a> (R)</th><td>19</td></tr>
+      </table>
+      <div class="sports-table-notes">(O) Play-off winners; (R) Relegated</div>
+    `);
+    const record = buildSeasonOverviewSeasonRecord({
+      seasonKey: '1893',
+      seasonYear: 1893,
+      seasonSlug: '1893–94_in_English_football',
+      tables,
+    });
+    expect(record.tier1.relegated).toEqual(['Darwen']);
+    expect(record.tier1.table).toEqual([
+      expect.objectContaining({
+        team: 'Preston North End',
+        wasPromoted: false,
+        wasRelegated: false,
+      }),
+      expect.objectContaining({ team: 'Darwen', wasRelegated: true }),
+    ]);
+  });
+
   test.each(departures)(
     '%i test-match participant %s entered the Second Division',
     (year, team) => {
@@ -30,13 +62,19 @@ overview('Saved Football League test-match outcomes', () => {
     }
   );
 
-  test.failing.each(departures)('%i overview lists %s as relegated', (year, team) => {
+  test.each(departures)('%i overview lists %s as relegated', (year, team) => {
     expect(seasons[year].tier1.relegated).toContain(team);
+    expect(seasons[year].seasonInfo.relegated).toContain(team);
   });
 
-  test.failing.each(departures)('%i overview marks %s as relegated', (year, team) => {
+  test.each(departures)('%i overview marks %s as relegated', (year, team) => {
     expect(seasons[year].tier1.table).toContainEqual(
-      expect.objectContaining({ team, wasRelegated: true })
+      expect.objectContaining({
+        team,
+        wasRelegated: true,
+        wasReprieved: false,
+        outcomeStatus: null,
+      })
     );
   });
 

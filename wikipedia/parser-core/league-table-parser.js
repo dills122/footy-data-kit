@@ -223,12 +223,17 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
     row.wasReprieved = wasReprieved(row.notes);
 
     const teamIndex = idxOf('team');
-    if (!suppressPromotionFlags && legendMap && teamIndex !== -1 && cellElements[teamIndex]) {
+    // Test-match qualification is shared by winners and losers. The team legend
+    // records which participants actually went down.
+    const useLegend = !suppressPromotionFlags || /\btest matches\b/i.test(row.notes || '');
+    if (useLegend && legendMap && teamIndex !== -1 && cellElements[teamIndex]) {
       const symbols = extractLegendSymbols($, $(cellElements[teamIndex]));
       symbols.forEach((symbol) => {
         const legendEntry = legendMap[symbol];
         if (!legendEntry) return;
-        if (allowPromotionsFromLegend && legendEntry.promoted) row.wasPromoted = true;
+        if (!suppressPromotionFlags && allowPromotionsFromLegend && legendEntry.promoted) {
+          row.wasPromoted = true;
+        }
         if (legendEntry.relegated) row.wasRelegated = true;
       });
     }
