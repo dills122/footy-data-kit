@@ -1,6 +1,6 @@
 # Proposed v2.0 consumer migration
 
-**Draft for contract review.** v1.3.0 is the released baseline. All v2 fields, values and migration rules below are proposals. The fixture envelopes select real rows, whole movement lists, competition metadata or club history for comparison. Only the contents of those projections illustrate payload fields. [Before/after fixtures](../wikipedia/__tests__/fixtures/v2-contract/) · [Release plan](./next-release-plan.md#contract-decisions-before-implementation)
+**Draft for contract review.** v1.3.0 is the released baseline. All v2 fields, values and migration rules below are proposals. The fixture envelopes select real rows, whole movement lists, competition metadata or club history for comparison. Only the contents of those projections illustrate payload fields. [Before/after fixtures](../wikipedia/__tests__/fixtures/v2-contract/) · [Maintainer decision list](./v2-decisions.md) · [Release plan](./next-release-plan.md#contract-decisions-before-implementation)
 
 ## Proposed club joins
 
