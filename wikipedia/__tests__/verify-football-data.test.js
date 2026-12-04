@@ -371,7 +371,7 @@ describe('verify-football-data', () => {
     expect(issues.find((issue) => issue.type === 'table-order-mismatch')).toBeUndefined();
   });
 
-  test('analyzeDataset allows the tracked 2025 League One source-order anomaly', () => {
+  test('analyzeDataset detects swapped 2025 League One relegation rows', () => {
     const issues = analyzeDataset({
       metadata: {
         schemaVersion: 1,
@@ -445,7 +445,7 @@ describe('verify-football-data', () => {
       },
     });
 
-    expect(issues.find((issue) => issue.type === 'table-order-mismatch')).toBeUndefined();
+    expect(issues.find((issue) => issue.type === 'table-order-mismatch')).toBeDefined();
   });
 
   test('analyzeDataset reports tier contract and football-context issues', () => {

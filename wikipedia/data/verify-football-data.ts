@@ -27,6 +27,8 @@ import {
   shouldSkipContinuityForSeason,
 } from './season-rules.ts';
 
+import { verifyStandings } from './verify-standings.ts';
+
 interface Issue {
   season: string;
   tier?: string;
@@ -34,6 +36,7 @@ interface Issue {
   message: string;
 }
 interface FileReport {
+  warnings?: ReturnType<typeof verifyStandings>;
   filePath: string;
   seasonCount: number;
   issues: Issue[];
@@ -64,8 +67,6 @@ const POINTS_ORDER_EXEMPTIONS = new Set([
   '2019:tier4',
   '2019:tier5',
   '2019:tier6',
-  // 2025-26 League One currently has a source-order anomaly in the relegation rows.
-  '2025:tier3',
 ]);
 const CONTINUITY_CONFIG = {
   topFlightTierKey: 'tier1',
@@ -188,6 +189,7 @@ export function analyzeFile(filePath: string) {
   return {
     filePath,
     seasonCount: seasonEntries.length,
+    warnings: verifyStandings(dataset),
     issues,
   };
 }
@@ -1501,8 +1503,17 @@ export function printReport(report: FileReport) {
   console.log(`\n${relativePath}`);
   console.log(`  Seasons scanned: ${report.seasonCount}`);
 
+  for (const w of report.warnings ?? []) {
+    console.warn(
+      `    Warning [${w.id}] ${w.season} ${w.tier} ${w.division} ${w.club}: expected ${w.expected}, found ${w.actual}`
+    );
+  }
   if (!report.issues.length) {
-    console.log('  No issues detected ✅');
+    console.log(
+      report.warnings?.length
+        ? `  ${report.warnings.length} standings warnings`
+        : '  No issues detected ✅'
+    );
     return;
   }
 
@@ -1528,6 +1539,7 @@ export function runCli(argv = process.argv) {
       'Directory to scan when no targets are supplied',
       './data-output'
     )
+    .option('--strict', 'Fail on standings warnings as well as existing issues', false)
     .option('--fail-on-issues', 'Exit with code 1 if any issues are detected', false)
     .parse(argv);
 
@@ -1542,11 +1554,11 @@ export function runCli(argv = process.argv) {
   let totalIssues = 0;
   for (const filePath of filesToCheck) {
     const report = analyzeFile(filePath);
-    totalIssues += report.issues.length;
+    totalIssues += report.issues.length + (options.strict ? (report.warnings?.length ?? 0) : 0);
     printReport(report);
   }
 
-  if (options.failOnIssues && totalIssues > 0) {
+  if ((options.strict || options.failOnIssues) && totalIssues > 0) {
     process.exitCode = 1;
   }
 }
