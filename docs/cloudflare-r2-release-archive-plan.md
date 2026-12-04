@@ -451,3 +451,59 @@ must not be part of normal rollback.
   backend?
 - Should a custom read-only archive domain be added after backfill, or should
   GitHub releases remain the only public download surface?
+
+## Runbook for offline archive rehearsal
+
+Run from the repository root with the published tags available locally. The
+only network step is downloading the public GitHub release assets. Use a fresh
+directory for each tag so a file left over from another download cannot enter
+the manifest.
+
+```sh
+work=$(mktemp -d)
+for tag in v1.2.0 v1.3.0; do
+  gh release download "$tag" --repo dills122/footy-data-kit --dir "$work/$tag" &&
+    node scripts/rehearse-archive.js "$tag" "$work/$tag" || break
+done
+```
+
+The rehearsal reads the tagged package and catalog, parses the shipped combined
+dataset for counts, and treats every downloaded file as data. It keeps ZIP files
+opaque. It stages the planned bytes in a temporary local directory, verifies
+all objects, checks that a second plan skips every immutable key, and removes
+the staging directory. Remove the downloaded assets when finished.
+
+To inspect the steps for a single tag, run the planner directly.
+
+```sh
+node scripts/archive-release.js --dry-run --tag v1.3.0 -- "$work/v1.3.0/"*
+```
+
+The JSON output contains the manifest, SHA256SUMS text, immutable object plan,
+and ordered post-manifest steps. Supply `--existing DIRECTORY` before `--` to
+compare a local copy of a release prefix. A partial unsealed prefix can resume
+when every existing object matches. An unexpected key, conflicting bytes, or
+incomplete sealed prefix stops the plan. The manifest is the final immutable
+key. The index actions describe what a future publisher could do only after
+successful verification. Recompute latest across verified releases when
+backfilling an older tag.
+
+To verify a snapshot independently, use the expected manifest from the plan
+and a flat directory containing the stored payloads, SHA256SUMS and manifest.
+
+```sh
+node scripts/verify-archive.js --manifest expected-manifest.json --existing local-prefix
+node scripts/verify-archive.js --manifest expected-manifest.json --existing local-prefix --listing listing.json
+```
+
+The optional listing is one complete S3 ListObjectsV2 response for
+`releases/<tag>/` with full `Key` and numeric `Size` fields in `Contents`.
+With a listing supplied, the directory supplies stored bytes for those keys.
+Without one, the command lists the directory itself. The read-only client
+interface also accepts paginated responses and a `getBytes(key)` reader.
+Verification compares exact keys, sizes and SHA-256 hashes, including the
+canonical checksum file and manifest serialization. Use stored gzip bytes,
+before HTTP content decoding. A successful exit prints the verified object
+count. On failure, inspect the reported key and repeat against a fresh snapshot.
+These commands run independently of release workflows and require no R2
+account or credentials.

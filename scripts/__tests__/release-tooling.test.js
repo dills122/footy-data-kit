@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { checksumsFor, inspectArchive, jsonBytes, sha256 } from '../archive-objects.js';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
@@ -78,6 +79,11 @@ test('archive rehearsal orders and verifies immutable objects across reruns', (t
   const result = plan('notes.md', name);
   assert.deepEqual(result, plan(name, 'notes.md'));
   const { manifest, checksums } = result;
+  assert.deepEqual(result.afterManifest, [
+    { action: 'verify', prefix: 'releases/v1.2.0/' },
+    { action: 'would-update-after-verification', key: 'index/releases.json' },
+    { action: 'would-recompute-after-verification', key: 'index/latest.json' },
+  ]);
   assert.equal(manifest.counts.seasons, 1);
   assert.deepEqual(
     result.plan.map((x) => x.key),
@@ -101,6 +107,26 @@ test('archive rehearsal orders and verifies immutable objects across reruns', (t
   writeFileSync(join(prefix, 'notes.md'), 'Notes');
   writeFileSync(join(prefix, 'SHA256SUMS'), checksums);
   assert.ok(plan(name, 'notes.md').plan.every((x) => x.action === 'skip'));
+  const listing = join(dir, 'listing.json');
+  const response = {
+    Prefix: 'releases/v1.2.0/',
+    Contents: result.plan.map(({ key }) => ({
+      Key: key,
+      Size: readFileSync(join(prefix, key.split('/').at(-1))).length,
+    })),
+  };
+  const verify = () =>
+    JSON.parse(
+      run(
+        'verify-archive.js',
+        ['--manifest', join(prefix, 'manifest.json'), '--existing', prefix, '--listing', listing],
+        dir
+      )
+    );
+  writeFileSync(listing, JSON.stringify(response));
+  assert.deepEqual(verify(), { tag: 'v1.2.0', verified: 4 });
+  writeFileSync(listing, JSON.stringify({ ...response, Prefix: 'releases/v1.3.0/' }));
+  assert.throws(verify, /Unexpected archive listing or prefix/);
   for (const path of ['manifest.json', 'SHA256SUMS', name + '.gz']) {
     const bytes = readFileSync(join(prefix, path));
     writeFileSync(join(prefix, path), 'corrupt');
@@ -214,5 +240,64 @@ require('node:https').request = (_url, _options, callback) => Object.assign(new 
   assert.equal(
     new URL(url).searchParams.get('jsonUrl'),
     'https://github.com/example/football/releases/download/v1.2.0/' + asset
+  );
+});
+
+const body = Buffer.from('release');
+const file = {
+  logicalName: 'release.md',
+  path: 'release.md',
+  bytes: body.length,
+  sha256: sha256(body),
+};
+const manifest = { tag: 'v1.2.0', archiveVersion: 1, files: [file] };
+const prefix = 'releases/v1.2.0/';
+const objects = new Map([
+  [prefix + file.path, body],
+  [prefix + 'SHA256SUMS', Buffer.from(checksumsFor([file]))],
+  [prefix + 'manifest.json', jsonBytes(manifest)],
+]);
+const entries = [...objects].map(([Key, bytes]) => ({ Key, Size: bytes.length }));
+const client = (page) => ({ listObjectsV2: () => page, getBytes: (key) => objects.get(key) });
+
+test('reads all pages before declaring the release verified', async () => {
+  const reader = client();
+  reader.listObjectsV2 = ({ Prefix, ContinuationToken }) => {
+    assert.equal(Prefix, prefix);
+    return ContinuationToken === 'next'
+      ? { Contents: entries.slice(1) }
+      : { Contents: entries.slice(0, 1), IsTruncated: true, NextContinuationToken: 'next' };
+  };
+  assert.equal((await inspectArchive(manifest, reader)).length, 3);
+});
+
+test('rejects incomplete, duplicate, out-of-prefix and nested listings', async () => {
+  for (const page of [
+    { Contents: entries.slice(1) },
+    { Contents: [...entries, entries[0]] },
+    { Prefix: 'releases/', Contents: entries },
+    { Contents: [{ Key: 'index/latest.json', Size: 0 }] },
+    { CommonPrefixes: [{ Prefix: prefix + 'nested/' }] },
+    { Contents: entries, IsTruncated: true },
+    { Contents: [], IsTruncated: true, NextContinuationToken: 'again' },
+  ])
+    await assert.rejects(inspectArchive(manifest, client(page)));
+});
+
+test('rejects wrong sizes, same-size corruption and unsafe manifest paths', async () => {
+  await assert.rejects(
+    inspectArchive(manifest, client({ Contents: [{ ...entries[0], Size: 0 }] })),
+    /conflicting/
+  );
+  await assert.rejects(
+    inspectArchive(manifest, {
+      ...client({ Contents: entries }),
+      getBytes: () => Buffer.from('corrupt'),
+    }),
+    /conflicting/
+  );
+  await assert.rejects(
+    inspectArchive({ ...manifest, files: [{ ...file, path: '../release.md' }] }, client()),
+    /Invalid archive manifest/
   );
 });
