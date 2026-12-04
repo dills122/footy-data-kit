@@ -28,6 +28,21 @@ overview('Documented v1.4.0 source discrepancies', () => {
       );
     }
   });
+  const deductions = gaps.filter((gap) => gap.field === 'deduction note');
+  for (const { year, division, team, field, expected } of deductions) {
+    test(year + ' ' + division + ' ' + team + ' — ' + field, () => {
+      const row = divisionFor(generated[year], division).table.find((r) => r.team === team);
+      const deduction = expected + (expected === '1' ? ' point' : ' points') + ' deducted';
+      if (year === '2012' && team === 'Solihull Moors') {
+        // #162 tracks the one point the linked three-point penalty leaves unexplained.
+        expect(row.notes).toBe(
+          'Solihull Moors were deducted three points on 30 May for fielding an ineligible player.'
+        );
+      } else {
+        expect(row.notes?.split('; ').at(-1)).toBe(deduction);
+      }
+    });
+  }
   test.each(gaps.filter((gap) => gap.expected === gap.observed))(
     '$year $division $team — $field',
     ({ year, division, team, field, expected }) => {
@@ -35,32 +50,14 @@ overview('Documented v1.4.0 source discrepancies', () => {
       expect(String(row[field])).toBe(expected);
     }
   );
-  test.failing.each(gaps.filter((gap) => gap.expected !== gap.observed))(
-    '$year $division $team — $field',
-    ({ year, division, team, field, expected }) => {
-      const row = divisionFor(generated[year], division).table.find((r) => r.team === team);
-      if (field === 'deduction note') {
-        const words = {
-          1: 'one',
-          2: 'two',
-          3: 'three',
-          4: 'four',
-          5: 'five',
-          6: 'six',
-          7: 'seven',
-          10: 'ten',
-          14: 'fourteen',
-          18: 'eighteen',
-          25: 'twenty-five',
-        };
-        expect(row.notes ?? '').toMatch(
-          new RegExp(`\\b(?:${expected}|${words[expected]})[- ]points?\\b`, 'i')
-        );
-      } else if (Object.hasOwn(notePatterns, field)) {
-        expect(row.notes ?? '').toMatch(notePatterns[field]);
-      } else {
-        expect(String(row[field])).toBe(expected);
-      }
+  test.failing.each(
+    gaps.filter((gap) => gap.field !== 'deduction note' && gap.expected !== gap.observed)
+  )('$year $division $team — $field', ({ year, division, team, field, expected }) => {
+    const row = divisionFor(generated[year], division).table.find((r) => r.team === team);
+    if (Object.hasOwn(notePatterns, field)) {
+      expect(row.notes ?? '').toMatch(notePatterns[field]);
+    } else {
+      expect(String(row[field])).toBe(expected);
     }
-  );
+  });
 });

@@ -1,3 +1,4 @@
+import { auditedNotes } from './audited-deductions.fixtures.js';
 import { readFileSync } from 'node:fs';
 import { tables } from './tier3-4-second-pass.fixtures.js';
 
@@ -56,7 +57,12 @@ describe.each(['all-seasons', 'wiki_overview_tables_by_season'])('%s tier 3 and 
       });
       expect(entry.metadata.divisionKey).toBe(divisionKey);
       expect(entry.table).toHaveLength(rows.length);
-      rows.forEach((row, i) => expect(entry.table[i]).toMatchObject(row));
+      rows.forEach((row, i) =>
+        expect(entry.table[i]).toMatchObject({
+          ...row,
+          notes: auditedNotes(year, level, divisionKey, row.team, row.notes),
+        })
+      );
       for (const [field, flag] of [
         ['promoted', 'wasPromoted'],
         ['relegated', 'wasRelegated'],

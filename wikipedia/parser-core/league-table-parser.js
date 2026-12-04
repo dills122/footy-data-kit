@@ -1,3 +1,4 @@
+import { appendRowDeduction } from './points-deduction.js';
 import {
   cellText,
   deriveOutcomeStatus,
@@ -307,6 +308,7 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
 
     if (row.team && row.pos != null) {
       applyReferencedOutcome(row, references);
+      if (parseNotes) row.notes = appendRowDeduction($, $tr, row);
       parsedRows.push(row);
     }
   });

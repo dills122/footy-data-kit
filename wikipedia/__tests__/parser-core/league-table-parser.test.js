@@ -180,3 +180,63 @@ test('preserves both actions in a single named resignation footnote', () => {
     wasPromoted: false,
   });
 });
+
+describe('row-linked points deductions', () => {
+  function standings(note, outcome = 'Qualification for play-offs') {
+    const link = '<sup><a href="#cite_note-penalty.1">[a]</a></sup>';
+    const $ = cheerio.load(`<title>2012–13 League</title>
+      <table><tr><th>Pos</th><th>Team</th><th>Pts</th><th>Notes</th></tr>
+      <tr><td>1</td><td>Town</td><td>42${link}${link}</td><td rowspan="2">${outcome}</td></tr>
+      <tr><td>2</td><td>City</td><td>41</td></tr></table>
+      <li id="cite_note-penalty.1"><span class="reference-text">${note}</span></li>`);
+    return parseLeagueTableRows($, $('table'));
+  }
+
+  test.each([
+    ['Town were deducted four points, later reduced to one on appeal.', 1],
+    ['Town were docked three points and a further 3 points.', 6],
+    ['Town deducted one point and City deducted three points.', 1],
+    ['Town and City were docked five points.', 5],
+    ['Town received a 10 point deduction.', 10],
+    ['Town were deducted a total of 17 points. They were initially docked six points.', 17],
+    ['Town were deducted eight points. They were originally deducted ten points.', 8],
+    ['Town were deducted two points with a further two points suspended.', 2],
+  ])('%s', (source, expected) => {
+    const [town, city] = standings(source);
+    expect(town.notes).toBe(
+      'Qualification for play-offs; ' +
+        expected +
+        (expected === 1 ? ' point' : ' points') +
+        ' deducted'
+    );
+    expect(town.points).toBe(42);
+    expect(city.notes).toBe('Qualification for play-offs');
+  });
+
+  test.each([
+    'Town were deducted four points at the start of the following season.',
+    'Town received a ten-point deduction. The deduction was applied during the 2013–14 season.',
+    '<cite>Town deducted five points</cite>',
+  ])('leaves out a citation or penalty for another season: %s', (source) => {
+    expect(standings(source, '')[0].notes).toBeNull();
+  });
+
+  test('retains a deduction already printed in the outcome column', () => {
+    expect(standings('Town were docked 3 points.', '3 points deducted')[0].notes).toBe(
+      '3 points deducted'
+    );
+  });
+});
+
+test('preserves the footnote wording when only part of a points difference is explained', () => {
+  const source = 'Town were deducted three points for fielding an ineligible player.';
+  const $ = cheerio.load(`<title>2012–13 League</title>
+    <table><tr><th>Pos</th><th>Team</th><th>Pld</th><th>W</th><th>D</th><th>Pts</th><th>Notes</th></tr>
+    <tr><td>9</td><td>Town</td><td>42</td><td>17</td><td>9</td>
+    <td>56<sup><a href="#cite_note-a">[a]</a></sup></td><td>Relegated</td></tr></table>
+    <li id="cite_note-a"><span class="reference-text">${source}<sup>[6]</sup></span></li>`);
+  expect(parseLeagueTableRows($, $('table'))[0]).toMatchObject({
+    notes: 'Relegated; ' + source,
+    points: 56,
+  });
+});

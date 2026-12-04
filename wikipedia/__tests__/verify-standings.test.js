@@ -98,6 +98,9 @@ test.each(['all-seasons', 'wiki_promotion_relegations_by_season'])(
     const tier1 = seasons[1890].tier1;
     const club = tier1.table.find((row) => row.team === 'Sunderland');
     const dataset = { seasons: { 1890: { tier1: { ...tier1, table: [club] } } } };
+    expect(club.notes).toBe('2 points deducted');
+    expect(ids(verifyStandings(dataset, []))).not.toContain('points');
+    club.notes = null;
     expect(ids(verifyStandings(dataset, []))).toContain('points');
     expect(ids(verifyStandings(dataset))).not.toContain('points');
     club.points = 22;
@@ -139,15 +142,17 @@ test('CLI reports findings by default and fails in strict mode', () => {
 
 // A correction turns its individual expected failure red, prompting removal of the ledger entry.
 const ledger = fs.readFileSync(new URL('../../docs/verifier-findings.md', import.meta.url), 'utf8');
-const cases = ledger
-  .split('\n')
-  .filter((line) => /^\|\s*\d{4}\s*\|/.test(line))
-  .map((line) =>
-    line
-      .split('|')
-      .slice(1, -1)
-      .map((value) => value.trim())
-  );
+const [openLedger, resolvedLedger] = ledger.split('## Resolved row-linked points deductions');
+const ledgerCases = (section) =>
+  section
+    .split('\n')
+    .filter((line) => /^\|\s*\d{4}\s*\|/.test(line))
+    .map((line) =>
+      line
+        .split('|')
+        .slice(1, -1)
+        .map((value) => value.trim())
+    );
 const actual = new Map();
 for (const [kind, file] of [
   ['combined', 'all-seasons'],
@@ -174,12 +179,12 @@ for (const [kind, file] of [
     )
   );
 }
-const observations = cases.flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)]));
-for (const [runner, entries] of [
-  [test, observations.filter((c) => c[5] === 'outcome-note')],
-  [test.failing, observations.filter((c) => c[5] !== 'outcome-note')],
+for (const [cases, check] of [
+  [ledgerCases(openLedger).filter((row) => row[4] !== 'outcome-note'), test.failing],
+  [ledgerCases(openLedger).filter((row) => row[4] === 'outcome-note'), test],
+  [ledgerCases(resolvedLedger), test],
 ]) {
-  runner.each(entries)(
+  check.each(cases.flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)])))(
     '%s %s %s %s %s %s should satisfy the invariant (%s / %s)',
     (kind, ...observation) => {
       expect(actual.get(kind).has(JSON.stringify(observation))).toBe(false);
