@@ -1,0 +1,160 @@
+{
+  "v1": {
+    "clubId": "stoke-city",
+    "status": {
+      "current": "active",
+      "trackedFromSeason": 1888,
+      "trackedToSeason": null,
+      "hasUnexplainedGaps": false
+    },
+    "history": {
+      "nameHistory": [],
+      "lifecycleEvents": [
+        {
+          "type": "resigned-from-league",
+          "season": 1907,
+          "description": "Resigned from the league",
+          "sourceRefs": [
+            {
+              "type": "wikipedia-season-page",
+              "sourceUrl": "https://en.wikipedia.org/wiki/1907–08_in_English_football",
+              "notes": "Second Division table in 1907–08_in_English_football"
+            }
+          ]
+        }
+      ],
+      "trackedMembership": [
+        {
+          "fromSeason": 1888,
+          "toSeason": 1907,
+          "tiers": ["tier1", "tier2"],
+          "basis": "observed"
+        },
+        {
+          "fromSeason": 1919,
+          "toSeason": 1938,
+          "tiers": ["tier1", "tier2", "tier3"],
+          "basis": "observed"
+        },
+        {
+          "fromSeason": 1946,
+          "toSeason": null,
+          "tiers": ["tier1", "tier2", "tier3"],
+          "basis": "observed"
+        }
+      ],
+      "absenceExplanations": [
+        {
+          "fromSeason": 1908,
+          "toSeason": 1918,
+          "reason": "outside-tracked-coverage",
+          "linkedEventType": "resigned-from-league",
+          "basis": "table-note",
+          "notes": "Resigned from the league",
+          "sourceRefs": [
+            {
+              "type": "wikipedia-season-page",
+              "sourceUrl": "https://en.wikipedia.org/wiki/1907–08_in_English_football",
+              "notes": "Second Division table in 1907–08_in_English_football"
+            }
+          ]
+        },
+        {
+          "fromSeason": 1939,
+          "toSeason": 1945,
+          "reason": "official-competition-paused",
+          "basis": "season-metadata"
+        }
+      ]
+    }
+  },
+  "v2": {
+    "clubId": "stoke-city",
+    "status": {
+      "current": "active",
+      "trackedFromSeason": 1888,
+      "trackedToSeason": null,
+      "hasUnexplainedGaps": false
+    },
+    "history": {
+      "nameHistory": [],
+      "lifecycleEvents": [
+        {
+          "type": "resigned-from-league",
+          "season": 1907,
+          "description": "Resigned from the league",
+          "sourceRefs": [
+            {
+              "type": "wikipedia-season-page",
+              "sourceUrl": "https://en.wikipedia.org/wiki/1907–08_in_English_football",
+              "notes": "Second Division table in 1907–08_in_English_football"
+            },
+            {
+              "type": "club-history",
+              "sourceUrl": "https://mobile.historicalkits.co.uk/Stoke_City/Stoke_City.htm",
+              "notes": "Historical Football Kits, Background. The account dates the resignation to 1908."
+            }
+          ],
+          "basis": "table-and-curated"
+        },
+        {
+          "type": "liquidated",
+          "season": 1907,
+          "label": "The old Stoke club went into liquidation in 1908.",
+          "sourceRefs": [
+            {
+              "type": "club-history",
+              "sourceUrl": "https://mobile.historicalkits.co.uk/Stoke_City/Stoke_City.htm",
+              "notes": "Historical Football Kits distinguishes the old club from the company formed to purchase its assets."
+            }
+          ],
+          "basis": "curated",
+          "subject": "old-club"
+        }
+      ],
+      "trackedMembership": [
+        {
+          "fromSeason": 1888,
+          "toSeason": 1907,
+          "tiers": ["tier1", "tier2"],
+          "basis": "observed"
+        },
+        {
+          "fromSeason": 1919,
+          "toSeason": 1938,
+          "tiers": ["tier1", "tier2", "tier3"],
+          "basis": "observed"
+        },
+        {
+          "fromSeason": 1946,
+          "toSeason": null,
+          "tiers": ["tier1", "tier2", "tier3"],
+          "basis": "observed"
+        }
+      ],
+      "absenceExplanations": [
+        {
+          "fromSeason": 1908,
+          "toSeason": 1918,
+          "reason": "outside-tracked-coverage",
+          "linkedEventType": "resigned-from-league",
+          "basis": "table-note",
+          "notes": "Resigned from the league",
+          "sourceRefs": [
+            {
+              "type": "wikipedia-season-page",
+              "sourceUrl": "https://en.wikipedia.org/wiki/1907–08_in_English_football",
+              "notes": "Second Division table in 1907–08_in_English_football"
+            }
+          ]
+        },
+        {
+          "fromSeason": 1939,
+          "toSeason": 1945,
+          "reason": "official-competition-paused",
+          "basis": "season-metadata"
+        }
+      ]
+    }
+  }
+}

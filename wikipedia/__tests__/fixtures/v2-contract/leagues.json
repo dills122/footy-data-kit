@@ -1,0 +1,202 @@
+[
+  {
+    "season": 2014,
+    "tier": "tier6",
+    "v1": {
+      "metadata": {
+        "source": "wikipedia-overview",
+        "sourceUrl": "https://en.wikipedia.org/wiki/2014–15_Football_Conference",
+        "seasonSlug": "2014–15_Football_Conference",
+        "leagueLevel": 6,
+        "structure": "parallel-leagues",
+        "parallelGroup": "conference-north-south",
+        "divisionCount": 2,
+        "tableCount": 3,
+        "tierKey": "tier6"
+      },
+      "divisions": [
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2014–15_Football_Conference",
+            "seasonSlug": "2014–15_Football_Conference",
+            "leagueId": "League_table_2",
+            "title": "Conference North",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "conference-north-south",
+            "structure": "single-league",
+            "divisionKey": "north"
+          }
+        },
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2014–15_Football_Conference",
+            "seasonSlug": "2014–15_Football_Conference",
+            "leagueId": "League_table_3",
+            "title": "Conference South",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "conference-north-south",
+            "structure": "single-league",
+            "divisionKey": "south"
+          }
+        }
+      ]
+    },
+    "v2": {
+      "metadata": {
+        "source": "wikipedia-overview",
+        "sourceUrl": "https://en.wikipedia.org/wiki/2014–15_Football_Conference",
+        "seasonSlug": "2014–15_Football_Conference",
+        "leagueLevel": 6,
+        "structure": "parallel-leagues",
+        "parallelGroup": "conference-north-south",
+        "divisionCount": 2,
+        "tableCount": 3,
+        "tierKey": "tier6"
+      },
+      "divisions": [
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2014–15_Football_Conference",
+            "seasonSlug": "2014–15_Football_Conference",
+            "leagueId": "League_table_2",
+            "title": "Conference North",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "conference-north-south",
+            "structure": "single-league",
+            "divisionKey": "north",
+            "canonicalLeagueId": "national-league-north"
+          }
+        },
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2014–15_Football_Conference",
+            "seasonSlug": "2014–15_Football_Conference",
+            "leagueId": "League_table_3",
+            "title": "Conference South",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "conference-north-south",
+            "structure": "single-league",
+            "divisionKey": "south",
+            "canonicalLeagueId": "national-league-south"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "season": 2015,
+    "tier": "tier6",
+    "v1": {
+      "metadata": {
+        "source": "wikipedia-overview",
+        "sourceUrl": "https://en.wikipedia.org/wiki/2015–16_National_League",
+        "seasonSlug": "2015–16_National_League",
+        "leagueLevel": 6,
+        "structure": "parallel-leagues",
+        "parallelGroup": "national-league-north-south",
+        "divisionCount": 2,
+        "tableCount": 3,
+        "tierKey": "tier6"
+      },
+      "divisions": [
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2015–16_National_League",
+            "seasonSlug": "2015–16_National_League",
+            "leagueId": "League_table_2",
+            "title": "National League North",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "national-league-north-south",
+            "structure": "single-league",
+            "divisionKey": "north"
+          }
+        },
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2015–16_National_League",
+            "seasonSlug": "2015–16_National_League",
+            "leagueId": "League_table_3",
+            "title": "National League South",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "national-league-north-south",
+            "structure": "single-league",
+            "divisionKey": "south"
+          }
+        }
+      ]
+    },
+    "v2": {
+      "metadata": {
+        "source": "wikipedia-overview",
+        "sourceUrl": "https://en.wikipedia.org/wiki/2015–16_National_League",
+        "seasonSlug": "2015–16_National_League",
+        "leagueLevel": 6,
+        "structure": "parallel-leagues",
+        "parallelGroup": "national-league-north-south",
+        "divisionCount": 2,
+        "tableCount": 3,
+        "tierKey": "tier6"
+      },
+      "divisions": [
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2015–16_National_League",
+            "seasonSlug": "2015–16_National_League",
+            "leagueId": "League_table_2",
+            "title": "National League North",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "national-league-north-south",
+            "structure": "single-league",
+            "divisionKey": "north",
+            "canonicalLeagueId": "national-league-north"
+          }
+        },
+        {
+          "metadata": {
+            "source": "wikipedia-overview",
+            "sourceUrl": "https://en.wikipedia.org/wiki/2015–16_National_League",
+            "seasonSlug": "2015–16_National_League",
+            "leagueId": "League_table_3",
+            "title": "National League South",
+            "leagueLevel": 6,
+            "tableIndex": 0,
+            "tableCount": 3,
+            "tierKey": "tier6",
+            "parallelGroup": "national-league-north-south",
+            "structure": "single-league",
+            "divisionKey": "south",
+            "canonicalLeagueId": "national-league-south"
+          }
+        }
+      ]
+    }
+  }
+]
