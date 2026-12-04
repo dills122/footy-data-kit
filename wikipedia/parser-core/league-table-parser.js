@@ -225,7 +225,8 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
     const teamIndex = idxOf('team');
     // Test-match qualification is shared by winners and losers. The team legend
     // records which participants actually went down.
-    const useLegend = !suppressPromotionFlags || /\btest matches\b/i.test(row.notes || '');
+    const useLegend =
+      !suppressPromotionFlags || /\bqualification for test matches\b/i.test(row.notes || '');
     if (useLegend && legendMap && teamIndex !== -1 && cellElements[teamIndex]) {
       const symbols = extractLegendSymbols($, $(cellElements[teamIndex]));
       symbols.forEach((symbol) => {

@@ -2004,7 +2004,7 @@
             "goalAverage": 0.869,
             "points": 24,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2052,7 +2052,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Notts County"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
@@ -295990,10 +295992,10 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-combined",
-    "generatedAt": "2026-12-04T00:18:53.848Z",
-    "gitSha": "0ae1e79",
+    "generatedAt": "2026-12-04T01:22:48.638Z",
+    "gitSha": "da26a12",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-43/data-output/wiki_overview_tables_by_season.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-49/data-output/wiki_overview_tables_by_season.json"
     ],
     "buildOptions": {
       "includeEmpty": false,

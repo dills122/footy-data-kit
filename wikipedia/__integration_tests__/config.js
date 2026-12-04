@@ -151,7 +151,7 @@ export const testPages = /** @type {TestPages} */ ([
     coverage: ['early-second-division', 'test-match-era', 'early-club-resignation'],
     tests: {
       promoted: ['Sheffield United', 'Darwen'],
-      relegated: [],
+      relegated: ['Notts County'],
       tableEntries: [
         {
           tier: 'tier1',
