@@ -108,19 +108,52 @@ test.each(['all-seasons', 'wiki_promotion_relegations_by_season'])(
   }
 );
 
-test.failing(
-  'the 1890 promotion export should have distinct first and second tier memberships',
-  () => {
-    const { seasons } = JSON.parse(
-      fs.readFileSync(
-        new URL('../../data-output/wiki_promotion_relegations_by_season.min.json', import.meta.url),
-        'utf8'
-      )
-    );
-    const clubs = (tier) => seasons[1890][tier].table.map((row) => row.team).sort();
-    expect(clubs('tier2')).not.toEqual(clubs('tier1'));
+test.each(['json', 'min.json'])('early promotion memberships in %s', (suffix) => {
+  const { seasons } = JSON.parse(
+    fs.readFileSync(
+      new URL('../../data-output/wiki_promotion_relegations_by_season.' + suffix, import.meta.url),
+      'utf8'
+    )
+  );
+  const alliance = [
+    'Stoke',
+    'Sunderland Albion',
+    'Grimsby Town',
+    "Birmingham St George's",
+    'Nottingham Forest',
+    'Darwen',
+    'Walsall Town Swifts',
+    'Crewe Alexandra',
+    'Newton Heath',
+    'Small Heath',
+    'Bootle',
+    'The Wednesday',
+  ];
+  expect(seasons[1888].tier2).toBeUndefined();
+  for (let year = 1889; year <= 1900; year++) {
+    const { tier1, tier2 } = seasons[year];
+    const topFlight = new Set(tier1.table.map((row) => row.team));
+    expect(tier2.table.length).toBeGreaterThan(0);
+    expect(tier2.table.filter((row) => topFlight.has(row.team))).toEqual([]);
   }
-);
+  expect(seasons[1890].tier2.table.map((row) => row.team)).toEqual(alliance);
+});
+
+test.each([
+  'all-seasons',
+  'wiki_overview_tables_by_season',
+  'wiki_promotion_relegations_by_season',
+])('1890 Alliance elections in %s agree with the following Football League table', (file) => {
+  const { seasons } = JSON.parse(
+    fs.readFileSync(new URL('../../data-output/' + file + '.json', import.meta.url), 'utf8')
+  );
+  const tier = seasons[1890].tier2;
+  expect(tier.promoted).toEqual(['Stoke', 'Darwen']);
+  expect(tier.table.filter((row) => row.wasPromoted).map((row) => row.team)).toEqual(tier.promoted);
+  expect(seasons[1891].tier1.table.map((row) => row.team)).toEqual(
+    expect.arrayContaining(tier.promoted)
+  );
+});
 
 test('CLI reports findings by default and fails in strict mode', () => {
   const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
@@ -179,15 +212,33 @@ for (const [kind, file] of [
     )
   );
 }
-for (const [cases, check] of [
-  [ledgerCases(openLedger).filter((row) => row[4] !== 'outcome-note'), test.failing],
-  [ledgerCases(openLedger).filter((row) => row[4] === 'outcome-note'), test],
-  [ledgerCases(resolvedLedger), test],
-]) {
-  check.each(cases.flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)])))(
-    '%s %s %s %s %s %s should satisfy the invariant (%s / %s)',
-    (kind, ...observation) => {
-      expect(actual.get(kind).has(JSON.stringify(observation))).toBe(false);
-    }
+const observations = (section) =>
+  ledgerCases(section).flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)]));
+function resolvedStanding([kind, year, tier, , club, check]) {
+  if (check === 'outcome-note') return true;
+  if (kind === 'promotion' && Number(year) >= 1888 && Number(year) <= 1891) {
+    return (
+      (tier === 'tier1' && check === 'relegated-membership' && Number(year) <= 1890) ||
+      (tier === 'tier2' && check === 'promoted-membership') ||
+      (year === '1890' && tier === 'tier2' && club === 'Sunderland' && check === 'points')
+    );
+  }
+  return (
+    year === '1890' &&
+    tier === 'tier2' &&
+    ['Darwen', 'Stoke'].includes(club) &&
+    ['promoted-list', 'promoted-membership'].includes(check)
   );
 }
+function checkObservation(kind, ...observation) {
+  expect(actual.get(kind).has(JSON.stringify(observation))).toBe(false);
+}
+const invariantTitle = '%s %s %s %s %s %s should satisfy the invariant (%s / %s)';
+test.each([...observations(resolvedLedger), ...observations(openLedger).filter(resolvedStanding)])(
+  invariantTitle,
+  checkObservation
+);
+test.failing.each(observations(openLedger).filter((row) => !resolvedStanding(row)))(
+  invariantTitle,
+  checkObservation
+);

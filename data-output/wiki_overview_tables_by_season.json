@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-overview",
-    "generatedAt": "2026-12-04T04:55:32.876Z",
-    "gitSha": "bd98307",
+    "generatedAt": "2026-12-04T05:03:23.709Z",
+    "gitSha": "a145fa8",
     "buildOptions": {
       "startYear": 1888,
       "endYear": 2025,
@@ -878,7 +878,7 @@
             "points": 33,
             "notes": "Elected to the Football League",
             "wasRelegated": false,
-            "wasPromoted": false,
+            "wasPromoted": true,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -978,7 +978,7 @@
             "points": 23,
             "notes": "Elected to the Football League",
             "wasRelegated": false,
-            "wasPromoted": false,
+            "wasPromoted": true,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,

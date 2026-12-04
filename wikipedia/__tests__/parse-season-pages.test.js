@@ -162,6 +162,40 @@ describe('fetchSeasonTeams', () => {
     });
   });
 
+  test.each([
+    [
+      '1889-90_Football_League',
+      '1889–90_Football_Alliance',
+      'Final_league_table',
+      'Final league table',
+    ],
+    [
+      '1890-91_Football_League',
+      '1890–91_in_English_football',
+      'The_Football_Alliance',
+      'The Football Alliance',
+    ],
+  ])('fetches the Football Alliance separately for %s', async (slug, secondSlug, id, title) => {
+    const standings = (id, title, team, notes) => `<section><h2 id="${id}">${title}</h2>
+      <table class="wikitable"><tr><th>Pos</th><th>Club</th><th>Pts</th><th>Notes</th></tr>
+      <tr><td>1</td><th scope="row">${team}</th><td>33</td><td>${notes}</td></tr></table></section>`;
+    const pages = {
+      [slug]: standings('Final_league_table', 'Final league table', 'Everton', ''),
+      [secondSlug]: standings(id, title, 'Stoke', 'Elected to the Football League'),
+    };
+    jest
+      .spyOn(wikipedia, 'page')
+      .mockImplementation(async (key) => ({ html: async () => pages[key] }));
+    jest.useFakeTimers();
+    const pending = fetchSeasonTeams(slug);
+    await jest.runAllTimersAsync();
+    expect(await pending).toMatchObject({
+      first: [{ team: 'Everton' }],
+      second: [{ team: 'Stoke', wasPromoted: true }],
+      secondSlug,
+    });
+  });
+
   test('returns empty arrays when wikipedia lookup fails', async () => {
     jest.spyOn(wikipedia, 'page').mockRejectedValue(new Error('not found'));
     jest.useFakeTimers();

@@ -3,7 +3,11 @@ import { WIKIPEDIA_DIVISION_HEADER_SLUGS, WIKIPEDIA_GENERIC_TABLE_FALLBACKS } fr
 
 type Selection = ReturnType<CheerioAPI>;
 
-export function findDivisionHeader($: CheerioAPI, division: string): Selection | null {
+export function findDivisionHeader(
+  $: CheerioAPI,
+  division: string,
+  allowGenericHeader = true
+): Selection | null {
   const slugsByDivision: Readonly<Partial<Record<string, readonly string[]>>> =
     WIKIPEDIA_DIVISION_HEADER_SLUGS;
   const candidateSlugs = slugsByDivision[division] || [];
@@ -17,6 +21,8 @@ export function findDivisionHeader($: CheerioAPI, division: string): Selection |
     .filter((_, el) => $(el).text().trim().toLowerCase().includes(normalizedDivisionText))
     .first();
   if (headlineMatch.length) return headlineMatch;
+
+  if (!allowGenericHeader) return null;
 
   for (const slug of WIKIPEDIA_GENERIC_TABLE_FALLBACKS) {
     const header = $(slug);

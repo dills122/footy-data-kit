@@ -865,7 +865,7 @@
             "points": 33,
             "notes": "Elected to the Football League",
             "wasRelegated": false,
-            "wasPromoted": false,
+            "wasPromoted": true,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -965,7 +965,7 @@
             "points": 23,
             "notes": "Elected to the Football League",
             "wasRelegated": false,
-            "wasPromoted": false,
+            "wasPromoted": true,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -295992,10 +295992,10 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-combined",
-    "generatedAt": "2026-12-04T04:56:08.095Z",
-    "gitSha": "bd98307",
+    "generatedAt": "2026-12-04T05:03:25.327Z",
+    "gitSha": "a145fa8",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-62/data-output/wiki_overview_tables_by_season.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-64/data-output/wiki_overview_tables_by_season.json"
     ],
     "buildOptions": {
       "includeEmpty": false,

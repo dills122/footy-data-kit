@@ -32,11 +32,15 @@ function findTableInSection(
 /**
  * Parse a league division table from a Football League Wikipedia page.
  */
-export function parseDivisionTable(html: string, division: string): WikipediaParsedLeagueRow[] {
+export function parseDivisionTable(
+  html: string,
+  division: string,
+  { allowGenericHeader = true } = {}
+): WikipediaParsedLeagueRow[] {
   const $ = cheerio.load(html);
 
   // Step 1: Find the header
-  const header = findDivisionHeader($, division);
+  const header = findDivisionHeader($, division, allowGenericHeader);
   if (!header) {
     console.warn(
       `⚠️ No known league table header found for ${division} division in this season; returning empty table`
