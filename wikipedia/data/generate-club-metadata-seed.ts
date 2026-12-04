@@ -1,5 +1,6 @@
 import type {
   ClubCoverageGap,
+  ClubNamePeriod,
   ClubLifecycleEvent,
   ClubMetadata,
   ClubRelationship,
@@ -14,6 +15,7 @@ import type {
 import { Command } from 'commander';
 import * as fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { WIKIPEDIA_GENERATORS } from '../config.js';
 import {
   CLUB_RELATIONSHIP_RULES,
@@ -63,6 +65,12 @@ const relationshipRules: readonly {
   label?: string;
   sourceRefs: readonly ClubSourceRef[];
 }[] = CLUB_RELATIONSHIP_RULES;
+const nameHistoryEvidenceFile = new URL('../../data/club-name-history-evidence.json', import.meta.url);
+type CitedNamePeriod = ClubNamePeriod & { sourceRefs: { notes: string; sourceUrl: string }[] };
+const nameHistoryEvidence = new Map(
+  Object.entries<CitedNamePeriod[]>(JSON.parse(fs.readFileSync(nameHistoryEvidenceFile, 'utf8')))
+);
+
 const DEFAULT_INPUT_FILE = './data-output/all-seasons.json';
 const DEFAULT_OUTPUT_FILE = './data/club-metadata.json';
 const DEFAULT_REVIEW_OUTPUT_FILE = './data/club-metadata-review.json';
@@ -653,12 +661,18 @@ function buildClubMetadataRecord(
   );
   const autoStatus = buildClubStatus(seasonsSeen, latestSeason, accumulator.rowObservations);
 
+  const clubId = slugifyClubId(accumulator.clubKey);
+  const nameHistory = (nameHistoryEvidence.get(clubId) || []).map(({ sourceRefs, ...period }) => ({
+    ...period,
+    notes: sourceRefs.map((ref) => `${ref.notes} ${ref.sourceUrl}`).join(' '),
+  }));
+
   return {
-    clubId: slugifyClubId(accumulator.clubKey),
+    clubId,
     canonicalName: accumulator.canonicalName,
     status: mergeClubStatus(autoStatus, lifecycleRule),
     history: {
-      nameHistory: [],
+      nameHistory,
       lifecycleEvents,
       trackedMembership,
       absenceExplanations,
@@ -906,7 +920,7 @@ export function buildClubMetadataSeedDataset(inputFile: string, options: { cwd?:
   return {
     metadata: buildDatasetMetadata({
       generator: WIKIPEDIA_GENERATORS.clubMetadataSeed,
-      sourceFiles: [path.resolve(options.cwd || process.cwd(), inputFile)],
+      sourceFiles: [path.resolve(options.cwd || process.cwd(), inputFile), fileURLToPath(nameHistoryEvidenceFile)],
       buildOptions: {
         input: inputFile,
       },
