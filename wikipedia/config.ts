@@ -740,12 +740,21 @@ export const WIKIPEDIA_LOWER_TIER_COMPETITION_SOURCES = Object.freeze([
     endSeason: 2014,
     competitionSlug: 'Football_Conference',
     levels: Object.freeze([5, 6]),
+    // These following-season accounts identify reprieves absent from the standings page.
+    reprieveNarratives: {
+      2007: {
+        // 2008–09 Football Conference, revision 1388355611.
+        'Conference Premier':
+          "Altrincham remain in the Conference after a third consecutive reprieve from relegation, following Halifax Town's demotion for financial reasons.",
+      },
+      2008: {
+        // 2009–10 Football Conference, revision 1370727926.
+        'Conference South':
+          'Team Bath announced that they were to leave the Football Conference from the end of the 2008–09 season. Thus Thurrock were reprieved from relegation.',
+      },
+    },
     rowFlagOverrides: Object.freeze({
       2004: Object.freeze({
-        'Conference National': Object.freeze({
-          // The reprieve is in the league table footnotes.
-          'Forest Green Rovers': Object.freeze({ wasReprieved: true, outcomeStatus: 'reprieved' }),
-        }),
         'Conference South': Object.freeze({
           // Eastbourne won the South playoff. Altrincham won the promotion final.
           'Eastbourne Borough': Object.freeze({ wasPromoted: false }),
@@ -759,14 +768,6 @@ export const WIKIPEDIA_LOWER_TIER_COMPETITION_SOURCES = Object.freeze([
     startSeason: 2015,
     competitionSlug: 'National_League',
     levels: Object.freeze([5, 6]),
-    rowFlagOverrides: Object.freeze({
-      2018: Object.freeze({
-        'National League': Object.freeze({
-          // Aldershot’s points footnote records the reprieve after Gateshead’s demotion.
-          'Aldershot Town': Object.freeze({ wasReprieved: true, outcomeStatus: 'reprieved' }),
-        }),
-      }),
-    }),
   }),
 ]);
 

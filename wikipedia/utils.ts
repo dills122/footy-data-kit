@@ -114,13 +114,25 @@ export function wasReprieved(note: unknown) {
   return /\brepri(?:e)?ved\b/.test(n);
 }
 
-export function deriveOutcomeStatus(note: unknown) {
+/** Match the named beneficiary, including reprieves described in next-season summaries. */
+export function namesReprievedClub(text: string, team: string) {
+  const escaped = team.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(
+    '(?:^|[.,;]\\s+|\\bThus )' +
+      escaped +
+      '\\s+(?:(?:were|was) (?:reprieved|given a reprieve)|remain(?:ed)? in the [^.,;]+? after (?:a |their )[^.,;]*?reprieve) from relegation\\b',
+    'i'
+  ).test(text);
+}
+
+export function deriveOutcomeStatus(note: unknown, { includeResignationVariants = false } = {}) {
   const n = String(note || '').toLowerCase();
   if (!n) return null;
 
   const wasExpelled = n.includes('expelled');
   const hasFolded = n.includes('folded');
-  const resigned = n.includes('resigned from');
+  const resigned =
+    n.includes('resigned from') || (includeResignationVariants && /\bresigned\b/.test(n));
   const failedReElection = n.includes('failed re-election');
   const demoted = n.includes('demoted');
 

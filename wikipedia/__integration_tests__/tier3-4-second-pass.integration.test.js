@@ -5,12 +5,6 @@ const readSeasons = (file) =>
   JSON.parse(readFileSync(new URL('../../data-output/' + file + '.json', import.meta.url), 'utf8'))
     .seasons;
 
-function knownDifference(year, team) {
-  if ((year === 1991 && team === 'Aldershot') || (year === 1992 && team === 'Maidstone United'))
-    return 'outcomeStatus';
-  return null;
-}
-
 describe.each(['all-seasons', 'wiki_overview_tables_by_season'])('%s tier 3 and 4', (file) => {
   let seasons;
   beforeAll(() => {
@@ -62,12 +56,7 @@ describe.each(['all-seasons', 'wiki_overview_tables_by_season'])('%s tier 3 and 
       });
       expect(entry.metadata.divisionKey).toBe(divisionKey);
       expect(entry.table).toHaveLength(rows.length);
-      rows.forEach((row, i) => {
-        const field = knownDifference(year, row.team);
-        const expected = { ...row };
-        if (field) delete expected[field];
-        expect(entry.table[i]).toMatchObject(expected);
-      });
+      rows.forEach((row, i) => expect(entry.table[i]).toMatchObject(row));
       for (const [field, flag] of [
         ['promoted', 'wasPromoted'],
         ['relegated', 'wasRelegated'],
@@ -75,12 +64,5 @@ describe.each(['all-seasons', 'wiki_overview_tables_by_season'])('%s tier 3 and 
         expect(entry[field]).toEqual(rows.filter((row) => row[flag]).map((row) => row.team));
       }
     });
-    for (const row of rows) {
-      const field = knownDifference(year, row.team);
-      if (!field) continue;
-      test.failing(year + ' ' + row.team + ' ' + field, () => {
-        expect(division().table.find((r) => r.team === row.team)[field]).toBe(row[field]);
-      });
-    }
   }
 });

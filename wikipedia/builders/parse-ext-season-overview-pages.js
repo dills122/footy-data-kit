@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import * as path from 'node:path';
+import { namesReprievedClub } from '../utils.js';
 import {
   buildOverviewSeasonSlug as buildOverviewSeasonSlugFromConfig,
   buildWikipediaArticleUrl,
@@ -517,12 +518,21 @@ export async function buildSeasonOverviewTierRecordsForSlug(seasonSlug, options 
     ? lowerTierTables.map((table) => {
         const title = isGenericLeagueHeading(table.title) ? lowerTierSource.title : table.title;
         const overrides = lowerTierSource.rowFlagOverrides?.[seasonYear]?.[title];
+        const narrative = lowerTierSource.reprieveNarratives?.[seasonYear]?.[title];
         return {
           ...table,
           title,
-          rows: overrides
-            ? table.rows.map((row) => ({ ...row, ...overrides[row.team] }))
-            : table.rows,
+          rows: table.rows.map((row) => {
+            if (narrative && namesReprievedClub(narrative, row.team)) {
+              return {
+                ...row,
+                wasReprieved: true,
+                outcomeStatus: 'reprieved',
+                notes: row.notes || narrative,
+              };
+            }
+            return overrides?.[row.team] ? { ...row, ...overrides[row.team] } : row;
+          }),
         };
       })
     : tables;

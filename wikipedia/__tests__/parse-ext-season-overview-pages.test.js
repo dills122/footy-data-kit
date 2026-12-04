@@ -1962,7 +1962,7 @@ test('2018–19 Aldershot reprieve preserves the separate Gateshead demotion', a
       team: 'Aldershot Town',
       pos: 21,
       points: 44,
-      notes: null,
+      notes: expect.stringMatching(/Gateshead were demoted.*Aldershot Town were given a reprieve/),
       wasRelegated: false,
       wasReprieved: true,
       outcomeStatus: 'reprieved',

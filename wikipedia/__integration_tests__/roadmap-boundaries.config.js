@@ -47,7 +47,9 @@ export const roadmapBoundaryFixtures = [
     coverage: ['reduced-fourth-tier', 'pre-premier-league-transition'],
     tests: {
       tableSizes: { tier4: 23 },
-      tableEntries: [row('tier4', 'Aldershot', { pos: 23, played: 0, outcomeStatus: 'folded' })],
+      tableEntries: [
+        row('tier4', 'Aldershot', { pos: 23, played: 0, outcomeStatus: 'resigned-and-folded' }),
+      ],
       tierMetadataEntries: [title('tier1', 'First Division'), title('tier4', 'Fourth Division')],
     },
   },
@@ -57,7 +59,11 @@ export const roadmapBoundaryFixtures = [
     tests: {
       tableSizes: { tier4: 23 },
       tableEntries: [
-        row('tier4', 'Maidstone United', { pos: 23, played: 0, outcomeStatus: 'folded' }),
+        row('tier4', 'Maidstone United', {
+          pos: 23,
+          played: 0,
+          outcomeStatus: 'resigned-and-folded',
+        }),
       ],
       tierMetadataEntries: [
         title('tier1', 'FA Premier League'),

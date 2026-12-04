@@ -1,6 +1,8 @@
 import {
   cellText,
+  deriveOutcomeStatus,
   isExpansionTeam,
+  namesReprievedClub,
   normalizeHeader,
   wasPromoted,
   wasRelegated,
@@ -120,6 +122,69 @@ function normalizeNumericText(value) {
   return Number.isNaN(parsed) ? null : parsed;
 }
 
+// References can be shared by the sanctioned club and the club that retained its place.
+function tableOutcomeReferences($, table) {
+  const ids = new Set(
+    table
+      .find('sup a[href^="#"]')
+      .map((_, link) => $(link).attr('href').slice(1))
+      .get()
+  );
+  if (!ids.size) return [];
+  const references = [];
+  $('li[id]').each((_, item) => {
+    if (!ids.has(item.attribs.id)) return;
+    const text = $(item).find('.reference-text').first();
+    references.push(
+      (text.length ? text : $(item))
+        .text()
+        .replace(/\[\d+\]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    );
+  });
+  return references;
+}
+
+function applyReferencedOutcome(row, references) {
+  if (/\bresigned\b/i.test(row.notes || '')) {
+    row.outcomeStatus = deriveOutcomeStatus(row.notes, { includeResignationVariants: true });
+  }
+  const escaped = row.team.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const subject = new RegExp('(?:^|[.,;]\\s+)' + escaped + '\\s+', 'i');
+  for (const reference of references) {
+    if (namesReprievedClub(reference, row.team)) {
+      row.wasReprieved = true;
+      if (!row.notes) {
+        row.notes = reference;
+      }
+      row.outcomeStatus = 'reprieved';
+      return;
+    }
+    // A later sentence can name a different club. Only accept an attributed action.
+    const named = reference.match(subject);
+    if (!named) continue;
+    const predicate = reference.slice(named.index + named[0].length);
+    const action = predicate.match(
+      /^(?:resigned|(?:were |was )(?:subsequently )?expelled)\b|^(?:were deducted|were docked) [^.!?;]+? and (?:later |subsequently )?(resigned|expelled)\b/i
+    );
+    const resignedLater =
+      /^(?:were deducted|were docked) [^.!?;]+\. At the end of the season they resigned from/i.test(
+        predicate
+      );
+    if (action || resignedLater) {
+      const folded =
+        /^(?:resigned|(?:were|was) expelled)\b[^.!?;]*?\band (?:subsequently |later )?folded\b/i.test(
+          predicate
+        );
+      row.outcomeStatus = deriveOutcomeStatus(
+        [row.notes, action?.[1] || action?.[0] || 'resigned', folded ? 'folded' : ''].join(' '),
+        { includeResignationVariants: true }
+      );
+    }
+  }
+}
+
 /**
  * @returns {import('../models/wikipedia.ts').WikipediaParsedLeagueRow[]}
  */
@@ -144,6 +209,7 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
   const idxOf = (field) => headerMap.findIndex((value) => value === field);
   let notesCarry = { text: null, remaining: 0 };
 
+  const references = parseNotes ? tableOutcomeReferences($, tableEl) : [];
   const parsedRows = [];
   rows.slice(1).each((_, tr) => {
     const $tr = $(tr);
@@ -240,6 +306,7 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
     }
 
     if (row.team && row.pos != null) {
+      applyReferencedOutcome(row, references);
       parsedRows.push(row);
     }
   });

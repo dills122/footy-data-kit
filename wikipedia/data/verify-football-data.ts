@@ -13,7 +13,7 @@ import {
   WIKIPEDIA_DATA_SOURCES,
   WIKIPEDIA_SEASON_RANGES,
 } from '../config.js';
-import { deriveOutcomeStatus, wasReprieved } from '../utils.js';
+import { deriveOutcomeStatus, namesReprievedClub, wasReprieved } from '../utils.js';
 import { canonicalizeTeamName } from './data-quality-config.js';
 import { loadFootballData } from './generate-output-files.ts';
 import {
@@ -458,10 +458,21 @@ function analyzeTier(seasonKey: string, tierKey: string, tierValue: TierInput) {
   const outcomeStatusMismatches = tierMeta.table
     .map((row) => ({
       team: row.team,
-      expected: deriveOutcomeStatus(row.notes),
+      expected: namesReprievedClub(row.notes ?? '', row.team)
+        ? 'reprieved'
+        : deriveOutcomeStatus(row.notes),
       actual: row.outcomeStatus ?? null,
     }))
-    .filter((row) => row.expected != null && row.actual !== row.expected);
+    .filter(({ expected, actual }) => {
+      if (expected == null || expected === actual) return false;
+      // A linked reference can refine the visible standings cell.
+      if (
+        expected === 'folded' &&
+        ['expelled-and-folded', 'resigned-and-folded'].includes(actual ?? '')
+      )
+        return false;
+      return !(expected === 'demoted' && actual === 'expelled');
+    });
 
   if (outcomeStatusMismatches.length) {
     tierIssues.push(
