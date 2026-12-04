@@ -53,5 +53,151 @@
         }
       ]
     }
+  ],
+  "accrington": [
+    {
+      "type": "resigned-from-league",
+      "season": 1892,
+      "label": "Accrington resigned from the Football League after losing the 1892–93 test match.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.footballsite.co.uk/Statistics/ClubbyClub/ClubHistories/Accrington.htm",
+          "notes": "The club record describes the decision to decline a Second Division place."
+        }
+      ]
+    }
+  ],
+  "accrington-stanley-1891": [
+    {
+      "type": "resigned-from-league",
+      "season": 1961,
+      "label": "Accrington Stanley resigned during the 1961–62 Fourth Division season.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ACCRIS-1.HTM",
+          "notes": "The original Stanley record places the withdrawal during the season and records subsequent Lancashire Combination appearances."
+        }
+      ]
+    }
+  ],
+  "aldershot": [
+    {
+      "type": "liquidated",
+      "season": 1991,
+      "date": "1992-03-25",
+      "label": "Aldershot FC went into liquidation five days after its final match at Cardiff.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.theshots.co.uk/20-march-1992/",
+          "notes": "The club account dates the Cardiff match to 20 March and describes liquidation five days later."
+        }
+      ]
+    }
+  ],
+  "aldershot-town": [
+    {
+      "type": "phoenixFormed",
+      "season": 1991,
+      "date": "1992-04-22",
+      "label": "Aldershot Town formed as a phoenix club following the loss of Aldershot FC.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.theshots.co.uk/club/history/",
+          "notes": "The club dates its formation to April and its first Isthmian League campaign to the following season."
+        }
+      ]
+    }
+  ],
+  "chester-city": [
+    {
+      "type": "expelled",
+      "season": 2009,
+      "label": "The Football Conference expelled Chester City in February 2010.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://chesterfc.com/our-history/",
+          "notes": "Chester distinguishes suspension on 11 February from expulsion two weeks later."
+        }
+      ]
+    },
+    {
+      "type": "liquidated",
+      "season": 2009,
+      "date": "2010-03-10",
+      "label": "The High Court wound up Chester City.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://chesterfc.com/our-history/",
+          "notes": "The club history dates the court decision separately from Conference expulsion."
+        }
+      ]
+    }
+  ],
+  "macclesfield-town": [
+    {
+      "type": "liquidated",
+      "season": 2020,
+      "date": "2020-09-16",
+      "label": "Macclesfield Town Football Club Limited entered compulsory liquidation.",
+      "sourceRefs": [
+        {
+          "type": "company-register",
+          "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/00415853/insolvency",
+          "notes": "Companies House gives the commencement of winding up for company 00415853, case 2."
+        }
+      ]
+    }
+  ],
+  "wimbledon": [
+    {
+      "type": "relocated",
+      "season": 2003,
+      "label": "Wimbledon FC began playing home matches in Milton Keynes in September 2003.",
+      "sourceRefs": [
+        {
+          "type": "parliamentary-record",
+          "sourceUrl": "https://publications.parliament.uk/pa/cm201212/cmhansrd/chan264.pdf#page=80",
+          "notes": "In the Football Governance debate, a witness to the first game at the Hockey Stadium identifies the month and the opponents, Burnley."
+        }
+      ]
+    },
+    {
+      "type": "renamed",
+      "season": 2004,
+      "label": "The relocated Wimbledon FC adopted the Milton Keynes Dons name ahead of the 2004–05 season.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WIMBLEDO.HTM",
+          "notes": "The Wimbledon record lists the change of name after the final Division One season."
+        }
+      ]
+    }
+  ],
+  "rushden-town": [
+    {
+      "type": "merged",
+      "season": 1991,
+      "date": "1992-04-21",
+      "label": "Rushden Town and Irthlingborough Diamonds merged to form Rushden & Diamonds in April 1992.",
+      "sourceRefs": [
+        {
+          "type": "wikipedia-club-page",
+          "sourceUrl": "https://en.wikipedia.org/wiki/History_of_Rushden_%26_Diamonds_F.C.",
+          "notes": "The formation account dates the merger to 21 April, before the new club began league play."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://afcdiamonds.com/six-decades-of-non-league-football-doug-palmer/",
+          "notes": "Doug Palmer recalls the two constituent clubs and Max Griggs’s role in their 1992 merger."
+        }
+      ]
+    }
   ]
 }
