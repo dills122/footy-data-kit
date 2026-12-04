@@ -1,3 +1,4 @@
+import { auditedNotes } from './audited-deductions.fixtures.js';
 import { readFileSync } from 'node:fs';
 import { resolveWikipediaDatasetPath } from '../config.js';
 import { parseRequestedSources } from './source-selection.js';
@@ -104,6 +105,13 @@ overview('Saved tier 5 and level 6 competition tables', () => {
             : null;
           expect(entry.table[rowIndex]).toMatchObject({
             ...standing,
+            notes: auditedNotes(
+              year,
+              index === 0 ? 5 : 6,
+              entry.metadata.divisionKey,
+              standing.team,
+              standing.notes
+            ),
             wasRelegated,
             wasReprieved: outcome === 'reprieved',
             outcomeStatus,

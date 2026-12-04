@@ -1,3 +1,4 @@
+import { auditedNotes } from './audited-deductions.fixtures.js';
 import { readFileSync } from 'node:fs';
 import { buildWikipediaArticleUrl, resolveWikipediaDatasetPath } from '../config.js';
 
@@ -59,7 +60,7 @@ function checkTable(division, year, competition, level, title) {
       points,
       // Relegation reprieves retain both flags in the published data contract.
       wasRelegated: /^(Relegat|Demoted|Reprieved from relegation)/i.test(notes),
-      notes,
+      notes: auditedNotes(year, level, division.metadata.divisionKey, standing.team, notes),
       wasPromoted: /^Promot/.test(notes),
       wasReprieved: reprieved,
       outcomeStatus: sourceStatuses.get(notes?.toLowerCase()) ?? null,
