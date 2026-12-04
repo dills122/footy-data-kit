@@ -81,7 +81,7 @@ export function normalizeHeader(txt: string) {
   if (t === 'gf' || t === 'goals for' || t === 'f' || t === 'for') return 'goalsFor';
   if (t === 'ga' || t === 'goals against' || t === 'a' || t === 'against') return 'goalsAgainst';
   if (t === 'gd' || t === 'goal difference' || t === 'difference') return 'goalDifference';
-  if (t === 'gav' || t === 'gavg' || t === 'goal average' || t === 'ga v' || t === 'g av')
+  if (['gav', 'gavg', 'goal average', 'ga v', 'g av', 'gr', 'goal ratio', 'avg'].includes(t))
     return 'goalAverage';
   if (t === 'pts' || t === 'points' || t === 'points total') return 'points';
   if (t.includes('qualification') || t.includes('relegation') || t === 'notes' || t === 'remarks')

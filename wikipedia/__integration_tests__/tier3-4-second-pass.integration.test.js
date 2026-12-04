@@ -6,7 +6,6 @@ const readSeasons = (file) =>
     .seasons;
 
 function knownDifference(year, team) {
-  if (year === 1920) return 'goalAverage';
   if ((year === 1991 && team === 'Aldershot') || (year === 1992 && team === 'Maidstone United'))
     return 'outcomeStatus';
   return null;
