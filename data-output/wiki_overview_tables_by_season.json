@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-overview",
-    "generatedAt": "2026-12-02T23:09:12.057Z",
-    "gitSha": "f004749",
+    "generatedAt": "2026-12-04T00:18:33.554Z",
+    "gitSha": "0ae1e79",
     "buildOptions": {
       "startYear": 1888,
       "endYear": 2025,
@@ -2344,7 +2344,10 @@
       "seasonInfo": {
         "season": 1893,
         "table": [],
-        "relegated": [],
+        "relegated": [
+          "Darwen",
+          "Newton Heath"
+        ],
         "promoted": [
           "Liverpool",
           "Small Heath"
@@ -2659,7 +2662,7 @@
             "goalAverage": 0.446,
             "points": 19,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2679,7 +2682,7 @@
             "goalAverage": 0.5,
             "points": 14,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2687,7 +2690,10 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Darwen",
+          "Newton Heath"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
@@ -3031,7 +3037,9 @@
       "seasonInfo": {
         "season": 1894,
         "table": [],
-        "relegated": [],
+        "relegated": [
+          "Liverpool"
+        ],
         "promoted": [
           "Bury"
         ],
@@ -3365,7 +3373,7 @@
             "goalAverage": 0.729,
             "points": 22,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -3373,7 +3381,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Liverpool"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
@@ -3736,7 +3746,9 @@
       "seasonInfo": {
         "season": 1895,
         "table": [],
-        "relegated": [],
+        "relegated": [
+          "Small Heath"
+        ],
         "promoted": [
           "Liverpool"
         ],
@@ -4050,7 +4062,7 @@
             "goalAverage": 0.494,
             "points": 20,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -4078,7 +4090,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Small Heath"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
@@ -4442,7 +4456,9 @@
       "seasonInfo": {
         "season": 1896,
         "table": [],
-        "relegated": [],
+        "relegated": [
+          "Burnley"
+        ],
         "promoted": [
           "Notts County"
         ],
@@ -4776,7 +4792,7 @@
             "goalAverage": 0.705,
             "points": 19,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -4784,7 +4800,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Burnley"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",
