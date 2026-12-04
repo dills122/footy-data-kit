@@ -2234,7 +2234,7 @@
             "goalAverage": 0.869,
             "points": 24,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2282,7 +2282,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Notts County"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-promotion",
@@ -2870,7 +2872,7 @@
             "goalAverage": 0.446,
             "points": 19,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2890,7 +2892,7 @@
             "goalAverage": 0.5,
             "points": 14,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2898,7 +2900,10 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Darwen",
+          "Newton Heath"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-promotion",
@@ -3566,7 +3571,7 @@
             "goalAverage": 0.729,
             "points": 22,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -3574,7 +3579,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Liverpool"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-promotion",
@@ -4241,7 +4248,7 @@
             "goalAverage": 0.494,
             "points": 20,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -4269,7 +4276,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Small Heath"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-promotion",
@@ -4957,7 +4966,7 @@
             "goalAverage": 0.705,
             "points": 19,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -4965,7 +4974,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Burnley"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-promotion",
@@ -78927,7 +78938,7 @@
             "goalAverage": null,
             "points": 42,
             "notes": "Qualified for Second Division play-offs",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -78996,6 +79007,7 @@
           }
         ],
         "relegated": [
+          "Chelsea",
           "Portsmouth",
           "Watford",
           "Oxford United"
@@ -80959,7 +80971,7 @@
             "points": 74,
             "notes": "Qualification for the Second Division play-offs",
             "wasRelegated": false,
-            "wasPromoted": true,
+            "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
@@ -81374,7 +81386,6 @@
         "promoted": [
           "Leeds United",
           "Sheffield United",
-          "Swindon Town",
           "Sunderland"
         ],
         "metadata": {

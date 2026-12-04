@@ -240,3 +240,28 @@ test('preserves the footnote wording when only part of a points difference is ex
     points: 56,
   });
 });
+
+test('a shared disqualification footnote overrides only the named play-off winner', () => {
+  const $ = cheerio.load(`<table><tr><th>Pos</th><th>Team</th></tr>
+    <tr><td>4</td><th scope="row"><a>Swindon Town</a> (O)<sup class="reference"><a href="#decision">[c]</a></sup></th></tr>
+    <tr><td>6</td><th scope="row"><a>Sunderland</a> (P)<sup class="reference"><a href="#decision">[c]</a></sup></th></tr></table>
+    <li id="decision"><span class="reference-text">Swindon Town were disqualified from promotion
+    and Sunderland were promoted in their place.</span></li>`);
+  const legendMap = parseLegendText('(O) Play-off winners; (P) Promoted');
+  expect(parseLeagueTableRows($, $('table'), { legendMap }).map((row) => row.wasPromoted)).toEqual([
+    false,
+    true,
+  ]);
+});
+
+test('top-flight play-off qualification requires a relegation marker to count as relegated', () => {
+  const $ = cheerio.load(`<table><tr><th>Pos</th><th>Team</th><th>Notes</th></tr>
+    <tr><td>18</td><td><a>Chelsea</a> (R)</td><td rowspan="2">Qualified for Second Division play-offs</td></tr>
+    <tr><td>19</td><td><a>Other club</a> (O)</td></tr></table>`);
+  const legendMap = parseLegendText('(R) Relegated; (O) Play-off winners');
+  const rows = parseLeagueTableRows($, $('table'), { legendMap, suppressPromotionFlags: true });
+  expect(rows.map((row) => [row.wasRelegated, row.wasPromoted])).toEqual([
+    [true, false],
+    [false, false],
+  ]);
+});
