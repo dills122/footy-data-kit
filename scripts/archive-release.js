@@ -1,10 +1,16 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import {
+  archiveBytes,
+  checksumsFor,
+  directoryClient,
+  inspectArchive,
+  regularFile,
+  sha256,
+} from './archive-objects.js';
+import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
-import { gzipSync } from 'node:zlib';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -32,7 +38,6 @@ const packageVersion = taggedJson('package.json').version;
 if (`v${packageVersion}` !== tag || !release?.date || !release.schemaCompatibility) {
   throw new Error(`Incomplete or inconsistent release metadata for ${tag}`);
 }
-const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contentTypes = { json: 'application/json', md: 'text/markdown', zip: 'application/zip' };
 const inputs = new Map();
 for (const file of positionals) {
@@ -45,7 +50,7 @@ for (const file of positionals) {
 const combined = inputs.get('all-seasons.min.json') ?? inputs.get('all-seasons.json');
 if (!combined)
   throw new Error('Include a shipped all-seasons dataset to establish counts and schema version.');
-const dataset = JSON.parse(readFileSync(combined, 'utf8'));
+const dataset = JSON.parse(regularFile(combined));
 if (
   !dataset.seasons ||
   typeof dataset.seasons !== 'object' ||
@@ -55,36 +60,11 @@ if (
   throw new Error('Invalid combined release dataset');
 }
 
-// A local snapshot stands in for an existing R2 release prefix during rehearsal.
-function snapshotNames(prefix) {
-  if (!prefix) return [];
-  try {
-    return readdirSync(prefix);
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
-}
-const existingNames = new Set(snapshotNames(values.existing));
-const sealed = existingNames.has('manifest.json');
-const plan = [];
-function verifyAndPlan(name, bytes) {
-  const existing = existingNames.has(name) ? readFileSync(join(values.existing, name)) : null;
-  if ((sealed && existing === null) || (existing !== null && !existing.equals(bytes))) {
-    throw new Error(`Missing or conflicting archived object: ${name}`);
-  }
-  plan.push({
-    key: `releases/${tag}/${name}`,
-    action: existing === null ? 'would-create' : 'skip',
-  });
-}
 const files = [];
 for (const logicalName of [...inputs.keys()].sort()) {
-  const raw = readFileSync(inputs.get(logicalName));
+  const raw = regularFile(inputs.get(logicalName));
   const gzip = logicalName.endsWith('.json');
-  const payload = gzip ? gzipSync(raw, { level: 9 }) : raw;
-  // RFC 1952's OS field is informational. Pin it for identical cross-platform headers.
-  if (gzip) payload[9] = 255;
+  const payload = archiveBytes(logicalName, raw);
   const path = gzip ? logicalName + '.gz' : logicalName;
   files.push({
     path,
@@ -94,11 +74,6 @@ for (const logicalName of [...inputs.keys()].sort()) {
     bytes: payload.length,
     sha256: sha256(payload),
   });
-  verifyAndPlan(path, payload);
-}
-const plannedNames = new Set([...files.map((file) => file.path), 'SHA256SUMS', 'manifest.json']);
-for (const name of existingNames) {
-  if (!plannedNames.has(name)) throw new Error(`Unexpected archived object: ${name}`);
 }
 const manifest = {
   tag,
@@ -111,7 +86,14 @@ const manifest = {
   files,
   counts: { seasons: Object.keys(dataset.seasons).length },
 };
-const checksums = files.map(({ sha256, path }) => `${sha256}  ${path}\n`).join('');
-verifyAndPlan('SHA256SUMS', Buffer.from(checksums));
-verifyAndPlan('manifest.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
-process.stdout.write(JSON.stringify({ manifest, checksums, plan }, null, 2) + '\n');
+const checksums = checksumsFor(files);
+const existing = values.existing;
+const plan = await inspectArchive(manifest, directoryClient(existing, { allowMissing: true }), {
+  planning: true,
+});
+const afterManifest = [
+  { action: 'verify', prefix: `releases/${tag}/` },
+  { action: 'would-update-after-verification', key: 'index/releases.json' },
+  { action: 'would-recompute-after-verification', key: 'index/latest.json' },
+];
+process.stdout.write(JSON.stringify({ manifest, checksums, plan, afterManifest }, null, 2) + '\n');
