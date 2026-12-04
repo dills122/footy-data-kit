@@ -863,6 +863,7 @@ export function classifyClubAssetCandidate(
     const status = candidate.imageUrl ? 'placeholder' : 'failed';
     return {
       ...candidate,
+      placeholder: true,
       status,
       verification: compactObject({
         ...(candidate.verification || {}),

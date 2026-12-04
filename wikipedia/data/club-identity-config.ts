@@ -4600,9 +4600,13 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
       current: 'active',
       reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'The club lists a Sunday first team (checked 3 December 2026). Its precise current division is unverified.',
+        'The Sunday first team played in the Warrington Sunday Football League Premier Division in 2025–26.',
       sourceRefs: Object.freeze([
-        sourceRef('club-status-evidence', 'https://www.leighgenesis.co.uk/teams'),
+        sourceRef('club-status-evidence', 'https://www.leighgenesis.co.uk/teams/107468'),
+        sourceRef(
+          'club-status-evidence',
+          'https://fulltime.thefa.com/index.html?league=538163707&selectedCompetition=0&selectedDivision=527282369&selectedFixtureGroupKey=1_949537176&selectedSeason=513815116'
+        ),
         ...CLUB_SOURCE_REFS.leighGenesis,
       ]),
     }),
@@ -5200,9 +5204,13 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
     current: 'historical',
     reason: 'resigned',
     reasonLabel:
-      'Left the West Midlands (Regional) League after 2021–22. Competitive return unverified.',
+      'Played in the West Midlands (Regional) League in April 2022 and withdrew after 2021–22. A competitive return through 2025–26 is unverified.',
     sourceRefs: Object.freeze([
       sourceRef('club-status-evidence', 'https://fchd.info/WILLENHT.HTM'),
+      sourceRef(
+        'club-status-evidence',
+        'https://fulltime.thefa.com/displayTeam.html?divisionseason=524529383&teamID=109355967'
+      ),
       sourceRef(
         'club-status-evidence',
         'https://www.localgymsandfitness.com/XX/Unknown/1429930713956069/WTFC-Official'
