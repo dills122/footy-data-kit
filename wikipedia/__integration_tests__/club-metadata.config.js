@@ -16,12 +16,12 @@ export const allowedExternalRelationshipTargets = Object.freeze([
 export const clubMetadataFixtures = Object.freeze([
   Object.freeze({
     clubKey: 'hornchurch',
-    coverage: Object.freeze(['rename', 'reformed', 'active-tracked-sparse']),
+    coverage: Object.freeze(['rename', 'reformed', 'active-in-tracked-leagues']),
     expected: Object.freeze({
       canonicalName: 'Hornchurch',
       status: Object.freeze({
         current: 'active',
-        reason: 'possibly-missing-from-current-data',
+        reason: 'in-tracked-leagues',
       }),
       aliases: Object.freeze(['AFC Hornchurch']),
       sourceUrls: Object.freeze(['https://en.wikipedia.org/wiki/Hornchurch_F.C.']),
@@ -296,12 +296,12 @@ export const clubMetadataFixtures = Object.freeze([
   }),
   Object.freeze({
     clubKey: 'redditch united',
-    coverage: Object.freeze(['active-tracked-sparse', 'multi-stint']),
+    coverage: Object.freeze(['active-below-coverage', 'multi-stint']),
     expected: Object.freeze({
       canonicalName: 'Redditch United',
       status: Object.freeze({
         current: 'active',
-        reason: 'possibly-missing-from-current-data',
+        reason: 'not-in-tracked-leagues',
       }),
       sourceUrls: Object.freeze(['https://en.wikipedia.org/wiki/Redditch_United_F.C.']),
       observedRows: Object.freeze([
