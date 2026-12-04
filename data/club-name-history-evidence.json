@@ -1,0 +1,2168 @@
+{
+  "addlestone-and-weybridge-town": [
+    {
+      "name": "Addlestone",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ADDLESWT.HTM",
+          "notes": "Addlestone became Addlestone & Weybridge Town in 1980."
+        }
+      ],
+      "endSeason": 1979
+    },
+    {
+      "name": "Addlestone & Weybridge Town",
+      "startSeason": 1980,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ADDLESWT.HTM",
+          "notes": "Addlestone became Addlestone & Weybridge Town in 1980."
+        }
+      ]
+    }
+  ],
+  "afc-bournemouth": [
+    {
+      "name": "Boscombe",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BOURNEBA.HTM",
+          "notes": "Boscombe became Bournemouth & Boscombe Athletic in 1923."
+        }
+      ],
+      "endSeason": 1922
+    },
+    {
+      "name": "Bournemouth & Boscombe Athletic",
+      "startSeason": 1923,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BOURNEBA.HTM",
+          "notes": "Boscombe became Bournemouth & Boscombe Athletic in 1923."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BOURNEBA.HTM",
+          "notes": "Bournemouth & Boscombe Athletic became AFC Bournemouth in 1971."
+        }
+      ],
+      "endSeason": 1970
+    },
+    {
+      "name": "AFC Bournemouth",
+      "startSeason": 1971,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BOURNEBA.HTM",
+          "notes": "Bournemouth & Boscombe Athletic became AFC Bournemouth in 1971."
+        }
+      ]
+    }
+  ],
+  "afc-fylde": [
+    {
+      "name": "Kirkham & Wesham",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/AFC-FYLD.HTM",
+          "notes": "Kirkham & Wesham became AFC Fylde in 2008."
+        }
+      ],
+      "endSeason": 2007
+    },
+    {
+      "name": "AFC Fylde",
+      "startSeason": 2008,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/AFC-FYLD.HTM",
+          "notes": "Kirkham & Wesham became AFC Fylde in 2008."
+        }
+      ]
+    }
+  ],
+  "arsenal": [
+    {
+      "name": "Dial Square",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://thearsenalcollection.org.uk/?p=35423",
+          "notes": "The name changed between December 1886 and January 1887, during the first season."
+        }
+      ],
+      "endSeason": 1886
+    },
+    {
+      "name": "Royal Arsenal",
+      "startSeason": 1886,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://thearsenalcollection.org.uk/?p=35423",
+          "notes": "The name changed between December 1886 and January 1887, during the first season."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WOOLWICA.HTM",
+          "notes": "Royal Arsenal became Woolwich Arsenal in 1893."
+        }
+      ],
+      "endSeason": 1892
+    },
+    {
+      "name": "Woolwich Arsenal",
+      "startSeason": 1893,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WOOLWICA.HTM",
+          "notes": "Royal Arsenal became Woolwich Arsenal in 1893."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.arsenal.com/feature/on-this-day-in...-affGL5G50ETV",
+          "notes": "Arsenal dates the removal of Woolwich from its playing name to April 1914."
+        }
+      ],
+      "endSeason": 1913
+    },
+    {
+      "name": "Arsenal",
+      "startSeason": 1913,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.arsenal.com/feature/on-this-day-in...-affGL5G50ETV",
+          "notes": "Arsenal dates the removal of Woolwich from its playing name to April 1914."
+        }
+      ]
+    }
+  ],
+  "ashton-united": [
+    {
+      "name": "Hurst",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ASHTONU.HTM",
+          "notes": "Hurst became Ashton United in 1946."
+        }
+      ],
+      "endSeason": 1945
+    },
+    {
+      "name": "Ashton United",
+      "startSeason": 1946,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ASHTONU.HTM",
+          "notes": "Hurst became Ashton United in 1946."
+        }
+      ]
+    }
+  ],
+  "banbury-united": [
+    {
+      "name": "Banbury Spencer",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BANBURYU.HTM",
+          "notes": "Banbury Spencer became Banbury United in 1965."
+        }
+      ],
+      "endSeason": 1964
+    },
+    {
+      "name": "Banbury United",
+      "startSeason": 1965,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BANBURYU.HTM",
+          "notes": "Banbury Spencer became Banbury United in 1965."
+        }
+      ]
+    }
+  ],
+  "barnsley": [
+    {
+      "name": "Barnsley St Peter's",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BARNSLEY.HTM",
+          "notes": "Barnsley St Peter's became Barnsley in 1897."
+        }
+      ],
+      "endSeason": 1896
+    },
+    {
+      "name": "Barnsley",
+      "startSeason": 1897,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BARNSLEY.HTM",
+          "notes": "Barnsley St Peter's became Barnsley in 1897."
+        }
+      ]
+    }
+  ],
+  "birmingham-city": [
+    {
+      "name": "Small Heath",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BIRMINGH.HTM",
+          "notes": "Small Heath became Birmingham in 1905."
+        }
+      ],
+      "endSeason": 1904
+    },
+    {
+      "name": "Birmingham",
+      "startSeason": 1905,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BIRMINGH.HTM",
+          "notes": "Small Heath became Birmingham in 1905."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://en.wikipedia.org/wiki/History_of_Birmingham_City_F.C._(1875%E2%80%931965)",
+          "notes": "The playing name acquired City in summer 1943."
+        }
+      ],
+      "endSeason": 1942
+    },
+    {
+      "name": "Birmingham City",
+      "startSeason": 1943,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://en.wikipedia.org/wiki/History_of_Birmingham_City_F.C._(1875%E2%80%931965)",
+          "notes": "The playing name acquired City in summer 1943."
+        }
+      ]
+    }
+  ],
+  "birmingham-st-georges": [
+    {
+      "name": "Mitchell St George's",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BIRMINSG.HTM",
+          "notes": "Mitchell St George's became Birmingham St George's in 1888."
+        }
+      ],
+      "endSeason": 1887
+    },
+    {
+      "name": "Birmingham St George's",
+      "startSeason": 1888,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BIRMINSG.HTM",
+          "notes": "Mitchell St George's became Birmingham St George's in 1888."
+        }
+      ]
+    }
+  ],
+  "bognor-regis-town": [
+    {
+      "name": "Bognor Regis",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BOGNORRT.HTM",
+          "notes": "Bognor Regis became Bognor Regis Town in 1949."
+        }
+      ],
+      "endSeason": 1948
+    },
+    {
+      "name": "Bognor Regis Town",
+      "startSeason": 1949,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BOGNORRT.HTM",
+          "notes": "Bognor Regis became Bognor Regis Town in 1949."
+        }
+      ]
+    }
+  ],
+  "braintree-town": [
+    {
+      "name": "Braintree",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRAINTRT.HTM",
+          "notes": "Braintree became Braintree Town in 1983."
+        }
+      ],
+      "endSeason": 1982
+    },
+    {
+      "name": "Braintree Town",
+      "startSeason": 1983,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRAINTRT.HTM",
+          "notes": "Braintree became Braintree Town in 1983."
+        }
+      ]
+    }
+  ],
+  "bridgend-town": [
+    {
+      "name": "Bridgend Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRIDGENT.HTM",
+          "notes": "Bridgend Town became Everwarm in 1973."
+        }
+      ],
+      "endSeason": 1972
+    },
+    {
+      "name": "Everwarm",
+      "startSeason": 1973,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRIDGENT.HTM",
+          "notes": "Bridgend Town became Everwarm in 1973."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRIDGENT.HTM",
+          "notes": "Everwarm became Bridgend Town in 1976."
+        }
+      ],
+      "endSeason": 1975
+    },
+    {
+      "name": "Bridgend Town",
+      "startSeason": 1976,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRIDGENT.HTM",
+          "notes": "Everwarm became Bridgend Town in 1976."
+        }
+      ]
+    }
+  ],
+  "bristol-city": [
+    {
+      "name": "Bristol South End",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRISTOLC.HTM",
+          "notes": "Bristol South End became Bristol City in 1897."
+        }
+      ],
+      "endSeason": 1896
+    },
+    {
+      "name": "Bristol City",
+      "startSeason": 1897,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRISTOLC.HTM",
+          "notes": "Bristol South End became Bristol City in 1897."
+        }
+      ]
+    }
+  ],
+  "bristol-rovers": [
+    {
+      "name": "Bristol Eastville Rovers",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRISTOLR.HTM",
+          "notes": "Bristol Eastville Rovers became Bristol Rovers in 1898."
+        }
+      ],
+      "endSeason": 1897
+    },
+    {
+      "name": "Bristol Rovers",
+      "startSeason": 1898,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/BRISTOLR.HTM",
+          "notes": "Bristol Eastville Rovers became Bristol Rovers in 1898."
+        }
+      ]
+    }
+  ],
+  "cambridge-united": [
+    {
+      "name": "Abbey United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CAMBRIDU.HTM",
+          "notes": "Abbey United became Cambridge United in 1951."
+        }
+      ],
+      "endSeason": 1950
+    },
+    {
+      "name": "Cambridge United",
+      "startSeason": 1951,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CAMBRIDU.HTM",
+          "notes": "Abbey United became Cambridge United in 1951."
+        }
+      ]
+    }
+  ],
+  "chester-city": [
+    {
+      "name": "Chester",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CHESTERC.HTM",
+          "notes": "Chester became Chester City in 1983."
+        }
+      ],
+      "endSeason": 1982
+    },
+    {
+      "name": "Chester City",
+      "startSeason": 1983,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CHESTERC.HTM",
+          "notes": "Chester became Chester City in 1983."
+        }
+      ]
+    }
+  ],
+  "clevedon-town": [
+    {
+      "name": "Clevedon",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CLEVEDOT.HTM",
+          "notes": "Clevedon became Clevedon Town in 1977."
+        }
+      ],
+      "endSeason": 1976
+    },
+    {
+      "name": "Clevedon Town",
+      "startSeason": 1977,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CLEVEDOT.HTM",
+          "notes": "Clevedon became Clevedon Town in 1977."
+        }
+      ]
+    }
+  ],
+  "crawley-town": [
+    {
+      "name": "Crawley",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CRAWLEYT.HTM",
+          "notes": "Crawley became Crawley Town in 1958."
+        }
+      ],
+      "endSeason": 1957
+    },
+    {
+      "name": "Crawley Town",
+      "startSeason": 1958,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CRAWLEYT.HTM",
+          "notes": "Crawley became Crawley Town in 1958."
+        }
+      ]
+    }
+  ],
+  "croydon": [
+    {
+      "name": "Croydon Amateurs",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CROYDON.HTM",
+          "notes": "Croydon Amateurs became Croydon in 1973."
+        }
+      ],
+      "endSeason": 1972
+    },
+    {
+      "name": "Croydon",
+      "startSeason": 1973,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/CROYDON.HTM",
+          "notes": "Croydon Amateurs became Croydon in 1973."
+        }
+      ]
+    }
+  ],
+  "darlington": [
+    {
+      "name": "Darlington 1883",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://darlingtonfc.co.uk/news/fa-approves-name-change",
+          "notes": "The FA approved the playing name Darlington for the start of 2017–18."
+        }
+      ],
+      "endSeason": 2016
+    },
+    {
+      "name": "Darlington",
+      "startSeason": 2017,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://darlingtonfc.co.uk/news/fa-approves-name-change",
+          "notes": "The FA approved the playing name Darlington for the start of 2017–18."
+        }
+      ]
+    }
+  ],
+  "eastbourne-borough": [
+    {
+      "name": "Langney Sports",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EASTBOUB.HTM",
+          "notes": "Langney Sports became Eastbourne Borough in 2001."
+        }
+      ],
+      "endSeason": 2000
+    },
+    {
+      "name": "Eastbourne Borough",
+      "startSeason": 2001,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EASTBOUB.HTM",
+          "notes": "Langney Sports became Eastbourne Borough in 2001."
+        }
+      ]
+    }
+  ],
+  "eastleigh": [
+    {
+      "name": "Swaythling",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EASTLEIG.HTM",
+          "notes": "Swaythling became Eastleigh in 1980."
+        }
+      ],
+      "endSeason": 1979
+    },
+    {
+      "name": "Eastleigh",
+      "startSeason": 1980,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EASTLEIG.HTM",
+          "notes": "Swaythling became Eastleigh in 1980."
+        }
+      ]
+    }
+  ],
+  "ebbsfleet-united": [
+    {
+      "name": "Gravesend & Northfleet",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EBBSFLEU.HTM",
+          "notes": "Gravesend & Northfleet became Ebbsfleet United in 2007."
+        }
+      ],
+      "endSeason": 2006
+    },
+    {
+      "name": "Ebbsfleet United",
+      "startSeason": 2007,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EBBSFLEU.HTM",
+          "notes": "Gravesend & Northfleet became Ebbsfleet United in 2007."
+        }
+      ]
+    }
+  ],
+  "epsom-and-ewell": [
+    {
+      "name": "Epsom",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EPSOMEWE.HTM",
+          "notes": "Epsom became Epsom & Ewell in 1960."
+        }
+      ],
+      "endSeason": 1959
+    },
+    {
+      "name": "Epsom & Ewell",
+      "startSeason": 1960,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/EPSOMEWE.HTM",
+          "notes": "Epsom became Epsom & Ewell in 1960."
+        }
+      ]
+    }
+  ],
+  "folkestone": [
+    {
+      "name": "Folkestone Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FOLKESTO.HTM",
+          "notes": "Folkestone Town became Folkestone in 1968."
+        }
+      ],
+      "endSeason": 1967
+    },
+    {
+      "name": "Folkestone",
+      "startSeason": 1968,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FOLKESTO.HTM",
+          "notes": "Folkestone Town became Folkestone in 1968."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FOLKESTS.HTM",
+          "notes": "Folkestone became Folkestone & Shepway in 1974."
+        }
+      ],
+      "endSeason": 1973
+    },
+    {
+      "name": "Folkestone & Shepway",
+      "startSeason": 1974,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FOLKESTS.HTM",
+          "notes": "Folkestone became Folkestone & Shepway in 1974."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FOLKESTO.HTM",
+          "notes": "Folkestone & Shepway became Folkestone in 1980."
+        }
+      ],
+      "endSeason": 1979
+    },
+    {
+      "name": "Folkestone",
+      "startSeason": 1980,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FOLKESTO.HTM",
+          "notes": "Folkestone & Shepway became Folkestone in 1980."
+        }
+      ]
+    }
+  ],
+  "forest-green-rovers": [
+    {
+      "name": "Forest Green Rovers",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FORESTGR.HTM",
+          "notes": "Forest Green Rovers became Stroud in 1989."
+        }
+      ],
+      "endSeason": 1988
+    },
+    {
+      "name": "Stroud",
+      "startSeason": 1989,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FORESTGR.HTM",
+          "notes": "Forest Green Rovers became Stroud in 1989."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FORESTGR.HTM",
+          "notes": "Stroud became Forest Green Rovers in 1992."
+        }
+      ],
+      "endSeason": 1991
+    },
+    {
+      "name": "Forest Green Rovers",
+      "startSeason": 1992,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FORESTGR.HTM",
+          "notes": "Stroud became Forest Green Rovers in 1992."
+        }
+      ]
+    }
+  ],
+  "gateshead-1899": [
+    {
+      "name": "South Shields",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://gateshead-fc.com/our-club/our-history/",
+          "notes": "The original Gateshead AFC took that name when South Shields relocated in 1930."
+        }
+      ],
+      "endSeason": 1929
+    },
+    {
+      "name": "Gateshead",
+      "startSeason": 1930,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://gateshead-fc.com/our-club/our-history/",
+          "notes": "The original Gateshead AFC took that name when South Shields relocated in 1930."
+        }
+      ]
+    }
+  ],
+  "gillingham": [
+    {
+      "name": "New Brompton",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GILLINGH.HTM",
+          "notes": "New Brompton became Gillingham in 1912."
+        }
+      ],
+      "endSeason": 1911
+    },
+    {
+      "name": "Gillingham",
+      "startSeason": 1912,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GILLINGH.HTM",
+          "notes": "New Brompton became Gillingham in 1912."
+        }
+      ]
+    }
+  ],
+  "glossop": [
+    {
+      "name": "Glossop North End",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GLOSSOPN.HTM",
+          "notes": "Glossop North End became Glossop in 1899."
+        }
+      ],
+      "endSeason": 1898
+    },
+    {
+      "name": "Glossop",
+      "startSeason": 1899,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GLOSSOPN.HTM",
+          "notes": "Glossop North End became Glossop in 1899."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GLOSSOPN.HTM",
+          "notes": "Glossop became Glossop North End in 1992."
+        }
+      ],
+      "endSeason": 1991
+    },
+    {
+      "name": "Glossop North End",
+      "startSeason": 1992,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GLOSSOPN.HTM",
+          "notes": "Glossop became Glossop North End in 1992."
+        }
+      ]
+    }
+  ],
+  "gosport-borough": [
+    {
+      "name": "Gosport Borough Athletic",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GOSPORTB.HTM",
+          "notes": "Gosport Borough Athletic became Gosport Borough in 1966."
+        }
+      ],
+      "endSeason": 1965
+    },
+    {
+      "name": "Gosport Borough",
+      "startSeason": 1966,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GOSPORTB.HTM",
+          "notes": "Gosport Borough Athletic became Gosport Borough in 1966."
+        }
+      ]
+    }
+  ],
+  "grantham-town": [
+    {
+      "name": "Grantham",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GRANTHAT.HTM",
+          "notes": "Grantham became Grantham Town in 1987."
+        }
+      ],
+      "endSeason": 1986
+    },
+    {
+      "name": "Grantham Town",
+      "startSeason": 1987,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/GRANTHAT.HTM",
+          "notes": "Grantham became Grantham Town in 1987."
+        }
+      ]
+    }
+  ],
+  "hampton-and-richmond-borough": [
+    {
+      "name": "Hampton",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HAMPTORB.HTM",
+          "notes": "Hampton became Hampton & Richmond Borough in 1999."
+        }
+      ],
+      "endSeason": 1998
+    },
+    {
+      "name": "Hampton & Richmond Borough",
+      "startSeason": 1999,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HAMPTORB.HTM",
+          "notes": "Hampton became Hampton & Richmond Borough in 1999."
+        }
+      ]
+    }
+  ],
+  "harrow-borough": [
+    {
+      "name": "Harrow Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HARROWB.HTM",
+          "notes": "Harrow Town became Harrow Borough in 1967."
+        }
+      ],
+      "endSeason": 1966
+    },
+    {
+      "name": "Harrow Borough",
+      "startSeason": 1967,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HARROWB.HTM",
+          "notes": "Harrow Town became Harrow Borough in 1967."
+        }
+      ]
+    }
+  ],
+  "hartlepool-united": [
+    {
+      "name": "Hartlepools United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HARTLPSU.HTM",
+          "notes": "Hartlepools United became Hartlepool in 1968."
+        }
+      ],
+      "endSeason": 1967
+    },
+    {
+      "name": "Hartlepool",
+      "startSeason": 1968,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HARTLPSU.HTM",
+          "notes": "Hartlepools United became Hartlepool in 1968."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HARTLPLU.HTM",
+          "notes": "Hartlepool became Hartlepool United in 1977."
+        }
+      ],
+      "endSeason": 1976
+    },
+    {
+      "name": "Hartlepool United",
+      "startSeason": 1977,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HARTLPLU.HTM",
+          "notes": "Hartlepool became Hartlepool United in 1977."
+        }
+      ]
+    }
+  ],
+  "hastings-united": [
+    {
+      "name": "Hastings & St Leonards",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HASTINGT.HTM",
+          "notes": "Hastings & St Leonards became Hastings Town in 1976."
+        }
+      ],
+      "endSeason": 1975
+    },
+    {
+      "name": "Hastings Town",
+      "startSeason": 1976,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HASTINGT.HTM",
+          "notes": "Hastings & St Leonards became Hastings Town in 1976."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HASTINGT.HTM",
+          "notes": "Hastings Town became Hastings United in 2002."
+        }
+      ],
+      "endSeason": 2001
+    },
+    {
+      "name": "Hastings United",
+      "startSeason": 2002,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HASTINGT.HTM",
+          "notes": "Hastings Town became Hastings United in 2002."
+        }
+      ]
+    }
+  ],
+  "hendon": [
+    {
+      "name": "Golders Green",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HENDON.HTM",
+          "notes": "Golders Green became Hendon in 1946."
+        }
+      ],
+      "endSeason": 1945
+    },
+    {
+      "name": "Hendon",
+      "startSeason": 1946,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HENDON.HTM",
+          "notes": "Golders Green became Hendon in 1946."
+        }
+      ]
+    }
+  ],
+  "hillingdon-borough": [
+    {
+      "name": "Yiewsley",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HILLINGB.HTM",
+          "notes": "Yiewsley became Hillingdon Borough in 1964."
+        }
+      ],
+      "endSeason": 1963
+    },
+    {
+      "name": "Hillingdon Borough",
+      "startSeason": 1964,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HILLINGB.HTM",
+          "notes": "Yiewsley became Hillingdon Borough in 1964."
+        }
+      ]
+    }
+  ],
+  "hornchurch": [
+    {
+      "name": "AFC Hornchurch",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HORNCHUR.HTM",
+          "notes": "AFC Hornchurch became Hornchurch in 2019."
+        }
+      ],
+      "endSeason": 2018
+    },
+    {
+      "name": "Hornchurch",
+      "startSeason": 2019,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HORNCHUR.HTM",
+          "notes": "AFC Hornchurch became Hornchurch in 2019."
+        }
+      ]
+    }
+  ],
+  "hounslow": [
+    {
+      "name": "Hounslow Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HOUNSLOW.HTM",
+          "notes": "Hounslow Town became Hounslow in 1966."
+        }
+      ],
+      "endSeason": 1965
+    },
+    {
+      "name": "Hounslow",
+      "startSeason": 1966,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HOUNSLOW.HTM",
+          "notes": "Hounslow Town became Hounslow in 1966."
+        }
+      ]
+    }
+  ],
+  "hyde-united": [
+    {
+      "name": "Hyde United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HYDEU.HTM",
+          "notes": "Hyde United became Hyde in 2010."
+        }
+      ],
+      "endSeason": 2009
+    },
+    {
+      "name": "Hyde",
+      "startSeason": 2010,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HYDEU.HTM",
+          "notes": "Hyde United became Hyde in 2010."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HYDEU.HTM",
+          "notes": "Hyde became Hyde United in 2015."
+        }
+      ],
+      "endSeason": 2014
+    },
+    {
+      "name": "Hyde United",
+      "startSeason": 2015,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/HYDEU.HTM",
+          "notes": "Hyde became Hyde United in 2015."
+        }
+      ]
+    }
+  ],
+  "kendal-town": [
+    {
+      "name": "Netherfield",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/NETHERFI.HTM",
+          "notes": "Netherfield became Netherfield Kendal in 1998."
+        }
+      ],
+      "endSeason": 1997
+    },
+    {
+      "name": "Netherfield Kendal",
+      "startSeason": 1998,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/NETHERFI.HTM",
+          "notes": "Netherfield became Netherfield Kendal in 1998."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/KENDALT.HTM",
+          "notes": "Netherfield Kendal became Kendal Town in 2000."
+        }
+      ],
+      "endSeason": 1999
+    },
+    {
+      "name": "Kendal Town",
+      "startSeason": 2000,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/KENDALT.HTM",
+          "notes": "Netherfield Kendal became Kendal Town in 2000."
+        }
+      ]
+    }
+  ],
+  "knowsley-united": [
+    {
+      "name": "Kirkby Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/KNOWSLEU.HTM",
+          "notes": "Kirkby Town became Knowsley United in 1988."
+        }
+      ],
+      "endSeason": 1987
+    },
+    {
+      "name": "Knowsley United",
+      "startSeason": 1988,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/KNOWSLEU.HTM",
+          "notes": "Kirkby Town became Knowsley United in 1988."
+        }
+      ]
+    }
+  ],
+  "lancaster-city": [
+    {
+      "name": "Lancaster Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LANCASTC.HTM",
+          "notes": "Lancaster Town became Lancaster City in 1937."
+        }
+      ],
+      "endSeason": 1936
+    },
+    {
+      "name": "Lancaster City",
+      "startSeason": 1937,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LANCASTC.HTM",
+          "notes": "Lancaster Town became Lancaster City in 1937."
+        }
+      ]
+    }
+  ],
+  "leamington": [
+    {
+      "name": "Lockheed Leamington",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/AP-LEAMI.HTM",
+          "notes": "Lockheed Leamington became AP Leamington in 1973."
+        }
+      ],
+      "endSeason": 1972
+    },
+    {
+      "name": "AP Leamington",
+      "startSeason": 1973,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/AP-LEAMI.HTM",
+          "notes": "Lockheed Leamington became AP Leamington in 1973."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEAMINGT.HTM",
+          "notes": "AP Leamington became Leamington in 1985."
+        }
+      ],
+      "endSeason": 1984
+    },
+    {
+      "name": "Leamington",
+      "startSeason": 1985,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEAMINGT.HTM",
+          "notes": "AP Leamington became Leamington in 1985."
+        }
+      ]
+    }
+  ],
+  "leicester-city": [
+    {
+      "name": "Leicester Fosse",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.lcfc.com/history-potted-men",
+          "notes": "A new company took over Leicester Fosse in 1919 under the Leicester City name."
+        }
+      ],
+      "endSeason": 1918
+    },
+    {
+      "name": "Leicester City",
+      "startSeason": 1919,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.lcfc.com/history-potted-men",
+          "notes": "A new company took over Leicester Fosse in 1919 under the Leicester City name."
+        }
+      ]
+    }
+  ],
+  "leicester-united": [
+    {
+      "name": "Enderby Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEICESTU.HTM",
+          "notes": "Enderby Town became Leicester United in 1983."
+        }
+      ],
+      "endSeason": 1982
+    },
+    {
+      "name": "Leicester United",
+      "startSeason": 1983,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEICESTU.HTM",
+          "notes": "Enderby Town became Leicester United in 1983."
+        }
+      ]
+    }
+  ],
+  "leigh-genesis": [
+    {
+      "name": "Horwich RMI",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEIGHRMI.HTM",
+          "notes": "Horwich RMI became Leigh RMI in 1995."
+        }
+      ],
+      "endSeason": 1994
+    },
+    {
+      "name": "Leigh RMI",
+      "startSeason": 1995,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEIGHRMI.HTM",
+          "notes": "Horwich RMI became Leigh RMI in 1995."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEIGHRMI.HTM",
+          "notes": "Leigh RMI became Leigh Genesis in 2008."
+        }
+      ],
+      "endSeason": 2007
+    },
+    {
+      "name": "Leigh Genesis",
+      "startSeason": 2008,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEIGHRMI.HTM",
+          "notes": "Leigh RMI became Leigh Genesis in 2008."
+        }
+      ]
+    }
+  ],
+  "leyton-orient": [
+    {
+      "name": "Clapton Orient",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEYTONOR.HTM",
+          "notes": "Clapton Orient became Leyton Orient in 1946."
+        }
+      ],
+      "endSeason": 1945
+    },
+    {
+      "name": "Leyton Orient",
+      "startSeason": 1946,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEYTONOR.HTM",
+          "notes": "Clapton Orient became Leyton Orient in 1946."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEYTONOR.HTM",
+          "notes": "Leyton Orient became Orient in 1966."
+        }
+      ],
+      "endSeason": 1965
+    },
+    {
+      "name": "Orient",
+      "startSeason": 1966,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEYTONOR.HTM",
+          "notes": "Leyton Orient became Orient in 1966."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEYTONOR.HTM",
+          "notes": "Orient became Leyton Orient in 1987."
+        }
+      ],
+      "endSeason": 1986
+    },
+    {
+      "name": "Leyton Orient",
+      "startSeason": 1987,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/LEYTONOR.HTM",
+          "notes": "Orient became Leyton Orient in 1987."
+        }
+      ]
+    }
+  ],
+  "manchester-city": [
+    {
+      "name": "Ardwick",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MANCHESC.HTM",
+          "notes": "Ardwick became Manchester City in 1894."
+        }
+      ],
+      "endSeason": 1893
+    },
+    {
+      "name": "Manchester City",
+      "startSeason": 1894,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MANCHESC.HTM",
+          "notes": "Ardwick became Manchester City in 1894."
+        }
+      ]
+    }
+  ],
+  "manchester-united": [
+    {
+      "name": "Newton Heath",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MANCHESU.HTM",
+          "notes": "Newton Heath became Manchester United in 1902."
+        }
+      ],
+      "endSeason": 1901
+    },
+    {
+      "name": "Manchester United",
+      "startSeason": 1902,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MANCHESU.HTM",
+          "notes": "Newton Heath became Manchester United in 1902."
+        }
+      ]
+    }
+  ],
+  "margate": [
+    {
+      "name": "Margate",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MARGATE.HTM",
+          "notes": "Margate became Thanet United in 1981."
+        }
+      ],
+      "endSeason": 1980
+    },
+    {
+      "name": "Thanet United",
+      "startSeason": 1981,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MARGATE.HTM",
+          "notes": "Margate became Thanet United in 1981."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MARGATE.HTM",
+          "notes": "Thanet United became Margate in 1989."
+        }
+      ],
+      "endSeason": 1988
+    },
+    {
+      "name": "Margate",
+      "startSeason": 1989,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/MARGATE.HTM",
+          "notes": "Thanet United became Margate in 1989."
+        }
+      ]
+    }
+  ],
+  "milton-keynes-dons": [
+    {
+      "name": "Milton Keynes Dons",
+      "startSeason": 2004,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WIMBLEDO.HTM",
+          "notes": "Wimbledon became Milton Keynes Dons in June 2004."
+        }
+      ]
+    }
+  ],
+  "newcastle-united": [
+    {
+      "name": "Newcastle East End",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/NEWCASTU.HTM",
+          "notes": "Newcastle East End became Newcastle United on 9 December 1892."
+        }
+      ],
+      "endSeason": 1892
+    },
+    {
+      "name": "Newcastle United",
+      "startSeason": 1892,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/NEWCASTU.HTM",
+          "notes": "Newcastle East End became Newcastle United on 9 December 1892."
+        }
+      ]
+    }
+  ],
+  "newport-county": [
+    {
+      "name": "Newport AFC",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/NEWPORTC.HTM",
+          "notes": "Newport AFC became Newport County in 1999."
+        }
+      ],
+      "endSeason": 1998
+    },
+    {
+      "name": "Newport County",
+      "startSeason": 1999,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/NEWPORTC.HTM",
+          "notes": "Newport AFC became Newport County in 1999."
+        }
+      ]
+    }
+  ],
+  "oxford-united": [
+    {
+      "name": "Headington United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/OXFORDU.HTM",
+          "notes": "Headington United became Oxford United in 1960."
+        }
+      ],
+      "endSeason": 1959
+    },
+    {
+      "name": "Oxford United",
+      "startSeason": 1960,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/OXFORDU.HTM",
+          "notes": "Headington United became Oxford United in 1960."
+        }
+      ]
+    }
+  ],
+  "radcliffe": [
+    {
+      "name": "Radcliffe Borough",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/RADCLIFF.HTM",
+          "notes": "Radcliffe Borough became Radcliffe in 2018."
+        }
+      ],
+      "endSeason": 2017
+    },
+    {
+      "name": "Radcliffe",
+      "startSeason": 2018,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/RADCLIFF.HTM",
+          "notes": "Radcliffe Borough became Radcliffe in 2018."
+        }
+      ]
+    }
+  ],
+  "redbridge": [
+    {
+      "name": "Ford United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FORDU.HTM",
+          "notes": "Ford United became Redbridge in 2004."
+        }
+      ],
+      "endSeason": 2003
+    },
+    {
+      "name": "Redbridge",
+      "startSeason": 2004,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/FORDU.HTM",
+          "notes": "Ford United became Redbridge in 2004."
+        }
+      ]
+    }
+  ],
+  "rugby-town": [
+    {
+      "name": "VS Rugby",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/VS-RUGBY.HTM",
+          "notes": "VS Rugby became Rugby United in 2000."
+        }
+      ],
+      "endSeason": 1999
+    },
+    {
+      "name": "Rugby United",
+      "startSeason": 2000,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/VS-RUGBY.HTM",
+          "notes": "VS Rugby became Rugby United in 2000."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/RUGBYT.HTM",
+          "notes": "Rugby United became Rugby Town in 2005."
+        }
+      ],
+      "endSeason": 2004
+    },
+    {
+      "name": "Rugby Town",
+      "startSeason": 2005,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/RUGBYT.HTM",
+          "notes": "Rugby United became Rugby Town in 2005."
+        }
+      ]
+    }
+  ],
+  "salford-city": [
+    {
+      "name": "Salford",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SALFORDC.HTM",
+          "notes": "Salford became Salford City in 1990."
+        }
+      ],
+      "endSeason": 1989
+    },
+    {
+      "name": "Salford City",
+      "startSeason": 1990,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SALFORDC.HTM",
+          "notes": "Salford became Salford City in 1990."
+        }
+      ]
+    }
+  ],
+  "scunthorpe-united": [
+    {
+      "name": "Scunthorpe & Lindsey United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SCUNTHOU.HTM",
+          "notes": "Scunthorpe & Lindsey United became Scunthorpe United in 1958."
+        }
+      ],
+      "endSeason": 1957
+    },
+    {
+      "name": "Scunthorpe United",
+      "startSeason": 1958,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SCUNTHOU.HTM",
+          "notes": "Scunthorpe & Lindsey United became Scunthorpe United in 1958."
+        }
+      ]
+    }
+  ],
+  "sheffield-wednesday": [
+    {
+      "name": "The Wednesday",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/00062478/filing-history/NDcyMjQwMjRhZGlxemtjeA/document#page=29",
+          "notes": "The club resolved to add Sheffield to its official name in June 1929."
+        }
+      ],
+      "endSeason": 1928
+    },
+    {
+      "name": "Sheffield Wednesday",
+      "startSeason": 1929,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/00062478/filing-history/NDcyMjQwMjRhZGlxemtjeA/document#page=29",
+          "notes": "The club resolved to add Sheffield to its official name in June 1929."
+        }
+      ]
+    }
+  ],
+  "st-leonards": [
+    {
+      "name": "Stamco",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ST-LEONS.HTM",
+          "notes": "Stamco became St Leonards Stamcroft in 1996."
+        }
+      ],
+      "endSeason": 1995
+    },
+    {
+      "name": "St Leonards Stamcroft",
+      "startSeason": 1996,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ST-LEONS.HTM",
+          "notes": "Stamco became St Leonards Stamcroft in 1996."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ST-LEONA.HTM",
+          "notes": "St Leonards Stamcroft became St Leonards in 1998."
+        }
+      ],
+      "endSeason": 1997
+    },
+    {
+      "name": "St Leonards",
+      "startSeason": 1998,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/ST-LEONA.HTM",
+          "notes": "St Leonards Stamcroft became St Leonards in 1998."
+        }
+      ]
+    }
+  ],
+  "stevenage": [
+    {
+      "name": "Stevenage Borough",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/STEVENAG.HTM",
+          "notes": "Stevenage Borough became Stevenage in 2010."
+        }
+      ],
+      "endSeason": 2009
+    },
+    {
+      "name": "Stevenage",
+      "startSeason": 2010,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/STEVENAG.HTM",
+          "notes": "Stevenage Borough became Stevenage in 2010."
+        }
+      ]
+    }
+  ],
+  "stoke-city": [
+    {
+      "name": "Stoke",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/STOKEC.HTM",
+          "notes": "Stoke became Stoke City in 1925."
+        }
+      ],
+      "endSeason": 1924
+    },
+    {
+      "name": "Stoke City",
+      "startSeason": 1925,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/STOKEC.HTM",
+          "notes": "Stoke became Stoke City in 1925."
+        }
+      ]
+    }
+  ],
+  "sutton-coldfield-town": [
+    {
+      "name": "Sutton Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SUTTONCT.HTM",
+          "notes": "Sutton Town became Sutton Coldfield Town in 1964."
+        }
+      ],
+      "endSeason": 1963
+    },
+    {
+      "name": "Sutton Coldfield Town",
+      "startSeason": 1964,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SUTTONCT.HTM",
+          "notes": "Sutton Town became Sutton Coldfield Town in 1964."
+        }
+      ]
+    }
+  ],
+  "swansea-city": [
+    {
+      "name": "Swansea Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SWANSEAC.HTM",
+          "notes": "Swansea Town adopted the City name in February 1970."
+        }
+      ],
+      "endSeason": 1969
+    },
+    {
+      "name": "Swansea City",
+      "startSeason": 1969,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/SWANSEAC.HTM",
+          "notes": "Swansea Town adopted the City name in February 1970."
+        }
+      ]
+    }
+  ],
+  "taunton-town": [
+    {
+      "name": "Taunton",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/TAUNTONT.HTM",
+          "notes": "Taunton became Taunton Town in 1968."
+        }
+      ],
+      "endSeason": 1967
+    },
+    {
+      "name": "Taunton Town",
+      "startSeason": 1968,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/TAUNTONT.HTM",
+          "notes": "Taunton became Taunton Town in 1968."
+        }
+      ]
+    }
+  ],
+  "telford-united": [
+    {
+      "name": "Wellington Town",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/TELFORDU.HTM",
+          "notes": "Wellington Town became Telford United in 1969."
+        }
+      ],
+      "endSeason": 1968
+    },
+    {
+      "name": "Telford United",
+      "startSeason": 1969,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/TELFORDU.HTM",
+          "notes": "Wellington Town became Telford United in 1969."
+        }
+      ]
+    }
+  ],
+  "thames": [
+    {
+      "name": "Thames Association",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/THAMES.HTM",
+          "notes": "Thames Association became Thames in 1930."
+        }
+      ],
+      "endSeason": 1929
+    },
+    {
+      "name": "Thames",
+      "startSeason": 1930,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/THAMES.HTM",
+          "notes": "Thames Association became Thames in 1930."
+        }
+      ]
+    }
+  ],
+  "thurrock": [
+    {
+      "name": "Purfleet",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/THURROCK.HTM",
+          "notes": "Purfleet became Thurrock in 2003."
+        }
+      ],
+      "endSeason": 2002
+    },
+    {
+      "name": "Thurrock",
+      "startSeason": 2003,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/THURROCK.HTM",
+          "notes": "Purfleet became Thurrock in 2003."
+        }
+      ]
+    }
+  ],
+  "tonbridge-angels": [
+    {
+      "name": "Tonbridge",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/TONBRIDA.HTM",
+          "notes": "Tonbridge became Tonbridge Angels in 1994."
+        }
+      ],
+      "endSeason": 1993
+    },
+    {
+      "name": "Tonbridge Angels",
+      "startSeason": 1994,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/TONBRIDA.HTM",
+          "notes": "Tonbridge became Tonbridge Angels in 1994."
+        }
+      ]
+    }
+  ],
+  "walsall": [
+    {
+      "name": "Walsall Town Swifts",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WALSALL.HTM",
+          "notes": "Walsall Town Swifts became Walsall in 1895."
+        }
+      ],
+      "endSeason": 1894
+    },
+    {
+      "name": "Walsall",
+      "startSeason": 1895,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WALSALL.HTM",
+          "notes": "Walsall Town Swifts became Walsall in 1895."
+        }
+      ]
+    }
+  ],
+  "warrington-town": [
+    {
+      "name": "Stockton Heath",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WARRINGT.HTM",
+          "notes": "Stockton Heath became Warrington Town in 1961."
+        }
+      ],
+      "endSeason": 1960
+    },
+    {
+      "name": "Warrington Town",
+      "startSeason": 1961,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WARRINGT.HTM",
+          "notes": "Stockton Heath became Warrington Town in 1961."
+        }
+      ]
+    }
+  ],
+  "whitby-town": [
+    {
+      "name": "Whitby United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WHITBYT.HTM",
+          "notes": "Whitby United became Whitby Town in October 1945."
+        }
+      ],
+      "endSeason": 1945
+    },
+    {
+      "name": "Whitby Town",
+      "startSeason": 1945,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WHITBYT.HTM",
+          "notes": "Whitby United became Whitby Town in October 1945."
+        }
+      ]
+    }
+  ],
+  "whitehawk": [
+    {
+      "name": "Whitehawk & Manor Farm Old Boys",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WHITEHAW.HTM",
+          "notes": "Whitehawk & Manor Farm Old Boys became Whitehawk in 1960."
+        }
+      ],
+      "endSeason": 1959
+    },
+    {
+      "name": "Whitehawk",
+      "startSeason": 1960,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WHITEHAW.HTM",
+          "notes": "Whitehawk & Manor Farm Old Boys became Whitehawk in 1960."
+        }
+      ]
+    }
+  ],
+  "wimbledon": [
+    {
+      "name": "Wimbledon",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/WIMBLEDO.HTM",
+          "notes": "Wimbledon became Milton Keynes Dons in June 2004."
+        }
+      ],
+      "endSeason": 2003
+    }
+  ],
+  "yeovil-town": [
+    {
+      "name": "Yeovil & Petters United",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/YEOVILT.HTM",
+          "notes": "Yeovil & Petters United became Yeovil Town in 1946."
+        }
+      ],
+      "endSeason": 1945
+    },
+    {
+      "name": "Yeovil Town",
+      "startSeason": 1946,
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://fchd.info/YEOVILT.HTM",
+          "notes": "Yeovil & Petters United became Yeovil Town in 1946."
+        }
+      ]
+    }
+  ]
+}

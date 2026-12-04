@@ -64,7 +64,12 @@ describe('buildClubMetadataSeed', () => {
         hasUnexplainedGaps: false,
       },
       history: {
-        nameHistory: [],
+        nameHistory: [
+          expect.objectContaining({ name: 'Dial Square', endSeason: 1886 }),
+          expect.objectContaining({ name: 'Royal Arsenal', startSeason: 1886, endSeason: 1892 }),
+          expect.objectContaining({ name: 'Woolwich Arsenal', startSeason: 1893, endSeason: 1913 }),
+          expect.objectContaining({ name: 'Arsenal', startSeason: 1913 }),
+        ],
         lifecycleEvents: [],
         trackedMembership: [
           {
