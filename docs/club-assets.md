@@ -45,6 +45,10 @@ Each candidate includes source fields such as `source`, `sourceUrl`, `imageUrl`,
 `colors`, a `placeholder` flag for generated shields, and a `verification`
 object with review reasons.
 
+Resolve `preferred` by matching its asset ID to a candidate. When it is absent
+or null, render the club name or your own fallback. A passing HTTP check does
+not establish reuse rights. [Bundle selection and classification](../wikipedia/data/assets/club-assets.ts)
+
 Recommended consumer filters:
 
 - Use `status: usable` when you only want source-discovered assets with a

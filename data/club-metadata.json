@@ -2,12 +2,12 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "club-assets",
-    "generatedAt": "2026-12-04T04:12:31.259Z",
-    "gitSha": "f2f412a",
+    "generatedAt": "2026-12-04T05:09:10.707Z",
+    "gitSha": "db51624",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-57/data-output/all-seasons.json",
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-57/data/club-name-history-evidence.json",
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-57/data/club-metadata.json"
+      "/tmp/fdk69-f2f412a/all-seasons.json",
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-69/data/club-name-history-evidence.json",
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-69/data/club-metadata.json"
     ],
     "buildOptions": {
       "input": "./data/club-metadata.json",
@@ -10401,7 +10401,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -19186,7 +19187,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -19414,7 +19416,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -19569,7 +19572,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -55435,11 +55439,15 @@
         "trackedToSeason": 2007,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "The club lists a Sunday first team (checked 3 December 2026). Its precise current division is unverified.",
+        "reasonLabel": "The Sunday first team played in the Warrington Sunday Football League Premier Division in 2025–26.",
         "sourceRefs": [
           {
             "type": "club-status-evidence",
-            "sourceUrl": "https://www.leighgenesis.co.uk/teams"
+            "sourceUrl": "https://fulltime.thefa.com/index.html?league=538163707&selectedCompetition=0&selectedDivision=527282369&selectedFixtureGroupKey=1_949537176&selectedSeason=513815116"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.leighgenesis.co.uk/teams/107468"
           },
           {
             "type": "wikipedia-club-page",
@@ -55535,7 +55543,11 @@
         "identitySources": [
           {
             "type": "club-status-evidence",
-            "sourceUrl": "https://www.leighgenesis.co.uk/teams"
+            "sourceUrl": "https://fulltime.thefa.com/index.html?league=538163707&selectedCompetition=0&selectedDivision=527282369&selectedFixtureGroupKey=1_949537176&selectedSeason=513815116"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.leighgenesis.co.uk/teams/107468"
           },
           {
             "type": "wikipedia-club-page",
@@ -63381,7 +63393,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -71079,7 +71092,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -77234,7 +77248,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -88446,7 +88461,8 @@
                 "httpCheck": "pass",
                 "needsManualReview": false
               },
-              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest."
+              "notes": "Generated placeholder shield from source-backed club colours; not an official or historical club crest.",
+              "placeholder": true
             }
           ]
         }
@@ -98710,11 +98726,15 @@
         "trackedToSeason": 1987,
         "hasUnexplainedGaps": false,
         "reason": "resigned",
-        "reasonLabel": "Left the West Midlands (Regional) League after 2021–22. Competitive return unverified.",
+        "reasonLabel": "Played in the West Midlands (Regional) League in April 2022 and withdrew after 2021–22. A competitive return through 2025–26 is unverified.",
         "sourceRefs": [
           {
             "type": "club-status-evidence",
             "sourceUrl": "https://fchd.info/WILLENHT.HTM"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://fulltime.thefa.com/displayTeam.html?divisionseason=524529383&teamID=109355967"
           },
           {
             "type": "club-status-evidence",
@@ -98751,6 +98771,10 @@
           {
             "type": "club-status-evidence",
             "sourceUrl": "https://fchd.info/WILLENHT.HTM"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://fulltime.thefa.com/displayTeam.html?divisionseason=524529383&teamID=109355967"
           },
           {
             "type": "club-status-evidence",

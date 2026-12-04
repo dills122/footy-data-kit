@@ -542,12 +542,13 @@ describe('club asset helpers', () => {
       { checkedAt: '2026-06-20T00:00:00.000Z' }
     );
 
+    delete candidate.placeholder; // Older caches identify generated shields by source alone.
     const reclassified = classifyClubAssetCandidate(candidate, {
       clubId: 'sunderland-albion',
       canonicalName: 'Sunderland Albion',
     });
 
-    expect(reclassified.status).toBe('placeholder');
+    expect(reclassified).toMatchObject({ status: 'placeholder', placeholder: true });
     expect(reclassified.verification).toMatchObject({
       identityMatch: 'generated-placeholder',
       needsManualReview: false,
