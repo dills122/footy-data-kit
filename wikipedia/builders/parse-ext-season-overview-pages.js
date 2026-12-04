@@ -222,6 +222,12 @@ function rowEarnedTopFlightPromotion(row, seasonNumber) {
   return false;
 }
 
+export function withTopFlightPromotionFlags(rows, seasonNumber) {
+  return rows.map((row) =>
+    rowEarnedTopFlightPromotion(row, seasonNumber) ? { ...row, wasPromoted: true } : row
+  );
+}
+
 function rowDroppedFromTopFlight(row) {
   if (!row) return false;
   if (row.wasRelegated) return true;
@@ -340,8 +346,9 @@ function buildOverviewTableTier({
   tableCount,
   leagueLevel,
 }) {
-  return buildTierData(safeSeason, table.rows, {
-    promoted: tierKey === 'tier2' ? collectTopFlightPromotions(table, safeSeason) : undefined,
+  const rows =
+    tierKey === 'tier2' ? withTopFlightPromotionFlags(table.rows, safeSeason) : table.rows;
+  return buildTierData(safeSeason, rows, {
     relegated: tierKey === 'tier1' ? collectTopFlightRelegations(table) : undefined,
     metadata: {
       ...buildOverviewTierMetadata({

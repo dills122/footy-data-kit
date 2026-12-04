@@ -1,6 +1,8 @@
 import { buildSeasonInfo, buildTierData } from '../data/generate-output-files.ts';
 import {
   buildPromotionSeasonSlug,
+  buildOverviewSeasonSlug,
+  buildWikipediaSeasonRangePrefix,
   buildWikipediaArticleUrl,
   WIKIPEDIA_DATA_SOURCES,
   WIKIPEDIA_GENERATORS,
@@ -15,6 +17,11 @@ import {
   seasonHasTierData,
 } from '../data/season-rules.ts';
 
+import {
+  fetchSeasonOverviewTables,
+  withTopFlightPromotionFlags,
+} from './parse-ext-season-overview-pages.js';
+
 export async function fetchSeasonTeams(seasonSlug) {
   const fetchedPage = await fetchWikipediaSeasonPage(seasonSlug);
   if (!fetchedPage) {
@@ -28,7 +35,25 @@ export async function fetchSeasonTeams(seasonSlug) {
     console.warn(`⚠️  Missing First Division table data on ${seasonSlug} (${pageUrl})`);
   }
 
-  const secondDivTable = parseDivisionTable(html, 'second');
+  const year = Number.parseInt(seasonSlug, 10);
+  if (year >= 1889 && year <= 1891) {
+    const secondSlug =
+      year === 1889
+        ? `${buildWikipediaSeasonRangePrefix(year)}_Football_Alliance`
+        : buildOverviewSeasonSlug(year);
+    const allianceId = year === 1889 ? 'Final_league_table' : 'The_Football_Alliance';
+    const tables = await fetchSeasonOverviewTables(secondSlug);
+    const alliance = tables.find((table) => table.id === allianceId);
+    if (!alliance?.rows.length || !firstDivTable.length) {
+      throw new Error(`Incomplete Football League or Alliance standings for ${year}`);
+    }
+    return {
+      first: firstDivTable,
+      second: withTopFlightPromotionFlags(alliance.rows, year),
+      secondSlug,
+    };
+  }
+  const secondDivTable = parseDivisionTable(html, 'second', { allowGenericHeader: false });
   if (!secondDivTable.length) {
     console.warn(`⚠️  Missing Second Division table data on ${seasonSlug} (${pageUrl})`);
   }
@@ -36,7 +61,13 @@ export async function fetchSeasonTeams(seasonSlug) {
   return { first: firstDivTable, second: secondDivTable };
 }
 
-export function constructTier1SeasonResults(tier1SeasonTable, tier2SeasonTable, year, slug) {
+export function constructTier1SeasonResults(
+  tier1SeasonTable,
+  tier2SeasonTable,
+  year,
+  slug,
+  secondSlug = slug
+) {
   const pageUrl = buildWikipediaArticleUrl(slug);
   const tier1RelegatedTeams = tier1SeasonTable
     .filter((team) => team.wasRelegated)
@@ -68,8 +99,8 @@ export function constructTier1SeasonResults(tier1SeasonTable, tier2SeasonTable, 
   const tier2 = buildTierData(year, tier2SeasonTable, {
     metadata: {
       source: WIKIPEDIA_DATA_SOURCES.promotion.sourceId,
-      sourceUrl: pageUrl,
-      seasonSlug: slug,
+      sourceUrl: buildWikipediaArticleUrl(secondSlug),
+      seasonSlug: secondSlug,
       tierKey: 'tier2',
     },
   });
@@ -144,7 +175,8 @@ export async function buildPromotionRelegation(startYear, endYear, outputFile, o
       tier1,
       tier2,
       year,
-      slug
+      slug,
+      divisionResultTables.secondSlug
     );
 
     const incomingPromoted = Array.isArray(tier1Results.promoted) ? [...tier1Results.promoted] : [];

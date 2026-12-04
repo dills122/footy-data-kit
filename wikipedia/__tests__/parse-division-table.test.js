@@ -270,6 +270,11 @@ describe('classic division header precedence', () => {
   const alias = section('<span id="Football_League_Second_Division"></span>', 'Alias');
   const canonical = section('<span id="Second_Division"></span>', 'Canonical');
 
+  test('a single generic league table belongs only to the first division', () => {
+    expect(parseDivisionTable(generic, 'first')[0].team).toBe('Generic');
+    expect(parseDivisionTable(generic, 'second', { allowGenericHeader: false })).toEqual([]);
+  });
+
   test.each([
     [generic + headline + alias + canonical, 'Canonical'],
     [generic + headline + alias, 'Alias'],
