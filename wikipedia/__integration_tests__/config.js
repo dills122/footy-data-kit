@@ -85,7 +85,7 @@ export const testPages = /** @type {TestPages} */ ([
           tier: 'tier2',
           data: {
             team: 'Stoke',
-            wasPromoted: false,
+            wasPromoted: true,
             wasRelegated: false,
             points: 33,
           },
@@ -94,7 +94,7 @@ export const testPages = /** @type {TestPages} */ ([
           tier: 'tier2',
           data: {
             team: 'Darwen',
-            wasPromoted: false,
+            wasPromoted: true,
             wasRelegated: false,
             points: 23,
           },
@@ -1910,7 +1910,7 @@ export const testPages = /** @type {TestPages} */ ([
             wasRelegated: false,
             outcomeStatus: 'expelled',
             points: -12,
-            notes: 'Club expelled',
+            notes: 'Club expelled; 12 points deducted',
           },
         },
         {
@@ -1921,7 +1921,7 @@ export const testPages = /** @type {TestPages} */ ([
             wasRelegated: true,
             outcomeStatus: 'relegated-after-points-deduction',
             points: 19,
-            notes: 'Relegation to the National League',
+            notes: 'Relegation to the National League; 17 points deducted',
           },
         },
         {
