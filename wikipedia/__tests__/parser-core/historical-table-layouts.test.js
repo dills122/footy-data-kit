@@ -20,3 +20,19 @@ test('ignores repeated column headings and reads outcome notes after points', ()
     expect.objectContaining({ team: 'Albion', points: null, notes: 'Promoted', wasPromoted: true }),
   ]);
 });
+
+test.each(['GR', 'G.R.', 'Goal ratio', 'Avg.', 'G.Av.'])(
+  'reads the displayed %s independently of goals against and signed difference',
+  (header) => {
+    const $ = load(
+      '<table><tr><th>Pos</th><th>Club</th><th>GA</th><th>GD</th><th>' +
+        header +
+        '</th><th>Pts</th></tr><tr><td>1</td><td>Albion</td><td>34</td><td>−6</td><td>0.824</td><td>30</td></tr></table>'
+    );
+    expect(parseLeagueTableRows($, $('table'))[0]).toMatchObject({
+      goalsAgainst: 34,
+      goalDifference: -6,
+      goalAverage: 0.824,
+    });
+  }
+);
