@@ -178,7 +178,7 @@ test('CLI reports findings by default and fails in strict mode', () => {
       runCli(['node', 'verify', option, 'data-output/all-seasons.min.json']);
       expect(process.exitCode).toBe(option === '--strict' ? 1 : 0);
     }
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Warning [tiebreak-order]'));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Warning [relegated-membership]'));
   } finally {
     process.exitCode = initial;
     log.mockRestore();
@@ -188,7 +188,10 @@ test('CLI reports findings by default and fails in strict mode', () => {
 
 // A correction turns its individual expected failure red, prompting removal of the ledger entry.
 const ledger = fs.readFileSync(new URL('../../docs/verifier-findings.md', import.meta.url), 'utf8');
-const [deductionsLedger, reviewedLedger] = ledger.split('## Reviewed points adjustments');
+const [pointsLedger, movementLedger] = ledger.split(
+  '## Reviewed membership and tiebreak observations'
+);
+const [deductionsLedger, reviewedLedger] = pointsLedger.split('## Reviewed points adjustments');
 const [openLedger, resolvedLedger] = deductionsLedger.split(
   '## Resolved row-linked points deductions'
 );
@@ -252,4 +255,68 @@ test.each(observations(openLedger).filter(resolvedStanding))(invariantTitle, che
 test.failing.each(observations(openLedger).filter((row) => !resolvedStanding(row)))(
   invariantTitle,
   checkObservation
+);
+
+test.each(observations(movementLedger))(invariantTitle, checkObservation);
+
+test('a changed goal total reopens the printed Dagenham tie', () => {
+  const metadata = { sourceUrl: 'https://en.wikipedia.org/wiki/1980–81_Isthmian_League' };
+  const table = Array.from({ length: 6 }, (_, i) => row(String(i), { pos: i + 1, points: 70 }));
+  table.push(
+    row('Hayes', { pos: 7, points: 62, goalsFor: 45, goalsAgainst: 50 }),
+    row('Dagenham', { pos: 8, points: 62, goalsFor: 79, goalsAgainst: 66 })
+  );
+  expect(ids(scan(1980, 'tier6', { metadata, table }))).not.toContain('tiebreak-order');
+  table[7].goalsFor++;
+  expect(ids(scan(1980, 'tier6', { metadata, table }))).toContain('tiebreak-order');
+});
+
+test('checks an elected club and a two-level demotion at their documented destinations', () => {
+  const next = { table: [row('Another club')] };
+  const stoke = row('Stoke', { notes: 'Elected to the Football League' });
+  expect(scan(1890, 'tier2', { table: [stoke] }, { 1891: { tier1: next } })).toContainEqual(
+    expect.objectContaining({ club: 'Stoke', id: 'promoted-membership', expected: 'in tier1' })
+  );
+  const boston = row('Boston United', {
+    wasRelegated: true,
+    notes: 'Relegation to Conference North',
+  });
+  expect(
+    scan(2006, 'tier4', { table: [boston] }, { 2007: { tier5: next, tier6: next } })
+  ).toContainEqual(
+    expect.objectContaining({
+      club: 'Boston United',
+      id: 'relegated-membership',
+      expected: 'in tier6',
+    })
+  );
+});
+
+test.each([
+  [2006, 4, 'Boston United', 'Relegation to Conference North', 10],
+  [2009, 5, 'Salisbury City', 'Demoted to the Southern League Premier Division', 10],
+  [2009, 5, 'Grays Athletic', 'Relegation to the Isthmian League Division One North', 2],
+  [2011, 5, 'Kettering Town', 'Relegation to the Southern League Premier Division', 3],
+])(
+  '%i level %i %s accepts only the standard points deduction suffix',
+  (year, level, team, clause, n) => {
+    const adjacent = { table: [row('Another club')] };
+    const next = { [year + 1]: { ['tier' + (level + 1)]: adjacent } };
+    const findings = (notes) =>
+      ids(
+        scan(
+          year,
+          'tier' + level,
+          {
+            table: [row(team, { wasRelegated: true, notes })],
+          },
+          next
+        )
+      );
+    expect(findings(clause)).not.toContain('relegated-membership');
+    expect(findings(clause + '; ' + n + ' points deducted')).not.toContain('relegated-membership');
+    expect(findings(clause + '; ' + n + ' points deducted on appeal')).toContain(
+      'relegated-membership'
+    );
+  }
 );
