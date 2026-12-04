@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "club-assets",
-    "generatedAt": "2026-12-04T05:18:23.098Z",
-    "gitSha": "8d57034",
+    "generatedAt": "2026-12-04T05:18:33.249Z",
+    "gitSha": "abfa6df",
     "sourceFiles": [
       "data-output/all-seasons.json",
       "data/club-name-history-evidence.json",
@@ -12315,7 +12315,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 2008,
-            "description": "Relegation to the Isthmian League Premier Division",
+            "description": "Relegation to the Isthmian League Premier Division; 7 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -12366,7 +12366,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegation to the Isthmian League Premier Division",
+            "notes": "Relegation to the Isthmian League Premier Division; 7 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -42330,7 +42330,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 1984,
-            "description": "Relegated to Southern League Midland Division",
+            "description": "Relegated to Southern League Midland Division; 1 point deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -42385,7 +42385,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegated to Southern League Midland Division",
+            "notes": "Relegated to Southern League Midland Division; 1 point deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -51824,7 +51824,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 2011,
-            "description": "Relegation to the Southern League Premier Division",
+            "description": "Relegation to the Southern League Premier Division; 3 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -51860,7 +51860,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegation to the Southern League Premier Division",
+            "notes": "Relegation to the Southern League Premier Division; 3 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -59103,7 +59103,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 2005,
-            "description": "Relegation to the Southern League Premier Division",
+            "description": "Relegation to the Southern League Premier Division; 2 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -59139,7 +59139,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegation to the Southern League Premier Division",
+            "notes": "Relegation to the Southern League Premier Division; 2 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -61376,7 +61376,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 2004,
-            "description": "Relegation to the Isthmian League Premier Division",
+            "description": "Relegation to the Isthmian League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -61420,7 +61420,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegation to the Isthmian League Premier Division",
+            "notes": "Relegation to the Isthmian League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -79262,7 +79262,7 @@
           {
             "type": "demoted-outside-tracked-coverage",
             "season": 2009,
-            "description": "Demoted to the Southern League Premier Division",
+            "description": "Demoted to the Southern League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -79319,7 +79319,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "demoted-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Demoted to the Southern League Premier Division",
+            "notes": "Demoted to the Southern League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -84835,7 +84835,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 2010,
-            "description": "Relegation to the Southern League Premier Division",
+            "description": "Relegation to the Southern League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -84871,7 +84871,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegation to the Southern League Premier Division",
+            "notes": "Relegation to the Southern League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -93505,7 +93505,7 @@
           {
             "type": "relegated-outside-tracked-coverage",
             "season": 2012,
-            "description": "Relegation to the Southern League Premier Division",
+            "description": "Relegation to the Southern League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",
@@ -93561,7 +93561,7 @@
             "reason": "outside-tracked-coverage",
             "linkedEventType": "relegated-outside-tracked-coverage",
             "basis": "table-note",
-            "notes": "Relegation to the Southern League Premier Division",
+            "notes": "Relegation to the Southern League Premier Division; 10 points deducted",
             "sourceRefs": [
               {
                 "type": "wikipedia-season-page",

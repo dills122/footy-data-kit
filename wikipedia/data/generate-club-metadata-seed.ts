@@ -366,8 +366,7 @@ export function classifyClubTableNoteForContinuity(note: unknown) {
   const outsideTrackedSignal = {
     absenceReason: OUTSIDE_TRACKED_COVERAGE_REASON,
     basis: TABLE_NOTE_BASIS,
-    // Standings deductions appended to a row describe points, not the club's exit.
-    description: noteText.replace(/(?:; \d+ points? deducted)+$/i, ''),
+    description: noteText,
   };
 
   if (/failed re-?election/i.test(noteText)) {

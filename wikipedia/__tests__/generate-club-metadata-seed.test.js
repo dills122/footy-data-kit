@@ -23,13 +23,13 @@ import {
 } from '../data/suggest-club-status-reasons.js';
 
 describe('buildClubMetadataSeed', () => {
-  test('keeps appended standings deductions out of continuity evidence', () => {
+  test('preserves a cited exit note with its deduction and ignores a deduction alone', () => {
     expect(classifyClubTableNoteForContinuity('7 points deducted')).toBeNull();
     expect(
       classifyClubTableNoteForContinuity('Resigned from league; 7 points deducted')
     ).toMatchObject({
       eventType: 'resigned-from-league',
-      description: 'Resigned from league',
+      description: 'Resigned from league; 7 points deducted',
     });
   });
 
