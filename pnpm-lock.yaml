@@ -58,6 +58,12 @@ importers:
       globals:
         specifier: ^16.5.0
         version: 16.5.0
+      istanbul-lib-coverage:
+        specifier: 3.2.2
+        version: 3.2.2
+      istanbul-lib-instrument:
+        specifier: 6.0.3
+        version: 6.0.3
       jest:
         specifier: ^30.5.2
         version: 30.5.2(@types/node@22.19.21)

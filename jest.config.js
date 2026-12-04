@@ -13,7 +13,9 @@ const config = {
   testMatch: [
     '<rootDir>/wikipedia/__tests__/**/*.test.js',
     '<rootDir>/wikipedia/__tests__/**/*.spec.js',
+    '<rootDir>/scripts/__tests__/release-coverage.spec.js',
   ],
+  coverageThreshold: { global: { statements: 95 } },
   collectCoverageFrom: [
     // Maintained runtime code, including CLI wrappers. Legacy rsssf/, generated
     // data-output/, and development/test tooling (.mjs/.cjs) are outside scope.
