@@ -8,6 +8,8 @@ import {
 import { resolveClubKey } from './generate-club-metadata-seed.js';
 import { getTierKeys, getTierTable, isHistoricalPlaceholderSeason } from './season-rules.ts';
 
+import { isPrintedTie, reviewedMovement } from './verify-reviewed-standings.ts';
+
 type Finding = {
   id: string;
   season: string;
@@ -192,7 +194,12 @@ export function verifyStandings(dataset: FootballData, exceptions = standingsExc
             const order = ppg
               ? previous.points * row.played - row.points * previous.played
               : previous.points - row.points;
-            if ((ppg && order < 0) || (order === 0 && tieOrder(previous, row, year, level) < 0)) {
+            if (
+              (ppg && order < 0) ||
+              (order === 0 &&
+                tieOrder(previous, row, year, level) < 0 &&
+                !isPrintedTie(source, previous, row))
+            ) {
               add(
                 ppg ? 'ppg-order' : 'tiebreak-order',
                 row.team,
@@ -226,13 +233,27 @@ export function verifyStandings(dataset: FootballData, exceptions = standingsExc
               record.seasonInfo?.leagueStructureSpecialCases?.some(
                 (s) => s.type === 'restructure-placement'
               );
-            if (!placement && destination && destination.has(club) !== Boolean(row[flag])) {
+            const reprieved =
+              list === 'relegated' && row.wasReprieved && nextLevels.get(level)?.has(club);
+            const review = reviewedMovement(year, level, row, list);
+            const nextClub = review?.successor
+              ? resolveClubKey(review.successor, year + 1).clubKey
+              : club;
+            const present = destination?.has(nextClub);
+            const expected = review?.adjacent ?? (Boolean(row[flag]) && !reprieved);
+            if (!placement && present !== undefined && present !== expected) {
               add(
                 list + '-membership',
                 row.team,
-                row[flag] ? 'in tier' + (level + direction) : 'outside tier' + (level + direction),
-                destination.has(club) ? 'present' : 'absent'
+                (expected ? 'in tier' : 'outside tier') + (level + direction),
+                present ? 'present' : 'absent'
               );
+            }
+            if (
+              review?.destination &&
+              nextLevels.get(review.destination)?.has(nextClub) === false
+            ) {
+              add(list + '-membership', row.team, 'in tier' + review.destination, 'absent');
             }
           }
           if (
