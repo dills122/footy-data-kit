@@ -1,0 +1,445 @@
+[
+  {
+    "season": 1950,
+    "tier": "tier3",
+    "division": "north",
+    "v1": {
+      "row": {
+        "pos": 16,
+        "team": "Hartlepools United",
+        "played": 46,
+        "won": 16,
+        "drawn": 7,
+        "lost": 23,
+        "goalsFor": 64,
+        "goalsAgainst": 66,
+        "goalDifference": -2,
+        "goalAverage": 0.97,
+        "points": 39,
+        "notes": null,
+        "wasRelegated": false,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": null
+      }
+    },
+    "v2": {
+      "row": {
+        "pos": 16,
+        "team": "Hartlepools United",
+        "played": 46,
+        "won": 16,
+        "drawn": 7,
+        "lost": 23,
+        "goalsFor": 64,
+        "goalsAgainst": 66,
+        "goalDifference": -2,
+        "goalAverage": 0.97,
+        "points": 39,
+        "notes": null,
+        "isExpansionTeam": false,
+        "clubId": "hartlepool-united",
+        "sourceMarkers": [],
+        "outcomeStatus": null
+      }
+    }
+  },
+  {
+    "season": 1967,
+    "tier": "tier4",
+    "division": null,
+    "v1": {
+      "row": {
+        "pos": 3,
+        "team": "Hartlepools United",
+        "played": 46,
+        "won": 25,
+        "drawn": 10,
+        "lost": 11,
+        "goalsFor": 60,
+        "goalsAgainst": 46,
+        "goalDifference": 14,
+        "goalAverage": 1.304,
+        "points": 60,
+        "notes": "Promotion to the Third Division",
+        "wasRelegated": false,
+        "wasPromoted": true,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": null
+      }
+    },
+    "v2": {
+      "row": {
+        "pos": 3,
+        "team": "Hartlepools United",
+        "played": 46,
+        "won": 25,
+        "drawn": 10,
+        "lost": 11,
+        "goalsFor": 60,
+        "goalsAgainst": 46,
+        "goalDifference": 14,
+        "goalAverage": 1.304,
+        "points": 60,
+        "notes": "Promotion to the Third Division",
+        "isExpansionTeam": false,
+        "clubId": "hartlepool-united",
+        "sourceMarkers": ["promotion"],
+        "outcomeStatus": "promoted"
+      }
+    }
+  },
+  {
+    "season": 1968,
+    "tier": "tier3",
+    "division": null,
+    "v1": {
+      "row": {
+        "pos": 22,
+        "team": "Hartlepool",
+        "played": 46,
+        "won": 10,
+        "drawn": 19,
+        "lost": 17,
+        "goalsFor": 40,
+        "goalsAgainst": 70,
+        "goalDifference": -30,
+        "goalAverage": 0.571,
+        "points": 39,
+        "notes": "Relegation to the Fourth Division",
+        "wasRelegated": true,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": null
+      }
+    },
+    "v2": {
+      "row": {
+        "pos": 22,
+        "team": "Hartlepool",
+        "played": 46,
+        "won": 10,
+        "drawn": 19,
+        "lost": 17,
+        "goalsFor": 40,
+        "goalsAgainst": 70,
+        "goalDifference": -30,
+        "goalAverage": 0.571,
+        "points": 39,
+        "notes": "Relegation to the Fourth Division",
+        "isExpansionTeam": false,
+        "clubId": "hartlepool-united",
+        "sourceMarkers": ["relegation"],
+        "outcomeStatus": "relegated"
+      }
+    }
+  },
+  {
+    "season": 2019,
+    "tier": "tier5",
+    "division": null,
+    "v1": {
+      "row": {
+        "pos": 21,
+        "team": "Maidenhead United",
+        "played": 38,
+        "won": 12,
+        "drawn": 5,
+        "lost": 21,
+        "goalsFor": 44,
+        "goalsAgainst": 58,
+        "goalDifference": -14,
+        "goalAverage": null,
+        "points": 41,
+        "notes": "Reprieved from relegation",
+        "wasRelegated": true,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": true,
+        "outcomeStatus": "reprieved"
+      },
+      "promoted": ["Barrow", "Harrogate Town"],
+      "relegated": ["Maidenhead United", "Ebbsfleet United", "AFC Fylde", "Chorley"]
+    },
+    "v2": {
+      "row": {
+        "pos": 21,
+        "team": "Maidenhead United",
+        "played": 38,
+        "won": 12,
+        "drawn": 5,
+        "lost": 21,
+        "goalsFor": 44,
+        "goalsAgainst": 58,
+        "goalDifference": -14,
+        "goalAverage": null,
+        "points": 41,
+        "notes": "Reprieved from relegation",
+        "isExpansionTeam": false,
+        "clubId": "maidenhead-united",
+        "sourceMarkers": ["relegation", "reprieve"],
+        "outcomeStatus": "reprieved"
+      },
+      "promoted": ["Barrow", "Harrogate Town"],
+      "relegated": ["Ebbsfleet United", "AFC Fylde", "Chorley"]
+    }
+  },
+  {
+    "season": 1993,
+    "tier": "tier5",
+    "division": null,
+    "v1": {
+      "row": {
+        "pos": 1,
+        "team": "Kidderminster Harriers",
+        "played": 42,
+        "won": 22,
+        "drawn": 9,
+        "lost": 11,
+        "goalsFor": 63,
+        "goalsAgainst": 35,
+        "goalDifference": 28,
+        "goalAverage": null,
+        "points": 75,
+        "notes": "No promotion",
+        "wasRelegated": false,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": null
+      },
+      "promoted": [],
+      "relegated": ["Merthyr Tydfil", "Slough Town", "Witton Albion"]
+    },
+    "v2": {
+      "row": {
+        "pos": 1,
+        "team": "Kidderminster Harriers",
+        "played": 42,
+        "won": 22,
+        "drawn": 9,
+        "lost": 11,
+        "goalsFor": 63,
+        "goalsAgainst": 35,
+        "goalDifference": 28,
+        "goalAverage": null,
+        "points": 75,
+        "notes": "No promotion",
+        "isExpansionTeam": false,
+        "clubId": "kidderminster-harriers",
+        "sourceMarkers": ["no-promotion"],
+        "outcomeStatus": "promotion-denied"
+      },
+      "promoted": [],
+      "relegated": ["Merthyr Tydfil", "Slough Town", "Witton Albion"]
+    }
+  },
+  {
+    "season": 2003,
+    "tier": "tier6",
+    "division": "northern-premier",
+    "v1": {
+      "row": {
+        "pos": 2,
+        "team": "Droylsden",
+        "played": 44,
+        "won": 26,
+        "drawn": 8,
+        "lost": 10,
+        "goalsFor": 96,
+        "goalsAgainst": 64,
+        "goalDifference": 32,
+        "goalAverage": null,
+        "points": 86,
+        "notes": "Promotion to Conference North",
+        "wasRelegated": false,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": "restructure-placement"
+      },
+      "promoted": [],
+      "relegated": []
+    },
+    "v2": {
+      "row": {
+        "pos": 2,
+        "team": "Droylsden",
+        "played": 44,
+        "won": 26,
+        "drawn": 8,
+        "lost": 10,
+        "goalsFor": 96,
+        "goalsAgainst": 64,
+        "goalDifference": 32,
+        "goalAverage": null,
+        "points": 86,
+        "notes": "Promotion to Conference North",
+        "isExpansionTeam": false,
+        "clubId": "droylsden",
+        "sourceMarkers": ["promotion"],
+        "outcomeStatus": "restructure-placement"
+      },
+      "promoted": [],
+      "relegated": []
+    }
+  },
+  {
+    "season": 2003,
+    "tier": "tier6",
+    "division": "southern-premier",
+    "v1": {
+      "row": {
+        "pos": 2,
+        "team": "Weymouth",
+        "played": 42,
+        "won": 20,
+        "drawn": 12,
+        "lost": 10,
+        "goalsFor": 76,
+        "goalsAgainst": 47,
+        "goalDifference": 29,
+        "goalAverage": null,
+        "points": 72,
+        "notes": "Qualified for the Conference South",
+        "wasRelegated": false,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": "restructure-placement"
+      },
+      "promoted": ["Crawley Town"],
+      "relegated": []
+    },
+    "v2": {
+      "row": {
+        "pos": 2,
+        "team": "Weymouth",
+        "played": 42,
+        "won": 20,
+        "drawn": 12,
+        "lost": 10,
+        "goalsFor": 76,
+        "goalsAgainst": 47,
+        "goalDifference": 29,
+        "goalAverage": null,
+        "points": 72,
+        "notes": "Qualified for the Conference South",
+        "isExpansionTeam": false,
+        "clubId": "weymouth",
+        "sourceMarkers": ["qualification"],
+        "outcomeStatus": "restructure-placement"
+      },
+      "promoted": ["Crawley Town"],
+      "relegated": []
+    }
+  },
+  {
+    "season": 2003,
+    "tier": "tier6",
+    "division": "southern-premier",
+    "v1": {
+      "row": {
+        "pos": 1,
+        "team": "Crawley Town",
+        "played": 42,
+        "won": 25,
+        "drawn": 9,
+        "lost": 8,
+        "goalsFor": 77,
+        "goalsAgainst": 43,
+        "goalDifference": 34,
+        "goalAverage": null,
+        "points": 84,
+        "notes": "Promoted to the Conference National",
+        "wasRelegated": false,
+        "wasPromoted": true,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": null
+      },
+      "promoted": ["Crawley Town"],
+      "relegated": []
+    },
+    "v2": {
+      "row": {
+        "pos": 1,
+        "team": "Crawley Town",
+        "played": 42,
+        "won": 25,
+        "drawn": 9,
+        "lost": 8,
+        "goalsFor": 77,
+        "goalsAgainst": 43,
+        "goalDifference": 34,
+        "goalAverage": null,
+        "points": 84,
+        "notes": "Promoted to the Conference National",
+        "isExpansionTeam": false,
+        "clubId": "crawley-town",
+        "sourceMarkers": ["promotion"],
+        "outcomeStatus": "promoted"
+      },
+      "promoted": ["Crawley Town"],
+      "relegated": []
+    }
+  },
+  {
+    "season": 1907,
+    "tier": "tier2",
+    "division": null,
+    "v1": {
+      "row": {
+        "pos": 10,
+        "team": "Stoke",
+        "played": 38,
+        "won": 16,
+        "drawn": 5,
+        "lost": 17,
+        "goalsFor": 57,
+        "goalsAgainst": 52,
+        "goalDifference": 5,
+        "goalAverage": 1.096,
+        "points": 37,
+        "notes": "Resigned from the league",
+        "wasRelegated": true,
+        "wasPromoted": false,
+        "isExpansionTeam": false,
+        "wasReElected": false,
+        "wasReprieved": false,
+        "outcomeStatus": "resigned"
+      }
+    },
+    "v2": {
+      "row": {
+        "pos": 10,
+        "team": "Stoke",
+        "played": 38,
+        "won": 16,
+        "drawn": 5,
+        "lost": 17,
+        "goalsFor": 57,
+        "goalsAgainst": 52,
+        "goalDifference": 5,
+        "goalAverage": 1.096,
+        "points": 37,
+        "notes": "Resigned from the league",
+        "isExpansionTeam": false,
+        "clubId": "stoke-city",
+        "sourceMarkers": ["resignation"],
+        "outcomeStatus": "resigned"
+      }
+    }
+  }
+]
