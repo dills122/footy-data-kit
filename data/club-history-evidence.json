@@ -114,6 +114,18 @@
   ],
   "chester-city": [
     {
+      "type": "relocated",
+      "season": 1990,
+      "label": "Chester City moved its home games to Macclesfield after the sale of Sealand Road.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://chesterfc.com/our-history/",
+          "notes": "The club describes two seasons in exile before the return to Chester in 1992."
+        }
+      ]
+    },
+    {
       "type": "expelled",
       "season": 2009,
       "label": "The Football Conference expelled Chester City in February 2010.",
@@ -196,6 +208,316 @@
           "type": "club-history",
           "sourceUrl": "https://afcdiamonds.com/six-decades-of-non-league-football-doug-palmer/",
           "notes": "Doug Palmer recalls the two constituent clubs and Max Griggs’s role in their 1992 merger."
+        }
+      ]
+    }
+  ],
+  "bradford-park-avenue": [
+    {
+      "type": "liquidated",
+      "season": 1973,
+      "date": "1974-05-03",
+      "label": "The former Football League club Bradford (Park Avenue) was wound up in May 1974.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://browse.historicalkits.co.uk/Bradford_Park_Avenue/Bradford_Park_Avenue.htm",
+          "notes": "The history dates winding up and resignation from the Northern Premier League to the same day."
+        }
+      ]
+    },
+    {
+      "type": "reformed",
+      "season": 1988,
+      "label": "A new Bradford (Park Avenue) club took the name back into Saturday football for 1988–89.",
+      "sourceRefs": [
+        {
+          "type": "wikipedia-club-page",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Bradford_%28Park_Avenue%29_A.F.C.",
+          "notes": "The history distinguishes the Sunday league side after 1974 from the Saturday club entering the West Riding competition."
+        }
+      ]
+    }
+  ],
+  "merthyr-tydfil": [
+    {
+      "type": "liquidated",
+      "season": 2010,
+      "label": "Merthyr Tydfil FC went into liquidation in the close season before 2010–11.",
+      "sourceRefs": [
+        {
+          "type": "parliamentary-record",
+          "sourceUrl": "https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg25.htm",
+          "notes": "The supporters’ submission describes the end of Tydfil and Town’s separate Western League entry."
+        }
+      ]
+    }
+  ],
+  "merthyr-town": [
+    {
+      "type": "successorFormed",
+      "season": 2010,
+      "label": "Supporters established Merthyr Town FC for the 2010–11 Western League campaign.",
+      "sourceRefs": [
+        {
+          "type": "parliamentary-record",
+          "sourceUrl": "https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg25.htm",
+          "notes": "The submission distinguishes the new community club from Merthyr Tydfil FC."
+        }
+      ]
+    }
+  ],
+  "farsley-celtic": [
+    {
+      "type": "expelled",
+      "season": 2009,
+      "label": "The league expelled the earlier Farsley Celtic side in early 2010 after it failed to fulfil fixtures.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://farsleyceltic.com/club/history/",
+          "notes": "The club history places expulsion after administration in June 2009."
+        }
+      ]
+    },
+    {
+      "type": "reformed",
+      "season": 2010,
+      "label": "Farsley AFC formed in June 2010 ahead of the new campaign.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://farsleyceltic.com/club/history/",
+          "notes": "The account identifies the new club that later took the Farsley Celtic name."
+        }
+      ]
+    }
+  ],
+  "darlington-1883": [
+    {
+      "type": "administration",
+      "season": 2011,
+      "label": "Darlington entered administration during the 2011–12 Conference season.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://darlingtonfc.co.uk/history/brief-history",
+          "notes": "The club dates its third administration to the turn of 2012."
+        }
+      ]
+    }
+  ],
+  "darlington": [
+    {
+      "type": "relocated",
+      "season": 2012,
+      "label": "The fan-owned Darlington side moved its home fixtures to Heritage Park in Bishop Auckland for 2012–13.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://darlingtonfc.co.uk/history/brief-history",
+          "notes": "The 2012–present section identifies the groundshare after the supporters took control."
+        }
+      ]
+    }
+  ],
+  "gateshead-1899": [
+    {
+      "type": "relocated",
+      "season": 1930,
+      "label": "The Football League side South Shields moved to Gateshead for 1930–31.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://gateshead-fc.com/our-club/our-history/",
+          "notes": "The club identifies the Third Division North side as the first South Shields club to move."
+        }
+      ]
+    }
+  ],
+  "gateshead": [
+    {
+      "type": "phoenixFormed",
+      "season": 1977,
+      "label": "Gateshead FC formed and took Gateshead United’s Northern Premier League place for 1977–78.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://gateshead-fc.com/our-club/our-history/",
+          "notes": "Gateshead United was the immediate predecessor in the league."
+        }
+      ]
+    }
+  ],
+  "south-shields": [
+    {
+      "type": "phoenixFormed",
+      "season": 1974,
+      "label": "A new South Shields Mariners club formed locally after the second South Shields side left for Gateshead.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.southshieldsfc.co.uk/our-club/",
+          "notes": "The 1974 entry distinguishes the new local club from the team that moved."
+        }
+      ]
+    }
+  ],
+  "accrington-stanley": [
+    {
+      "type": "phoenixFormed",
+      "season": 1968,
+      "label": "Supporters began the revival of Accrington Stanley in 1968.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.fgrsc.com/news/accrington-stanley-away-saturday-7th-october-2023-300pm/",
+          "notes": "The supporters’ history distinguishes the formation meeting from the new club’s first games in 1970."
+        }
+      ]
+    }
+  ],
+  "maidstone-united": [
+    {
+      "type": "successorFormed",
+      "season": 1992,
+      "label": "Maidstone Invicta drew on the youth side after the Football League club folded.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://maidstoneunited.co.uk/club/history/heading-to-the-kent-county-league/",
+          "notes": "The new side was too late for 1992–93 league entry and played its first county league campaign in 1993–94."
+        }
+      ]
+    }
+  ],
+  "newport-county-1912": [
+    {
+      "type": "liquidated",
+      "season": 1988,
+      "label": "The original Newport County was wound up in February 1989.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.newport-county.co.uk/whats-name",
+          "notes": "The honorary president identifies the wound-up club as the one founded in 1912."
+        }
+      ]
+    }
+  ],
+  "newport-county": [
+    {
+      "type": "phoenixFormed",
+      "season": 1988,
+      "label": "County supporters founded Newport AFC three months after the old club was wound up.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.newport-county.co.uk/whats-name",
+          "notes": "The account places formation in May 1989, before the first Hellenic League campaign."
+        }
+      ]
+    }
+  ],
+  "afc-wimbledon": [
+    {
+      "type": "supporterPhoenixFormed",
+      "season": 2002,
+      "label": "Wimbledon supporters formed AFC Wimbledon for the 2002–03 campaign after the relocation decision.",
+      "sourceRefs": [
+        {
+          "type": "government-report",
+          "sourceUrl": "https://www.london.gov.uk/media/44130/download#page=10",
+          "notes": "The Assembly distinguishes permission to move from the supporters’ subsequent formation of AFC Wimbledon."
+        }
+      ]
+    }
+  ],
+  "chester": [
+    {
+      "type": "phoenixFormed",
+      "season": 2009,
+      "label": "City Fans United launched Chester FC in May 2010 following Chester City’s winding up.",
+      "sourceRefs": [
+        {
+          "type": "parliamentary-record",
+          "sourceUrl": "https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg60.htm",
+          "notes": "The supporters’ evidence dates the relaunch ahead of the August competitive debut."
+        },
+        {
+          "type": "club-history",
+          "sourceUrl": "https://chesterfc.com/our-history/",
+          "notes": "The club history dates the rebirth to 21 May while the parliamentary submission dates the relaunch to 20 May. Both support May 2010."
+        }
+      ]
+    }
+  ],
+  "macclesfield": [
+    {
+      "type": "phoenixFormed",
+      "season": 2020,
+      "label": "Macclesfield FC was established following the October 2020 purchase of the stadium and remaining assets.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://macclesfieldfc.com/club/history/",
+          "notes": "The new club distinguishes the purchase from its first competitive match in July 2021."
+        }
+      ]
+    }
+  ],
+  "moor-green": [
+    {
+      "type": "merged",
+      "season": 2007,
+      "label": "Moor Green merged with Solihull Borough to form Solihull Moors in summer 2007.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.solihullmoorsfc.co.uk/story",
+          "notes": "The resulting club identifies both constituents and its first season in Conference North."
+        }
+      ]
+    }
+  ],
+  "solihull-borough": [
+    {
+      "type": "merged",
+      "season": 2007,
+      "label": "Solihull Borough merged with Moor Green to form Solihull Moors in summer 2007.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://www.solihullmoorsfc.co.uk/story",
+          "notes": "The resulting club identifies both constituents and its first season in Conference North."
+        }
+      ]
+    }
+  ],
+  "dagenham": [
+    {
+      "type": "merged",
+      "season": 1992,
+      "label": "Dagenham merged with Redbridge Forest to form Dagenham & Redbridge for the 1992–93 campaign.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://daggers.co.uk/club-history/",
+          "notes": "The resulting club names both partners in the 1992 merger."
+        }
+      ]
+    }
+  ],
+  "redbridge-forest": [
+    {
+      "type": "merged",
+      "season": 1992,
+      "label": "Redbridge Forest merged with Dagenham to form Dagenham & Redbridge for the 1992–93 campaign.",
+      "sourceRefs": [
+        {
+          "type": "club-history",
+          "sourceUrl": "https://daggers.co.uk/club-history/",
+          "notes": "The resulting club names both partners in the 1992 merger."
         }
       ]
     }

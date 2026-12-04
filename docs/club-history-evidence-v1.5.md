@@ -1,0 +1,43 @@
+# Club history evidence for v1.5
+
+The [research input](../data/club-history-evidence.json) groups claims by existing sporting ID. Each label names the side or organisation involved. Seasons use starting years. A summer formation ahead of a new campaign is indexed to that campaign. A winding up or launch within a season uses that season, even when the new side first plays later.
+
+## New evidence
+
+- `bradford-park-avenue`, 1973–74. The former Football League club Bradford (Park Avenue) was wound up in May 1974. [Source](https://browse.historicalkits.co.uk/Bradford_Park_Avenue/Bradford_Park_Avenue.htm)
+- `bradford-park-avenue`, 1988–89. A new Bradford (Park Avenue) club took the name back into Saturday football for 1988–89. [Source](https://en.wikipedia.org/wiki/Bradford_%28Park_Avenue%29_A.F.C.)
+- `merthyr-tydfil`, 2010–11. Merthyr Tydfil FC went into liquidation in the close season before 2010–11. [Source](https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg25.htm)
+- `merthyr-town`, 2010–11. Supporters established Merthyr Town FC for the 2010–11 Western League campaign. [Source](https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg25.htm)
+- `farsley-celtic`, 2009–10. The league expelled the earlier Farsley Celtic side in early 2010 after it failed to fulfil fixtures. [Source](https://farsleyceltic.com/club/history/)
+- `farsley-celtic`, 2010–11. Farsley AFC formed in June 2010 ahead of the new campaign. [Source](https://farsleyceltic.com/club/history/)
+- `darlington-1883`, 2011–12. Darlington entered administration during the 2011–12 Conference season. [Source](https://darlingtonfc.co.uk/history/brief-history)
+- `darlington`, 2012–13. The fan-owned Darlington side moved its home fixtures to Heritage Park in Bishop Auckland for 2012–13. [Source](https://darlingtonfc.co.uk/history/brief-history)
+- `gateshead-1899`, 1930–31. The Football League side South Shields moved to Gateshead for 1930–31. [Source](https://gateshead-fc.com/our-club/our-history/)
+- `gateshead`, 1977–78. Gateshead FC formed and took Gateshead United’s Northern Premier League place for 1977–78. [Source](https://gateshead-fc.com/our-club/our-history/)
+- `south-shields`, 1974–75. A new South Shields Mariners club formed locally after the second South Shields side left for Gateshead. [Source](https://www.southshieldsfc.co.uk/our-club/)
+- `accrington-stanley`, 1968–69. Supporters began the revival of Accrington Stanley in 1968. [Source](https://www.fgrsc.com/news/accrington-stanley-away-saturday-7th-october-2023-300pm/)
+- `maidstone-united`, 1992–93. Maidstone Invicta drew on the youth side after the Football League club folded. [Source](https://maidstoneunited.co.uk/club/history/heading-to-the-kent-county-league/)
+- `newport-county-1912`, 1988–89. The original Newport County was wound up in February 1989. [Source](https://www.newport-county.co.uk/whats-name)
+- `newport-county`, 1988–89. County supporters founded Newport AFC three months after the old club was wound up. [Source](https://www.newport-county.co.uk/whats-name)
+- `afc-wimbledon`, 2002–03. Wimbledon supporters formed AFC Wimbledon for the 2002–03 campaign after the relocation decision. [Source](https://www.london.gov.uk/media/44130/download#page=10)
+- `chester-city`, 1990–91. Chester City moved its home games to Macclesfield following the sale of Sealand Road. [Club history](https://chesterfc.com/our-history/)
+- `chester`, 2009–10. City Fans United launched Chester FC in May 2010 following Chester City’s winding up. [Source](https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg60.htm)
+- `macclesfield`, 2020–21. Macclesfield FC was established following the October 2020 purchase of the stadium and remaining assets. [Source](https://macclesfieldfc.com/club/history/)
+- `moor-green`, 2007–08. Moor Green merged with Solihull Borough to form Solihull Moors in summer 2007. [Source](https://www.solihullmoorsfc.co.uk/story)
+- `solihull-borough`, 2007–08. Solihull Borough merged with Moor Green to form Solihull Moors in summer 2007. [Source](https://www.solihullmoorsfc.co.uk/story)
+- `dagenham`, 1992–93. Dagenham merged with Redbridge Forest to form Dagenham & Redbridge for the 1992–93 campaign. [Source](https://daggers.co.uk/club-history/)
+- `redbridge-forest`, 1992–93. Redbridge Forest merged with Dagenham to form Dagenham & Redbridge for the 1992–93 campaign. [Source](https://daggers.co.uk/club-history/)
+
+## Reading the disputed identities
+
+- **Bradford and Merthyr.** Bradford’s ID spans the old League club and later football under the same name. A Sunday side carried the Bradford name before the return to Saturday competition. Merthyr Town’s ID also spans periods. The original Town ceased in 1934, Tydfil formed in 1945, and the 2010 liquidation belongs on Tydfil’s record. The original Town’s precise cessation date remains unknown here. [Bradford chronology](https://en.wikipedia.org/wiki/Bradford_%28Park_Avenue%29_A.F.C.) · [Merthyr supporters’ parliamentary evidence](https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg25.htm)
+- **Farsley and Darlington.** Farsley’s single ID covers the earlier Celtic and the side formed in 2010. The 2025 FC Farsley Sports Club announcement describes a change of ownership and organisation. Legal continuity across those transitions remains open. Darlington’s historical League ID is `darlington-1883`; the modern side is `darlington`. Darlington 1883 Limited reports purchasing the trade and assets in May 2012. Buying assets establishes a transaction, while the club describes supporters taking control of its football operations. [Farsley history](https://farsleyceltic.com/club/history/) · [2025 announcement](https://fcfarsleysportsclub.com/12/18/announcement-formation-of-fc-farsley-sports-club/) · [Darlington company accounts](https://darlingtonfc.co.uk/wp-content/uploads/2015/03/DFC-interim-results-December-2014.pdf#page=8) · [Darlington history](https://darlingtonfc.co.uk/history/brief-history)
+- **Gateshead and South Shields.** The 1930 move concerns the League club indexed as `gateshead-1899`. A later South Shields side moved in 1974 and played as Gateshead United. Gateshead FC replaced United in 1977. The sidecar link between the two tracked Gateshead records compresses this sequence. [Gateshead history](https://gateshead-fc.com/our-club/our-history/) · [South Shields chronology](https://www.southshieldsfc.co.uk/our-club/)
+- **Accrington, Maidstone and Newport.** The Stanley phoenix relates to the Stanley side that resigned in 1961–62. The League founder `accrington` has its own resignation record. Maidstone’s youth nucleus and Newport’s supporter founding explain sporting connections to the older clubs. These histories leave corporate succession unknown. [Earlier Accrington evidence](./club-history-evidence-v1.4.md) · [Maidstone club history](https://maidstoneunited.co.uk/club/history/heading-to-the-kent-county-league/) · [Newport president’s account](https://www.newport-county.co.uk/whats-name)
+- **Wimbledon.** The supporter formation, Wimbledon FC’s first Milton Keynes home match in 2003, and its change to the Milton Keynes Dons name in 2004 describe three distinct actions. The last two already appear under `wimbledon` in the evidence file. The two relationship directions distinguish supporter origin from relocation. Allocation of honours or legal rights is outside these claims. [London Assembly report](https://www.london.gov.uk/media/44130/download#page=10) · [v1.4 sources for the move and rename](./club-history-evidence-v1.4.md)
+
+Chester FC’s parliamentary submission dates its public relaunch to 20 May 2010. Its club history gives 21 May for the rebirth. The evidence records the month and leaves the exact day open. [Parliamentary submission](https://publications.parliament.uk/pa/cm201011/cmselect/cmcumeds/writev/792/fg60.htm) · [Club history](https://chesterfc.com/our-history/)
+
+Macclesfield has separate records for Town’s liquidation and FC’s formation. The published sidecar supplies no relationship edge between those IDs. [Companies House](https://find-and-update.company-information.service.gov.uk/company/00415853/insolvency) · [Macclesfield FC history](https://macclesfieldfc.com/club/history/)
+
+The [v1 sidecar](../data/club-metadata.json) supplied the candidate list, including records flagged as successor-active, phoenix-club-active, merged, relocated or dissolved. This pass adds selected cases with evidence identifying the subject and season. A missing season contributes no event. The standalone input carries no precedence over generated observations, and [H1 and H2](./v2-decisions.md) remain open.
