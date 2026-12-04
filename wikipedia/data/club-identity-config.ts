@@ -5641,14 +5641,6 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
     sourceRefs: CLUB_SOURCE_REFS.halifaxTown,
   }),
   statusOnlyRule({
-    clubKey: 'hyde',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hyde,
-  }),
-  statusOnlyRule({
     clubKey: 'nuneaton town',
     current: 'renamed',
     reason: 'renamed',
