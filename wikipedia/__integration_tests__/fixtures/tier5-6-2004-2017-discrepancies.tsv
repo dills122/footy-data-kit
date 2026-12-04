@@ -8,7 +8,7 @@ year	division	team	field	expected	observed
 2004	south	Hornchurch	deduction note	10	Club folded
 2004	south	Margate	deduction note	10	Relegation to the Isthmian League Premier Division
 2004	south	Redbridge	deduction note	3	Relegation to the Isthmian League Premier Division
-2005	national	Canvey Island	outcomeStatus	resigned	null
+2005	national	Canvey Island	outcomeStatus	resigned	resigned
 2005	national	Altrincham	deduction note	18	Reprieved from relegation
 2005	north	Leigh RMI	deduction note	1	Reprieved from relegation
 2005	south	Weymouth	deduction note	4	Promotion to Conference National
@@ -21,40 +21,40 @@ year	division	team	field	expected	observed
 2006	north	Lancaster City	deduction note	10	Relegation to the Northern Premier League Division One North
 2006	south	Farnborough Town	deduction note	10	Expelled and folded
 2007	national	Crawley Town	deduction note	6	null
-2007	national	Halifax Town	outcomeStatus	resigned-and-folded	folded
+2007	national	Halifax Town	outcomeStatus	resigned-and-folded	resigned-and-folded
 2007	national	Halifax Town	deduction note	10	Club resigned and folded
-2007	national	Altrincham	wasReprieved	true	false
-2007	national	Altrincham	outcomeStatus	reprieved	null
+2007	national	Altrincham	wasReprieved	true	true
+2007	national	Altrincham	outcomeStatus	reprieved	reprieved
 2008	national	Oxford United	deduction note	5	null
 2008	national	Crawley Town	deduction note	1	null
 2008	national	Mansfield Town	deduction note	4	null
-2008	north	Hyde United	wasReprieved	true	false
-2008	north	Hyde United	outcomeStatus	reprieved	null
-2008	south	Thurrock	wasReprieved	true	false
-2008	south	Thurrock	outcomeStatus	reprieved	null
+2008	north	Hyde United	wasReprieved	true	true
+2008	north	Hyde United	outcomeStatus	reprieved	reprieved
+2008	south	Thurrock	wasReprieved	true	true
+2008	south	Thurrock	outcomeStatus	reprieved	reprieved
 2008	south	Bognor Regis Town	deduction note	7	Relegation to the Isthmian League Premier Division
 2009	national	Salisbury City	deduction note	10	Demoted to the Southern League Premier Division
 2009	national	Gateshead	deduction note	1	null
-2009	national	Forest Green Rovers	wasReprieved	true	false
-2009	national	Forest Green Rovers	outcomeStatus	reprieved	null
+2009	national	Forest Green Rovers	wasReprieved	true	true
+2009	national	Forest Green Rovers	outcomeStatus	reprieved	reprieved
 2009	national	Grays Athletic	deduction note	2	Relegation to the Isthmian League Division One North
 2009	national	Chester City	deduction note	25	Club expelled and folded
 2009	north	Northwich Victoria	deduction note	10	Demoted to the Northern Premier League Premier Division
-2009	north	Farsley Celtic	outcomeStatus	resigned-and-folded	folded
+2009	north	Farsley Celtic	outcomeStatus	resigned-and-folded	resigned-and-folded
 2009	north	Farsley Celtic	deduction note	10	Club resigned and folded
 2010	national	Kidderminster Harriers	deduction note	5	null
-2010	national	Rushden & Diamonds	outcomeStatus	expelled-and-folded	folded
+2010	national	Rushden & Diamonds	outcomeStatus	expelled-and-folded	expelled-and-folded
 2010	national	Rushden & Diamonds	deduction note	5	Club folded
 2010	national	Kettering Town	deduction note	2	null
-2010	national	Southport	wasReprieved	true	false
-2010	national	Southport	outcomeStatus	reprieved	null
+2010	national	Southport	wasReprieved	true	true
+2010	national	Southport	outcomeStatus	reprieved	reprieved
 2010	national	Histon	deduction note	5	Relegation to Conference North
 2010	north	Eastwood Town	play-off ineligibility note	barred from play-offs	null
 2010	north	Redditch United	deduction note	5	Relegation to the Southern League Premier Division
 2010	south	Welling United	deduction note	5	null
 2010	south	St Albans City	deduction note	10	Relegation to the Southern League Premier Division
 2011	national	Darlington	deduction note	10	Club folded
-2011	national	Kettering Town	outcomeStatus	resigned	null
+2011	national	Kettering Town	outcomeStatus	resigned	resigned
 2011	national	Kettering Town	deduction note	3	Relegation to the Southern League Premier Division
 2011	north	Nuneaton Town	deduction note	6	Qualification for the Conference North play-offs
 2011	south	Farnborough	deduction note	5	null
@@ -66,13 +66,13 @@ year	division	team	field	expected	observed
 2012	south	Truro City	deduction note	10	Relegation to the Southern League Premier Division
 2013	national	Alfreton Town	deduction note	3	null
 2013	national	Aldershot Town	deduction note	10	null
-2013	national	Hereford United	outcomeStatus	expelled	demoted
-2013	national	Chester	wasReprieved	true	false
-2013	national	Chester	outcomeStatus	reprieved	null
-2013	national	Dartford	wasReprieved	true	false
-2013	national	Dartford	outcomeStatus	reprieved	null
+2013	national	Hereford United	outcomeStatus	expelled	expelled
+2013	national	Chester	wasReprieved	true	true
+2013	national	Chester	outcomeStatus	reprieved	reprieved
+2013	national	Dartford	wasReprieved	true	true
+2013	national	Dartford	outcomeStatus	reprieved	reprieved
 2013	north	Harrogate Town	deduction note	3	null
-2013	north	Vauxhall Motors	outcomeStatus	resigned	null
+2013	north	Vauxhall Motors	outcomeStatus	resigned	resigned
 2013	north	Vauxhall Motors	disqualification marker	disqualified	Resigned to the West Cheshire League
 2013	north	Oxford City	deduction note	3	null
 2014	national	Forest Green Rovers	deduction note	3	Qualification for the Conference Premier play-offs

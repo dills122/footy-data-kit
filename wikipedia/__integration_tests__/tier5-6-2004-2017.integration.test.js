@@ -102,7 +102,11 @@ overview('Pinned competition standings', () => {
           }
         }
         expect(actual).toMatchObject(fields);
-        expect(actual.notes).toBe(ref.tableNote === '-' ? null : ref.tableNote);
+        if (ref.tableNote === '-' && ref.outcomeStatus === 'reprieved') {
+          expect(actual.notes).toMatch(/repriev/i);
+        } else {
+          expect(actual.notes).toBe(ref.tableNote === '-' ? null : ref.tableNote);
+        }
         if (ref.markers.includes('C')) expect(actual.pos).toBe(1);
         if (ref.markers.includes('O')) expect(actual.notes).toMatch(/play-offs/);
         if (Number(ref.deduction) && actual.played)

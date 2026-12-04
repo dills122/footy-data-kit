@@ -171367,7 +171367,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": "folded"
+            "outcomeStatus": "resigned-and-folded"
           }
         ],
         "relegated": [],
@@ -175266,7 +175266,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": "folded"
+            "outcomeStatus": "resigned-and-folded"
           }
         ],
         "relegated": [
@@ -222365,7 +222365,7 @@
             "goalDifference": -40,
             "goalAverage": null,
             "points": 33,
-            "notes": null,
+            "notes": "Forest Green Rovers were reprieved from relegation due to Northwich Victoria's relegation.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
@@ -225656,7 +225656,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": null
+            "outcomeStatus": "resigned"
           },
           {
             "pos": 15,
@@ -232623,7 +232623,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": "folded"
+            "outcomeStatus": "resigned-and-folded"
           },
           {
             "pos": 21,
@@ -232637,13 +232637,13 @@
             "goalDifference": -26,
             "goalAverage": null,
             "points": 41,
-            "notes": null,
+            "notes": "Altrincham remain in the Conference after a third consecutive reprieve from relegation, following Halifax Town's demotion for financial reasons.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 22,
@@ -236604,13 +236604,13 @@
                 "goalDifference": -23,
                 "goalAverage": null,
                 "points": 42,
-                "notes": null,
+                "notes": "King's Lynn were demoted as their stadium did not meet the league standards. Hyde United were reprieved from relegation as a result.",
                 "wasRelegated": false,
                 "wasPromoted": false,
                 "isExpansionTeam": false,
                 "wasReElected": false,
-                "wasReprieved": false,
-                "outcomeStatus": null
+                "wasReprieved": true,
+                "outcomeStatus": "reprieved"
               },
               {
                 "pos": 21,
@@ -237072,13 +237072,13 @@
                 "goalDifference": -6,
                 "goalAverage": null,
                 "points": 40,
-                "notes": null,
+                "notes": "Team Bath announced that they were to leave the Football Conference from the end of the 2008–09 season. Thus Thurrock were reprieved from relegation.",
                 "wasRelegated": false,
                 "wasPromoted": false,
                 "isExpansionTeam": false,
                 "wasReElected": false,
-                "wasReprieved": false,
-                "outcomeStatus": null
+                "wasReprieved": true,
+                "outcomeStatus": "reprieved"
               },
               {
                 "pos": 21,
@@ -239534,13 +239534,13 @@
             "goalDifference": -26,
             "goalAverage": null,
             "points": 45,
-            "notes": null,
+            "notes": "Forest Green Rovers were reprieved from relegation.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 22,
@@ -240095,7 +240095,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": "folded"
+                "outcomeStatus": "resigned-and-folded"
               }
             ],
             "relegated": [
@@ -242827,7 +242827,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": "folded"
+            "outcomeStatus": "expelled-and-folded"
           },
           {
             "pos": 14,
@@ -242981,13 +242981,13 @@
             "goalDifference": -21,
             "goalAverage": null,
             "points": 46,
-            "notes": null,
+            "notes": "Southport were reprieved from relegation.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 22,
@@ -246492,7 +246492,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": null
+            "outcomeStatus": "resigned"
           }
         ],
         "relegated": [
@@ -253303,7 +253303,7 @@
             "isExpansionTeam": false,
             "wasReElected": false,
             "wasReprieved": false,
-            "outcomeStatus": "demoted"
+            "outcomeStatus": "expelled"
           },
           {
             "pos": 21,
@@ -253317,13 +253317,13 @@
             "goalDifference": -21,
             "goalAverage": null,
             "points": 51,
-            "notes": null,
+            "notes": "On 10 June 2014, Hereford United were expelled from the Conference due to financial irregularities. They were later accepted into the Southern League. Because of this, Chester were reprieved from relegation.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 22,
@@ -253337,13 +253337,13 @@
             "goalDifference": -25,
             "goalAverage": null,
             "points": 44,
-            "notes": null,
+            "notes": "On 13 June 2014, Salisbury City were demoted to the Conference South due to financial irregularities. Because of this, Dartford were reprieved from relegation. Salisbury were subsequently expelled from the Football Conference altogether on 4 July 2014, after which they went into liquidation.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
-            "wasReprieved": false,
-            "outcomeStatus": null
+            "wasReprieved": true,
+            "outcomeStatus": "reprieved"
           },
           {
             "pos": 23,
@@ -253798,7 +253798,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               },
               {
                 "pos": 19,
@@ -270534,7 +270534,7 @@
             "goalDifference": -29,
             "goalAverage": null,
             "points": 44,
-            "notes": null,
+            "notes": "Gateshead were demoted to the National League North on 8 June 2019 because of financial irregularities. As a result, Aldershot Town were given a reprieve from relegation.",
             "wasRelegated": false,
             "wasPromoted": false,
             "isExpansionTeam": false,
@@ -295992,10 +295992,10 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-combined",
-    "generatedAt": "2026-12-04T01:22:48.638Z",
-    "gitSha": "da26a12",
+    "generatedAt": "2026-12-04T04:48:52.353Z",
+    "gitSha": "d624513",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-49/data-output/wiki_overview_tables_by_season.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-61/data-output/wiki_overview_tables_by_season.json"
     ],
     "buildOptions": {
       "includeEmpty": false,

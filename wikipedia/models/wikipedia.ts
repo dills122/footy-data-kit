@@ -84,7 +84,7 @@ export type WikipediaParsedLeagueRow = Omit<
   NullableScrapedStatistic | 'outcomeStatus'
 > & {
   [Key in NullableScrapedStatistic]: number | null;
-};
+} & Partial<Pick<LeagueTableEntry, 'outcomeStatus'>>;
 
 export interface WikipediaOverviewParsedTable {
   title: string;

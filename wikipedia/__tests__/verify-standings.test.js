@@ -129,7 +129,7 @@ test('CLI reports findings by default and fails in strict mode', () => {
       runCli(['node', 'verify', option, 'data-output/all-seasons.min.json']);
       expect(process.exitCode).toBe(option === '--strict' ? 1 : 0);
     }
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Warning [outcome-note]'));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Warning [tiebreak-order]'));
   } finally {
     process.exitCode = initial;
     log.mockRestore();
@@ -174,9 +174,15 @@ for (const [kind, file] of [
     )
   );
 }
-test.failing.each(cases.flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)])))(
-  '%s %s %s %s %s %s should satisfy the invariant (%s / %s)',
-  (kind, ...observation) => {
-    expect(actual.get(kind).has(JSON.stringify(observation))).toBe(false);
-  }
-);
+const observations = cases.flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)]));
+for (const [runner, entries] of [
+  [test, observations.filter((c) => c[5] === 'outcome-note')],
+  [test.failing, observations.filter((c) => c[5] !== 'outcome-note')],
+]) {
+  runner.each(entries)(
+    '%s %s %s %s %s %s should satisfy the invariant (%s / %s)',
+    (kind, ...observation) => {
+      expect(actual.get(kind).has(JSON.stringify(observation))).toBe(false);
+    }
+  );
+}

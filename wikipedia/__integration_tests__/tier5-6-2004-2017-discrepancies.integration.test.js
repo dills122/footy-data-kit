@@ -17,7 +17,7 @@ overview('Documented v1.4.0 source discrepancies', () => {
     generated = readSeasons();
   });
   // Resolve the club in a normal test so a missing row cannot satisfy test.failing.
-  test('all observations identify one club and the recorded v1.4.0 value', () => {
+  test('all observations identify one club and the recorded value', () => {
     for (const gap of gaps) {
       const matches = divisionFor(generated[gap.year], gap.division).table.filter(
         (r) => r.team === gap.team
@@ -28,7 +28,14 @@ overview('Documented v1.4.0 source discrepancies', () => {
       );
     }
   });
-  test.failing.each(gaps)(
+  test.each(gaps.filter((gap) => gap.expected === gap.observed))(
+    '$year $division $team — $field',
+    ({ year, division, team, field, expected }) => {
+      const row = divisionFor(generated[year], division).table.find((r) => r.team === team);
+      expect(String(row[field])).toBe(expected);
+    }
+  );
+  test.failing.each(gaps.filter((gap) => gap.expected !== gap.observed))(
     '$year $division $team — $field',
     ({ year, division, team, field, expected }) => {
       const row = divisionFor(generated[year], division).table.find((r) => r.team === team);

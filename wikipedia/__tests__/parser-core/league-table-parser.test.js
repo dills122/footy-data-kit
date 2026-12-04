@@ -147,3 +147,36 @@ describe('league-table-parser', () => {
     });
   });
 });
+
+test('attributes a shared footnote to its named clubs and preserves movement flags', () => {
+  const $ = cheerio.load(`<table><tr><th>Pos</th><th>Team</th><th>Pts</th><th>Notes</th></tr>
+    <tr><td>1</td><td>Town</td><td>40<sup><a href="#shared">a</a></sup></td><td>Club folded</td></tr>
+    <tr><td>2</td><td>City</td><td>30</td></tr>
+    <tr><td>3</td><td>Other City</td><td>20</td></tr></table>
+    <ol><li id="shared">Town were expelled from the league. City were reprieved from relegation.</li>
+    <li id="unrelated">Other City were reprieved from relegation.</li></ol>`);
+  const [town, city, other] = parseLeagueTableRows($, $('table'));
+  expect(town).toMatchObject({
+    outcomeStatus: 'expelled-and-folded',
+    wasReprieved: false,
+    notes: 'Club folded',
+  });
+  expect(city).toMatchObject({
+    outcomeStatus: 'reprieved',
+    wasReprieved: true,
+    wasRelegated: false,
+    notes: expect.stringContaining('City were reprieved'),
+  });
+  expect(other).toMatchObject({ wasReprieved: false, notes: null });
+});
+
+test('preserves both actions in a single named resignation footnote', () => {
+  const $ = cheerio.load(`<table><tr><th>Pos</th><th>Team</th><th>Pts</th></tr>
+    <tr><td>1</td><td>Athletic</td><td>0<sup><a href="#reason">a</a></sup></td></tr></table>
+    <li id="reason">Athletic resigned on 1 March and subsequently folded.</li>`);
+  expect(parseLeagueTableRows($, $('table'))[0]).toMatchObject({
+    outcomeStatus: 'resigned-and-folded',
+    wasRelegated: false,
+    wasPromoted: false,
+  });
+});
