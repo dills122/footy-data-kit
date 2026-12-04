@@ -58,3 +58,23 @@ describe('parseInfobox', () => {
     expect(result).toEqual({ season: '', relegated: [], newClubs: [], folded: [], resigned: [] });
   });
 });
+
+test('uses the first Football League infobox and treats linked None as empty', async () => {
+  const box = (caption, club) => `
+    <table class="infobox"><caption class="infobox-title"><a>${caption}</a></caption>
+      <tr><th>New Club in League</th><td><a>${club}</a></td></tr>
+      <tr><th>Relegated</th><td><a> NONE </a></td></tr>
+    </table>`;
+  const result = await parseInfobox(
+    box('Other', 'Other club') +
+      box('The Football League', 'First club') +
+      box('The Football League', 'Later club')
+  );
+  expect(result).toEqual({
+    season: '',
+    newClubs: ['First club'],
+    relegated: [],
+    folded: [],
+    resigned: [],
+  });
+});
