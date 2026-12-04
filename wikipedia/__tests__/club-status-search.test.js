@@ -73,7 +73,9 @@ test('returns the first unrelated page without assigning its history when the ca
 
 test.each([
   ['Premier League', 'high-confidence-tracked', 'possibly-missing-from-current-data'],
-  ['Local Invitational League', 'unknown', 'not-in-tracked-leagues'],
+  ['National League South', 'tracked-sparse', 'possibly-missing-from-current-data'],
+  ['Isthmian League Premier Division', 'below-tracked-coverage', 'not-in-tracked-leagues'],
+  ['Local Invitational League', 'unknown', 'unknown'],
 ])(
   'checks the sourced club page before search and qualifies coverage for %s',
   async (league, coverage, reason) => {

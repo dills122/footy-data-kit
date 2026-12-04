@@ -2446,6 +2446,31 @@ const CLUB_SOURCE_REFS = Object.freeze({
   ]),
 });
 
+const FA_ALLOCATIONS_2026_STEPS_1_TO_4 = sourceRef(
+  'fa-club-allocations',
+  'https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx'
+);
+const FA_ALLOCATIONS_2026_STEPS_5_TO_6 = sourceRef(
+  'fa-club-allocations',
+  'https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx'
+);
+
+function faAllocationStatus(
+  division: string,
+  step: number,
+  identitySources: readonly ClubSourceRef[],
+  detail = ''
+) {
+  const allocation =
+    step <= 4 ? FA_ALLOCATIONS_2026_STEPS_1_TO_4 : FA_ALLOCATIONS_2026_STEPS_5_TO_6;
+  return {
+    current: 'active',
+    reason: step <= 2 ? 'in-tracked-leagues' : 'not-in-tracked-leagues',
+    reasonLabel: `FA allocation of 14 May 2026: ${division}, Step ${step} (level ${step + 4}), for 2026–27.${detail}`,
+    sourceRefs: Object.freeze([allocation, ...identitySources]),
+  };
+}
+
 export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'accrington',
@@ -3380,11 +3405,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'bamber bridge',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.bamberBridge,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.bamberBridge),
   }),
   Object.freeze({
     clubKey: 'barking',
@@ -3413,11 +3434,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'grantham town',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Renamed from Grantham in 1987 and currently active below current tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.granthamTown,
+      ...faAllocationStatus(
+        'Northern Premier League Midlands',
+        4,
+        CLUB_SOURCE_REFS.granthamTown,
+        ' Promoted into this division.'
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -3456,17 +3478,18 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
     clubKey: 'barry town united',
     current: 'active',
     reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Cymru Premier, outside current tracked English coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.barryTownUnited,
+    reasonLabel: 'Allocated to the Welsh Cymru Premier on 1 June 2026 for 2026–27.',
+    sourceRefs: Object.freeze([
+      sourceRef(
+        'club-status-evidence',
+        'https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/'
+      ),
+      ...CLUB_SOURCE_REFS.barryTownUnited,
+    ]),
   }),
   statusOnlyRule({
     clubKey: 'bashley',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Wessex League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.bashley,
+    ...faAllocationStatus('Wessex Football League Premier Division', 5, CLUB_SOURCE_REFS.bashley),
   }),
   Object.freeze({
     clubKey: 'bedworth united',
@@ -3494,11 +3517,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'bishop auckland',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in Northern League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.bishopAuckland,
+    ...faAllocationStatus(
+      'Northern Football League Division One',
+      5,
+      CLUB_SOURCE_REFS.bishopAuckland
+    ),
   }),
   Object.freeze({
     clubKey: 'bridgend town',
@@ -3519,19 +3542,20 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'bridlington town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.bridlingtonTown,
+    ...faAllocationStatus('Northern Premier League East', 4, CLUB_SOURCE_REFS.bridlingtonTown),
   }),
   statusOnlyRule({
     clubKey: 'caernarfon town',
     current: 'active',
     reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Cymru Premier, outside current tracked English coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.caernarfonTown,
+    reasonLabel: 'Allocated to the Welsh Cymru Premier on 1 June 2026 for 2026–27.',
+    sourceRefs: Object.freeze([
+      sourceRef(
+        'club-status-evidence',
+        'https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/'
+      ),
+      ...CLUB_SOURCE_REFS.caernarfonTown,
+    ]),
   }),
   Object.freeze({
     clubKey: 'canterbury city',
@@ -3558,19 +3582,15 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'chertsey town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division South, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.chertseyTown,
+    ...faAllocationStatus('Southern League Premier South', 3, CLUB_SOURCE_REFS.chertseyTown),
   }),
   statusOnlyRule({
     clubKey: 'clevedon town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Western League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.clevedonTown,
+    ...faAllocationStatus(
+      'Western Football League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.clevedonTown
+    ),
   }),
   Object.freeze({
     clubKey: 'colne dynamoes',
@@ -3599,11 +3619,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'croydon',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern Counties East League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.croydon,
+    ...faAllocationStatus(
+      'Southern Counties East Football League Division One',
+      6,
+      CLUB_SOURCE_REFS.croydon
+    ),
   }),
   Object.freeze({
     clubKey: 'dorking',
@@ -3785,19 +3805,19 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'epsom and ewell',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Combined Counties League Premier Division South, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.epsomAndEwell,
+    ...faAllocationStatus(
+      'Combined Counties Football League Premier Division South',
+      5,
+      CLUB_SOURCE_REFS.epsomAndEwell
+    ),
   }),
   statusOnlyRule({
     clubKey: 'fareham town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Wessex League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.farehamTown,
+    ...faAllocationStatus(
+      'Wessex Football League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.farehamTown
+    ),
   }),
   Object.freeze({
     clubKey: 'fleetwood town',
@@ -3883,11 +3903,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'folkestone invicta',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.folkestoneInvicta,
+    ...faAllocationStatus(
+      'National League South',
+      2,
+      CLUB_SOURCE_REFS.folkestoneInvicta,
+      ' Promoted into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'goole town',
@@ -3945,20 +3966,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'halesowen town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.halesowenTown,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.halesowenTown),
   }),
   Object.freeze({
     clubKey: 'hampton and richmond borough',
     status: Object.freeze({
-      current: 'active',
-      reason: 'possibly-missing-from-current-data',
-      reasonLabel:
-        'Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.hamptonAndRichmondBorough,
+      ...faAllocationStatus('National League South', 2, CLUB_SOURCE_REFS.hamptonAndRichmondBorough),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -3971,19 +3984,15 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'harlow town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Spartan South Midlands League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.harlowTown,
+    ...faAllocationStatus(
+      'Spartan South Midlands Football League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.harlowTown
+    ),
   }),
   statusOnlyRule({
     clubKey: 'harrow borough',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.harrowBorough,
+    ...faAllocationStatus('Isthmian League South Central', 4, CLUB_SOURCE_REFS.harrowBorough),
   }),
   Object.freeze({
     clubKey: 'hastings united 1948',
@@ -4005,11 +4014,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'hastings united',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'The current club changed from Hastings Town to Hastings United in 2002 and Wikipedia lists it in the Isthmian League South East Division, below current tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.hastingsUnited,
+      ...faAllocationStatus('Isthmian League South East', 4, CLUB_SOURCE_REFS.hastingsUnited),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4028,19 +4033,15 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'hendon',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hendon,
+    ...faAllocationStatus('Isthmian League South Central', 4, CLUB_SOURCE_REFS.hendon),
   }),
   statusOnlyRule({
     clubKey: 'heybridge swifts',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Essex Senior League, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.heybridgeSwifts,
+    ...faAllocationStatus(
+      'Essex Senior League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.heybridgeSwifts
+    ),
   }),
   Object.freeze({
     clubKey: 'hillingdon borough',
@@ -4086,11 +4087,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'hitchin town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hitchinTown,
+    ...faAllocationStatus(
+      'Southern League Premier Central',
+      3,
+      CLUB_SOURCE_REFS.hitchinTown,
+      ' Promoted into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'hounslow',
@@ -4118,11 +4120,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'hornchurch',
     status: Object.freeze({
-      current: 'active',
-      reason: 'possibly-missing-from-current-data',
-      reasonLabel:
-        'Wikipedia lists the club in the National League, a level 5 league inside tracked but sparse coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.hornchurch,
+      ...faAllocationStatus(
+        'National League',
+        1,
+        CLUB_SOURCE_REFS.hornchurch,
+        ' Promoted into this division.'
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4148,11 +4151,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'leamington',
     status: Object.freeze({
-      current: 'active',
-      reason: 'possibly-missing-from-current-data',
-      reasonLabel:
-        'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.leamington,
+      ...faAllocationStatus(
+        'Southern League Premier Central',
+        3,
+        CLUB_SOURCE_REFS.leamington,
+        ' Relegated into this division.'
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4177,19 +4181,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'ashton united',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.ashtonUnited,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.ashtonUnited),
   }),
   statusOnlyRule({
     clubKey: 'aylesbury united',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Division One Central, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.aylesburyUnited,
+    ...faAllocationStatus('Southern League Central', 4, CLUB_SOURCE_REFS.aylesburyUnited),
   }),
   Object.freeze({
     clubKey: 'bangor city',
@@ -4219,19 +4215,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'basingstoke town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.basingstokeTown,
+    ...faAllocationStatus('Southern League Premier South', 3, CLUB_SOURCE_REFS.basingstokeTown),
   }),
   statusOnlyRule({
     clubKey: 'bognor regis town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.bognorRegisTown,
+    ...faAllocationStatus('Isthmian League South Central', 4, CLUB_SOURCE_REFS.bognorRegisTown),
   }),
   Object.freeze({
     clubKey: 'bromsgrove rovers',
@@ -4278,43 +4266,36 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'burscough',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the North West Counties League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.burscough,
+    ...faAllocationStatus(
+      'North West Counties League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.burscough
+    ),
   }),
   statusOnlyRule({
     clubKey: 'cambridge city',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.cambridgeCity,
+    ...faAllocationStatus('Isthmian League North', 4, CLUB_SOURCE_REFS.cambridgeCity),
   }),
   statusOnlyRule({
     clubKey: 'carshalton athletic',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.carshaltonAthletic,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.carshaltonAthletic),
   }),
   statusOnlyRule({
     clubKey: 'colwyn bay',
     current: 'active',
     reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Cymru Premier, outside current tracked English league coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.colwynBay,
+    reasonLabel: 'Allocated to the Welsh Cymru Premier on 1 June 2026 for 2026–27.',
+    sourceRefs: Object.freeze([
+      sourceRef(
+        'club-status-evidence',
+        'https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/'
+      ),
+      ...CLUB_SOURCE_REFS.colwynBay,
+    ]),
   }),
   statusOnlyRule({
     clubKey: 'corby town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One Midlands, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.corbyTown,
+    ...faAllocationStatus('Northern Premier League Midlands', 4, CLUB_SOURCE_REFS.corbyTown),
   }),
   Object.freeze({
     clubKey: 'dagenham',
@@ -4335,20 +4316,21 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'dorchester town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia records relegation to Southern League Division One South after 2025-26, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.dorchesterTown,
+    ...faAllocationStatus(
+      'Southern League South',
+      4,
+      CLUB_SOURCE_REFS.dorchesterTown,
+      ' Relegated into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'droylsden',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Wikipedia records Droylsden returning to the pyramid and reaching the North West Counties League Premier Division, below current tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.droylsden,
+      ...faAllocationStatus(
+        'North West Counties League Premier Division',
+        5,
+        CLUB_SOURCE_REFS.droylsden
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4434,11 +4416,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'enfield',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'The original club liquidated in 2007 and reformed as Enfield 1893, later dropping the suffix; the current club plays below tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.enfield,
+      ...faAllocationStatus(
+        'Spartan South Midlands Football League Premier Division',
+        5,
+        CLUB_SOURCE_REFS.enfield,
+        ' This allocation belongs to the reformed Enfield.'
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4470,51 +4453,44 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'fc united of manchester',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.fcUnitedOfManchester,
+    ...faAllocationStatus(
+      'Northern Premier League Premier',
+      3,
+      CLUB_SOURCE_REFS.fcUnitedOfManchester
+    ),
   }),
   statusOnlyRule({
     clubKey: 'frickley athletic',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Counties East League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.frickleyAthletic,
+    ...faAllocationStatus(
+      'Northern Counties East Football League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.frickleyAthletic
+    ),
   }),
   statusOnlyRule({
     clubKey: 'gosport borough',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.gosportBorough,
+    ...faAllocationStatus('Southern League Premier South', 3, CLUB_SOURCE_REFS.gosportBorough),
   }),
   statusOnlyRule({
     clubKey: 'grays athletic',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.graysAthletic,
+    ...faAllocationStatus('Isthmian League North', 4, CLUB_SOURCE_REFS.graysAthletic),
   }),
   statusOnlyRule({
     clubKey: 'hayes and yeading united',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hayesAndYeadingUnited,
+    ...faAllocationStatus(
+      'Isthmian League South Central',
+      4,
+      CLUB_SOURCE_REFS.hayesAndYeadingUnited
+    ),
   }),
   statusOnlyRule({
     clubKey: 'hednesford town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia records promotion to National League North after the 2025-26 season, a level 6 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hednesfordTown,
+    ...faAllocationStatus(
+      'National League North',
+      2,
+      CLUB_SOURCE_REFS.hednesfordTown,
+      ' Promoted into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'hinckley united',
@@ -4543,19 +4519,19 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'histon',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the United Counties League Premier Division South, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.histon,
+    ...faAllocationStatus(
+      'United Counties Football League Premier Division South',
+      5,
+      CLUB_SOURCE_REFS.histon
+    ),
   }),
   statusOnlyRule({
     clubKey: 'hucknall town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the United Counties League, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hucknallTown,
+    ...faAllocationStatus(
+      'United Counties Football League Premier Division North',
+      5,
+      CLUB_SOURCE_REFS.hucknallTown
+    ),
   }),
   Object.freeze({
     clubKey: 'kings lynn',
@@ -4584,11 +4560,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'kingstonian',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.kingstonian,
+    ...faAllocationStatus('Isthmian League South Central', 4, CLUB_SOURCE_REFS.kingstonian),
   }),
   Object.freeze({
     clubKey: 'knowsley united',
@@ -4616,19 +4588,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'lancaster city',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.lancasterCity,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.lancasterCity),
   }),
   statusOnlyRule({
     clubKey: 'leek town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.leekTown,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.leekTown),
   }),
   Object.freeze({
     clubKey: 'leigh genesis',
@@ -4636,8 +4600,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
       current: 'active',
       reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'Wikipedia records Leigh Genesis in the South Lancashire Counties Football League after the senior side folded and was later reintroduced, below current tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.leighGenesis,
+        'The club lists a Sunday first team (checked 3 December 2026). Its precise current division is unverified.',
+      sourceRefs: Object.freeze([
+        sourceRef('club-status-evidence', 'https://www.leighgenesis.co.uk/teams'),
+        ...CLUB_SOURCE_REFS.leighGenesis,
+      ]),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4663,11 +4630,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'leatherhead',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.leatherhead,
+    ...faAllocationStatus(
+      'Isthmian League Premier',
+      3,
+      CLUB_SOURCE_REFS.leatherhead,
+      ' Promoted into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'leyton',
@@ -4713,28 +4681,16 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'lewes',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.lewes,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.lewes),
   }),
   statusOnlyRule({
     clubKey: 'lowestoft town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.lowestoftTown,
+    ...faAllocationStatus('Isthmian League North', 4, CLUB_SOURCE_REFS.lowestoftTown),
   }),
   Object.freeze({
     clubKey: 'margate',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Wikipedia lists the club in the Isthmian League South East Division, below current tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.margate,
+      ...faAllocationStatus('Isthmian League South East', 4, CLUB_SOURCE_REFS.margate),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4753,27 +4709,24 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'marlow',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Division One Central, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.marlow,
+    ...faAllocationStatus('Southern League Central', 4, CLUB_SOURCE_REFS.marlow),
   }),
   statusOnlyRule({
     clubKey: 'matlock town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.matlockTown,
+    ...faAllocationStatus('Northern Premier League East', 4, CLUB_SOURCE_REFS.matlockTown),
   }),
   statusOnlyRule({
     clubKey: 'minehead',
     current: 'active',
     reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in Somerset County League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.minehead,
+    reasonLabel: '2026–27 Somerset County League Division One.',
+    sourceRefs: Object.freeze([
+      sourceRef(
+        'club-status-evidence',
+        'https://fulltime.thefa.com/index.html?league=3894227&selectedCompetition=0&selectedDivision=574039866&selectedFixtureGroupKey=1_949403374&selectedSeason=244246197'
+      ),
+      ...CLUB_SOURCE_REFS.minehead,
+    ]),
   }),
   Object.freeze({
     clubKey: 'merthyr tydfil',
@@ -4800,28 +4753,24 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'molesey',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in Combined Counties League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.molesey,
+    ...faAllocationStatus(
+      'Combined Counties Football League Division One',
+      6,
+      CLUB_SOURCE_REFS.molesey
+    ),
   }),
   statusOnlyRule({
     clubKey: 'mossley',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.mossley,
+    ...faAllocationStatus('Northern Premier League West', 4, CLUB_SOURCE_REFS.mossley),
   }),
   Object.freeze({
     clubKey: 'kendal town',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Founded as Netherfield, renamed Kendal Town in 2000, and currently active below tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.kendalTown,
+      ...faAllocationStatus(
+        'Northern Football League Division One',
+        5,
+        CLUB_SOURCE_REFS.kendalTown
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -4870,19 +4819,19 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'newport isle of wight',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists Newport (Isle of Wight) in Wessex League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.newportIsleOfWight,
+    ...faAllocationStatus(
+      'Wessex Football League Division One',
+      6,
+      CLUB_SOURCE_REFS.newportIsleOfWight
+    ),
   }),
   statusOnlyRule({
     clubKey: 'northwood',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in Combined Counties League Premier Division North, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.northwood,
+    ...faAllocationStatus(
+      'Combined Counties Football League Premier Division North',
+      5,
+      CLUB_SOURCE_REFS.northwood
+    ),
   }),
   Object.freeze({
     clubKey: 'rhyl',
@@ -4976,11 +4925,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'shepshed dynamo',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Formerly Shepshed Charterhouse, restructured as Shepshed Dynamo in 1994, and currently active below tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.shepshedDynamo,
+      ...faAllocationStatus('Northern Premier League Midlands', 4, CLUB_SOURCE_REFS.shepshedDynamo),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -5006,11 +4951,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'sittingbourne',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Division One South-East, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.sittingbourne,
+    ...faAllocationStatus('Isthmian League South East', 4, CLUB_SOURCE_REFS.sittingbourne),
   }),
   Object.freeze({
     clubKey: 'solihull borough',
@@ -5096,11 +5037,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'stourbridge',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.stourbridge,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.stourbridge),
   }),
   Object.freeze({
     clubKey: 'sudbury town',
@@ -5124,52 +5061,45 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'sutton coldfield town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club below current tracked coverage after relegation from the Southern League Premier Division.',
-    sourceRefs: CLUB_SOURCE_REFS.suttonColdfieldTown,
+    ...faAllocationStatus(
+      'Northern Premier League Midlands',
+      4,
+      CLUB_SOURCE_REFS.suttonColdfieldTown
+    ),
   }),
   statusOnlyRule({
     clubKey: 'tilbury',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club as active below current tracked coverage after its historical Southern League spell.',
-    sourceRefs: CLUB_SOURCE_REFS.tilbury,
+    ...faAllocationStatus('Isthmian League North', 4, CLUB_SOURCE_REFS.tilbury),
   }),
   statusOnlyRule({
     clubKey: 'tiverton town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.tivertonTown,
+    ...faAllocationStatus(
+      'Southern League South',
+      4,
+      CLUB_SOURCE_REFS.tivertonTown,
+      ' Relegated into this division.'
+    ),
   }),
   statusOnlyRule({
     clubKey: 'tooting and mitcham united',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club as active below current tracked coverage after its Isthmian League history.',
-    sourceRefs: CLUB_SOURCE_REFS.tootingAndMitchamUnited,
+    ...faAllocationStatus(
+      'Combined Counties Football League Premier Division South',
+      5,
+      CLUB_SOURCE_REFS.tootingAndMitchamUnited
+    ),
   }),
   statusOnlyRule({
     clubKey: 'tonbridge angels',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.tonbridgeAngels,
+    ...faAllocationStatus('National League South', 2, CLUB_SOURCE_REFS.tonbridgeAngels),
   }),
   Object.freeze({
     clubKey: 'rugby town',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Formerly VS Rugby and Rugby United, the club is currently active below tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.rugbyTown,
+      ...faAllocationStatus(
+        'United Counties Football League Premier Division South',
+        5,
+        CLUB_SOURCE_REFS.rugbyTown
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -5206,11 +5136,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'walton and hersham',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club as promoted from Southern League Premier Division South toward National League South status.',
-    sourceRefs: CLUB_SOURCE_REFS.waltonAndHersham,
+    ...faAllocationStatus(
+      'National League South',
+      2,
+      CLUB_SOURCE_REFS.waltonAndHersham,
+      ' Promoted into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'waterlooville',
@@ -5258,27 +5189,26 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'whitby town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.whitbyTown,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.whitbyTown),
   }),
   statusOnlyRule({
     clubKey: 'whitley bay',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in Northern League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.whitleyBay,
+    ...faAllocationStatus('Northern Football League Division One', 5, CLUB_SOURCE_REFS.whitleyBay),
   }),
   statusOnlyRule({
     clubKey: 'willenhall town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
+    current: 'historical',
+    reason: 'resigned',
     reasonLabel:
-      'Wikipedia lists the club as last playing in the West Midlands (Regional) League, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.willenhallTown,
+      'Left the West Midlands (Regional) League after 2021–22. Competitive return unverified.',
+    sourceRefs: Object.freeze([
+      sourceRef('club-status-evidence', 'https://fchd.info/WILLENHT.HTM'),
+      sourceRef(
+        'club-status-evidence',
+        'https://www.localgymsandfitness.com/XX/Unknown/1429930713956069/WTFC-Official'
+      ),
+      ...CLUB_SOURCE_REFS.willenhallTown,
+    ]),
   }),
   Object.freeze({
     clubKey: 'windsor and eton',
@@ -5313,11 +5243,11 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'winsford united',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club as active below current tracked coverage after its historical Northern Premier League spell.',
-    sourceRefs: CLUB_SOURCE_REFS.winsfordUnited,
+    ...faAllocationStatus(
+      'Midland Football League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.winsfordUnited
+    ),
   }),
   Object.freeze({
     clubKey: 'witney town',
@@ -5366,17 +5296,24 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
     current: 'active',
     reason: 'not-in-tracked-leagues',
     reasonLabel:
-      'Wikipedia lists the club as active below current tracked coverage after relegation from the Eastern Counties League Premier Division.',
-    sourceRefs: CLUB_SOURCE_REFS.wivenhoeTown,
+      'The club published its 2026–27 Eastern Counties First Division North fixtures after the May allocation.',
+    sourceRefs: Object.freeze([
+      sourceRef(
+        'club-status-evidence',
+        'https://www.wivenhoetownfc.com/news/202627-fixtures-released-2988931.html'
+      ),
+      ...CLUB_SOURCE_REFS.wivenhoeTown,
+    ]),
   }),
   Object.freeze({
     clubKey: 'wokingham town',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Merged with Emmbrook Sports in 2004 as Wokingham & Emmbrook, returned to the Wokingham Town name in 2024, and remains below tracked coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.wokinghamTown,
+      ...faAllocationStatus(
+        'Combined Counties Football League Premier Division North',
+        5,
+        CLUB_SOURCE_REFS.wokinghamTown,
+        ' The merged club resumed this name in 2024.'
+      ),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -5461,20 +5398,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'poole town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.pooleTown,
+    ...faAllocationStatus('Southern League Premier South', 3, CLUB_SOURCE_REFS.pooleTown),
   }),
   Object.freeze({
     clubKey: 'redbridge',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Wikipedia lists the club below current tracked coverage after the Ford United name change to Redbridge in 2004.',
-      sourceRefs: CLUB_SOURCE_REFS.redbridge,
+      ...faAllocationStatus('Isthmian League North', 4, CLUB_SOURCE_REFS.redbridge),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -5487,20 +5416,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'redditch united',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.redditchUnited,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.redditchUnited),
   }),
   Object.freeze({
     clubKey: 'radcliffe',
     status: Object.freeze({
-      current: 'active',
-      reason: 'possibly-missing-from-current-data',
-      reasonLabel:
-        'Wikipedia lists the club in National League North, a level 6 league inside tracked but sparse coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.radcliffe,
+      ...faAllocationStatus('National League North', 2, CLUB_SOURCE_REFS.radcliffe),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -5550,11 +5471,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'stafford rangers',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.staffordRangers,
+    ...faAllocationStatus('Northern Premier League West', 4, CLUB_SOURCE_REFS.staffordRangers),
   }),
   Object.freeze({
     clubKey: 'staines town',
@@ -5625,56 +5542,53 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
     current: 'active',
     reason: 'not-in-tracked-leagues',
     reasonLabel:
-      'Wikipedia lists the reformed club at Step 7 of the National League System, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.trowbridgeTown,
+      'The club reformed in 1998. The reformed side is in the 2026–27 Wiltshire Senior League Premier Division.',
+    sourceRefs: Object.freeze([
+      sourceRef('club-status-evidence', 'https://www.wiltshireseniorleague.co.uk/Clubs'),
+      sourceRef('club-status-evidence', 'https://trowbridgetownfootballclub.co.uk/'),
+      ...CLUB_SOURCE_REFS.trowbridgeTown,
+    ]),
   }),
   statusOnlyRule({
     clubKey: 'whitehawk',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.whitehawk,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.whitehawk),
   }),
   statusOnlyRule({
     clubKey: 'witton albion',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.wittonAlbion,
+    ...faAllocationStatus('Northern Premier League West', 4, CLUB_SOURCE_REFS.wittonAlbion),
   }),
   statusOnlyRule({
     clubKey: 'gainsborough trinity',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.gainsboroughTrinity,
+    ...faAllocationStatus(
+      'Northern Premier League Premier',
+      3,
+      CLUB_SOURCE_REFS.gainsboroughTrinity
+    ),
   }),
   statusOnlyRule({
     clubKey: 'durham city',
     current: 'active',
     reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Wearside League Division One, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.durhamCity,
+    reasonLabel: '2026–27 Wearside League First Division.',
+    sourceRefs: Object.freeze([
+      sourceRef(
+        'club-status-evidence',
+        'https://www.wearside-football-league.org.uk/core/clubs.aspx?clubID=10361'
+      ),
+      ...CLUB_SOURCE_REFS.durhamCity,
+    ]),
   }),
   statusOnlyRule({
     clubKey: 'ashington',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.ashington,
+    ...faAllocationStatus('Northern Premier League East', 4, CLUB_SOURCE_REFS.ashington),
   }),
   statusOnlyRule({
     clubKey: 'nelson',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the North West Counties League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.nelson,
+    ...faAllocationStatus(
+      'North West Counties League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.nelson
+    ),
   }),
   Object.freeze({
     clubKey: 'new brighton',
@@ -5716,11 +5630,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'workington',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.workington,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.workington),
   }),
   statusOnlyRule({
     clubKey: 'halifax town',
@@ -5740,171 +5650,113 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'nuneaton town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
+    current: 'renamed',
+    reason: 'renamed',
     reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One Midlands, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.nuneatonTown,
+      'The Town side in the 2010–18 rows took the Borough name in 2018. Supporters created a new Town in 2024 after Borough withdrew.',
+    sourceRefs: Object.freeze([
+      sourceRef('club-status-evidence', 'https://www.fchd.info/NUNEATOT.HTM'),
+      sourceRef('club-status-evidence', 'https://www.nuneatontownfc.co.uk/about'),
+      ...CLUB_SOURCE_REFS.nuneatonTown,
+    ]),
   }),
   statusOnlyRule({
     clubKey: 'billericay town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.billericayTown,
+    ...faAllocationStatus(
+      'National League South',
+      2,
+      CLUB_SOURCE_REFS.billericayTown,
+      ' Promoted into this division.'
+    ),
   }),
   statusOnlyRule({
     clubKey: 'guiseley',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.guiseley,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.guiseley),
   }),
   statusOnlyRule({
     clubKey: 'concord rangers',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.concordRangers,
+    ...faAllocationStatus('Isthmian League North', 4, CLUB_SOURCE_REFS.concordRangers),
   }),
   statusOnlyRule({
     clubKey: 'dulwich hamlet',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.dulwichHamlet,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.dulwichHamlet),
   }),
   statusOnlyRule({
     clubKey: 'hungerford town',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Division One South, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.hungerfordTown,
+    ...faAllocationStatus(
+      'Southern League South',
+      4,
+      CLUB_SOURCE_REFS.hungerfordTown,
+      ' Relegated into this division.'
+    ),
   }),
   statusOnlyRule({
     clubKey: 'kettering town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.ketteringTown,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.ketteringTown),
   }),
   statusOnlyRule({
     clubKey: 'banbury united',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.banburyUnited,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.banburyUnited),
   }),
   statusOnlyRule({
     clubKey: 'bishops stortford',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.bishopsStortford,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.bishopsStortford),
   }),
   statusOnlyRule({
     clubKey: 'blyth spartans',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.blythSpartans,
+    ...faAllocationStatus('Northern Premier League East', 4, CLUB_SOURCE_REFS.blythSpartans),
   }),
   statusOnlyRule({
     clubKey: 'dartford',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.dartford,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.dartford),
   }),
   statusOnlyRule({
     clubKey: 'gloucester city',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.gloucesterCity,
+    ...faAllocationStatus('Southern League Premier South', 3, CLUB_SOURCE_REFS.gloucesterCity),
   }),
   statusOnlyRule({
     clubKey: 'havant and waterlooville',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.havantAndWaterlooville,
+    ...faAllocationStatus(
+      'Southern League Premier South',
+      3,
+      CLUB_SOURCE_REFS.havantAndWaterlooville
+    ),
   }),
   statusOnlyRule({
     clubKey: 'taunton town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.tauntonTown,
+    ...faAllocationStatus('Southern League Premier South', 3, CLUB_SOURCE_REFS.tauntonTown),
   }),
   statusOnlyRule({
     clubKey: 'aveley',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.aveley,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.aveley),
   }),
   statusOnlyRule({
     clubKey: 'needham market',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.needhamMarket,
+    ...faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.needhamMarket),
   }),
   statusOnlyRule({
     clubKey: 'st albans city',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.stAlbansCity,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.stAlbansCity),
   }),
   statusOnlyRule({
     clubKey: 'warrington town',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.warringtonTown,
+    ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.warringtonTown),
   }),
   statusOnlyRule({
     clubKey: 'welling united',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.wellingUnited,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.wellingUnited),
   }),
   statusOnlyRule({
     clubKey: 'glossop',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists Glossop North End in the North West Counties League Premier Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.glossop,
+    ...faAllocationStatus(
+      'North West Counties League Premier Division',
+      5,
+      CLUB_SOURCE_REFS.glossop
+    ),
   }),
   statusOnlyRule({
     clubKey: 'stalybridge celtic',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.stalybridgeCeltic,
+    ...faAllocationStatus('Northern Premier League West', 4, CLUB_SOURCE_REFS.stalybridgeCeltic),
   }),
   statusOnlyRule({
     clubKey: 'darlington 1883',
@@ -5916,36 +5768,34 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'cheshunt',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.cheshunt,
+    ...faAllocationStatus('Isthmian League Premier', 3, CLUB_SOURCE_REFS.cheshunt),
   }),
   statusOnlyRule({
     clubKey: 'rushall olympic',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.rushallOlympic,
+    ...faAllocationStatus(
+      'Southern League Premier Central',
+      3,
+      CLUB_SOURCE_REFS.rushallOlympic,
+      ' Moved laterally into this division.'
+    ),
   }),
   statusOnlyRule({
     clubKey: 'weymouth',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Division One South, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.weymouth,
+    ...faAllocationStatus(
+      'Southern League South',
+      4,
+      CLUB_SOURCE_REFS.weymouth,
+      ' Relegated into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'northwich victoria',
     status: Object.freeze({
-      current: 'active',
-      reason: 'not-in-tracked-leagues',
-      reasonLabel:
-        'Active below current tracked league coverage after leaving the Football League.',
-      sourceRefs: CLUB_SOURCE_REFS.northwichVictoria,
+      ...faAllocationStatus(
+        'Midland Football League Premier Division',
+        5,
+        CLUB_SOURCE_REFS.northwichVictoria
+      ),
     }),
   }),
   Object.freeze({
@@ -6042,11 +5892,12 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'canvey island',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.canveyIsland,
+    ...faAllocationStatus(
+      'Isthmian League North',
+      4,
+      CLUB_SOURCE_REFS.canveyIsland,
+      ' Relegated into this division.'
+    ),
   }),
   Object.freeze({
     clubKey: 'farnborough town',
@@ -6153,11 +6004,7 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   Object.freeze({
     clubKey: 'hyde united',
     status: Object.freeze({
-      current: 'active',
-      reason: 'possibly-missing-from-current-data',
-      reasonLabel:
-        'Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.',
-      sourceRefs: CLUB_SOURCE_REFS.hyde,
+      ...faAllocationStatus('Northern Premier League Premier', 3, CLUB_SOURCE_REFS.hyde),
     }),
     lifecycleEvents: Object.freeze([
       lifecycleEvent({
@@ -6332,19 +6179,23 @@ export const CLUB_LIFECYCLE_RULES = Object.freeze([
   }),
   statusOnlyRule({
     clubKey: 'vauxhall motors',
-    current: 'active',
-    reason: 'not-in-tracked-leagues',
-    reasonLabel:
-      'Wikipedia lists the club in the Northern Premier League Division One West after resigning from the Football Conference.',
-    sourceRefs: CLUB_SOURCE_REFS.vauxhallMotors,
+    ...faAllocationStatus('Northern Premier League West', 4, CLUB_SOURCE_REFS.vauxhallMotors),
   }),
-  statusOnlyRule({
+  Object.freeze({
     clubKey: 'worcester city',
-    current: 'active',
-    reason: 'possibly-missing-from-current-data',
-    reasonLabel:
-      'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
-    sourceRefs: CLUB_SOURCE_REFS.worcesterCity,
+    status: Object.freeze(
+      faAllocationStatus('Southern League Premier Central', 3, CLUB_SOURCE_REFS.worcesterCity)
+    ),
+    lifecycleEvents: Object.freeze([
+      lifecycleEvent({
+        type: 'resigned',
+        season: 2016,
+        label: 'Withdrew from Conference North at the end of 2016–17 and dropped to Step 5.',
+        sourceRefs: Object.freeze([
+          sourceRef('club-history', 'https://worcestercityfc.org/club-history/'),
+        ]),
+      }),
+    ]),
   }),
 ]);
 

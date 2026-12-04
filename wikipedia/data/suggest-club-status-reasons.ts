@@ -24,7 +24,7 @@ interface SuggestionOptions {
 const CLUB_SUFFIX_PATTERN =
   /\b(?:a\.?f\.?c\.?|f\.?c\.?|football club|association football club|club)\b/gi;
 const STOP_WORDS = new Set(['afc', 'fc', 'football', 'club', 'association', 'the', 'and']);
-export const TRACKED_LEAGUE_LEVEL_LIMIT = 7;
+export const TRACKED_LEAGUE_LEVEL_LIMIT = 6;
 export const HIGH_CONFIDENCE_LEAGUE_LEVEL_LIMIT = 4;
 
 export const ENGLISH_FOOTBALL_LEAGUE_LEVELS = Object.freeze([
@@ -563,14 +563,17 @@ function classifyActiveBelowTrackedCoverage(evidence: Evidence) {
   const trackingCoverage = assessTrackingCoverageForLeagueLevel(currentLeagueLevel);
   const isWithinTrackedLevels =
     currentLeagueLevel != null && currentLeagueLevel <= TRACKED_LEAGUE_LEVEL_LIMIT;
-  const suggestedReason = isWithinTrackedLevels
-    ? 'possibly-missing-from-current-data'
-    : 'not-in-tracked-leagues';
+  const suggestedReason =
+    currentLeagueLevel == null
+      ? 'unknown'
+      : isWithinTrackedLevels
+        ? 'possibly-missing-from-current-data'
+        : 'not-in-tracked-leagues';
   const suggestedReasonLabel = isWithinTrackedLevels
     ? `Wikipedia indicates the club is active in level ${currentLeagueLevel}, which is inside current tracked coverage.`
     : currentLeagueLevel != null
       ? `Wikipedia indicates the club is active at level ${currentLeagueLevel}, below current tracked coverage.`
-      : 'Wikipedia indicates the club is active outside currently tracked coverage.';
+      : 'Wikipedia indicates the club is active, but its league level is unverified.';
 
   return {
     basis: 'wikipedia-page-text',

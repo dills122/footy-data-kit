@@ -2,12 +2,12 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "club-assets",
-    "generatedAt": "2026-12-04T03:49:54.045Z",
-    "gitSha": "ed9d9dc",
+    "generatedAt": "2026-12-04T04:12:31.259Z",
+    "gitSha": "f2f412a",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-56/data-output/all-seasons.json",
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-56/data/club-name-history-evidence.json",
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-56/data/club-metadata.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-57/data-output/all-seasons.json",
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-57/data/club-name-history-evidence.json",
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-57/data/club-metadata.json"
     ],
     "buildOptions": {
       "input": "./data/club-metadata.json",
@@ -4612,8 +4612,12 @@
         "trackedToSeason": 1928,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Ashington_A.F.C.",
@@ -4642,6 +4646,10 @@
           "Ashington"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Ashington_A.F.C.",
@@ -4755,9 +4763,13 @@
         "trackedFromSeason": 2002,
         "trackedToSeason": 2018,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Ashton_United_F.C.",
@@ -4834,6 +4846,10 @@
           "Ashton United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Ashton_United_F.C.",
@@ -5678,9 +5694,13 @@
         "trackedFromSeason": 2023,
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Aveley_F.C.",
@@ -5709,6 +5729,10 @@
           "Aveley"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Aveley_F.C.",
@@ -5805,8 +5829,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Division One Central, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Aylesbury_United_F.C.",
@@ -5852,6 +5880,10 @@
           "Aylesbury United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Aylesbury_United_F.C.",
@@ -6181,8 +6213,12 @@
         "trackedToSeason": 2001,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bamber_Bridge_F.C.",
@@ -6211,6 +6247,10 @@
           "Bamber Bridge"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bamber_Bridge_F.C.",
@@ -6321,9 +6361,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Banbury_United_F.C.",
@@ -6371,6 +6415,10 @@
           "Banbury United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Banbury_United_F.C.",
@@ -8156,8 +8204,12 @@
         "trackedToSeason": 1981,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Cymru Premier, outside current tracked English coverage.",
+        "reasonLabel": "Allocated to the Welsh Cymru Premier on 1 June 2026 for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Barry_Town_United_F.C.",
@@ -8186,6 +8238,10 @@
           "Barry Town"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Barry_Town_United_F.C.",
@@ -8285,8 +8341,12 @@
         "trackedToSeason": 1993,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Wessex League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Wessex Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bashley_F.C.",
@@ -8315,6 +8375,10 @@
           "Bashley"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bashley_F.C.",
@@ -8416,9 +8480,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2015,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Basingstoke_Town_F.C.",
@@ -8471,6 +8539,10 @@
           "Basingstoke Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Basingstoke_Town_F.C.",
@@ -9333,9 +9405,13 @@
         "trackedFromSeason": 1981,
         "trackedToSeason": 2021,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League South, Step 2 (level 6), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Billericay_Town_F.C.",
@@ -9417,6 +9493,10 @@
           "Billericay Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Billericay_Town_F.C.",
@@ -10336,8 +10416,12 @@
         "trackedToSeason": 2001,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in Northern League Division One, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Football League Division One, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bishop_Auckland_F.C.",
@@ -10366,6 +10450,10 @@
           "Bishop Auckland"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bishop_Auckland_F.C.",
@@ -10492,9 +10580,13 @@
         "trackedFromSeason": 1981,
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bishop's_Stortford_F.C.",
@@ -10576,6 +10668,10 @@
           "Bishop's Stortford"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bishop's_Stortford_F.C.",
@@ -11927,8 +12023,12 @@
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Blyth_Spartans_A.F.C.",
@@ -12002,6 +12102,10 @@
           "Blyth Spartans"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Blyth_Spartans_A.F.C.",
@@ -12180,8 +12284,12 @@
         "trackedToSeason": 2017,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bognor_Regis_Town_F.C.",
@@ -12274,6 +12382,10 @@
           "Bognor Regis Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bognor_Regis_Town_F.C.",
@@ -15780,8 +15892,12 @@
         "trackedToSeason": 1993,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bridlington_Town_A.F.C.",
@@ -15810,6 +15926,10 @@
           "Bridlington Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Bridlington_Town_A.F.C.",
@@ -18446,8 +18566,12 @@
         "trackedToSeason": 2008,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the North West Counties League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: North West Counties League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Burscough_F.C.",
@@ -18484,6 +18608,10 @@
           "Burscough"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Burscough_F.C.",
@@ -20201,8 +20329,12 @@
         "trackedToSeason": 1989,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Cymru Premier, outside current tracked English coverage.",
+        "reasonLabel": "Allocated to the Welsh Cymru Premier on 1 June 2026 for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Caernarfon_Town_F.C.",
@@ -20231,6 +20363,10 @@
           "Caernarfon Town"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Caernarfon_Town_F.C.",
@@ -20336,8 +20472,12 @@
         "trackedToSeason": 2007,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Cambridge_City_F.C.",
@@ -20374,6 +20514,10 @@
           "Cambridge City"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Cambridge_City_F.C.",
@@ -21010,8 +21154,12 @@
         "trackedToSeason": 2005,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27. Relegated into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Canvey_Island_F.C.",
@@ -21041,6 +21189,10 @@
           "Canvey Island"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Canvey_Island_F.C.",
@@ -22048,9 +22200,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2005,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Carshalton_Athletic_F.C.",
@@ -22087,6 +22243,10 @@
           "Carshalton Athletic"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Carshalton_Athletic_F.C.",
@@ -23762,8 +23922,12 @@
         "trackedToSeason": 1996,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division South, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Chertsey_Town_F.C.",
@@ -23792,6 +23956,10 @@
           "Chertsey Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Chertsey_Town_F.C.",
@@ -24065,9 +24233,13 @@
         "trackedFromSeason": 2022,
         "trackedToSeason": 2022,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Cheshunt_F.C.",
@@ -24096,6 +24268,10 @@
           "Cheshunt"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Cheshunt_F.C.",
@@ -25891,8 +26067,12 @@
         "trackedToSeason": 2000,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Western League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Western Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Clevedon_Town_F.C.",
@@ -25932,6 +26112,10 @@
           "Clevedon Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Clevedon_Town_F.C.",
@@ -26535,8 +26719,12 @@
         "trackedToSeason": 2014,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Cymru Premier, outside current tracked English league coverage.",
+        "reasonLabel": "Allocated to the Welsh Cymru Premier on 1 June 2026 for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Colwyn_Bay_F.C.",
@@ -26573,6 +26761,10 @@
           "Colwyn Bay"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Colwyn_Bay_F.C.",
@@ -26720,8 +26912,12 @@
         "trackedToSeason": 2022,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Concord_Rangers_F.C.",
@@ -26750,6 +26946,10 @@
           "Concord Rangers"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Concord_Rangers_F.C.",
@@ -26870,8 +27070,12 @@
         "trackedToSeason": 2015,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One Midlands, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Midlands, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Corby_Town_F.C.",
@@ -26953,6 +27157,10 @@
           "Corby Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Corby_Town_F.C.",
@@ -28390,8 +28598,12 @@
         "trackedToSeason": 2001,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Southern Counties East League Division One, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern Counties East Football League Division One, Step 6 (level 10), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Croydon_F.C.",
@@ -28439,6 +28651,10 @@
           "Croydon"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Croydon_F.C.",
@@ -30299,9 +30515,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Dartford_F.C.",
@@ -30340,6 +30560,10 @@
           "Dartford"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Dartford_F.C.",
@@ -31839,8 +32063,12 @@
         "trackedToSeason": 2013,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia records relegation to Southern League Division One South after 2025-26, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League South, Step 4 (level 8), for 2026–27. Relegated into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Dorchester_Town_F.C.",
@@ -31885,6 +32113,10 @@
           "Dorchester Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Dorchester_Town_F.C.",
@@ -32806,8 +33038,12 @@
         "trackedToSeason": 2012,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia records Droylsden returning to the pyramid and reaching the North West Counties League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: North West Counties League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Droylsden_F.C.",
@@ -32884,6 +33120,10 @@
           "Droylsden"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Droylsden_F.C.",
@@ -33203,9 +33443,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2022,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Dulwich_Hamlet_F.C.",
@@ -33250,6 +33494,10 @@
           "Dulwich Hamlet"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Dulwich_Hamlet_F.C.",
@@ -33657,8 +33905,12 @@
         "trackedToSeason": 1927,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Wearside League Division One, below current tracked coverage.",
+        "reasonLabel": "2026–27 Wearside League First Division.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.wearside-football-league.org.uk/core/clubs.aspx?clubID=10361"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Durham_City_A.F.C.",
@@ -33687,6 +33939,10 @@
           "Durham City"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.wearside-football-league.org.uk/core/clubs.aspx?clubID=10361"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Durham_City_A.F.C.",
@@ -35098,8 +35354,12 @@
         "trackedToSeason": 2002,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "The original club liquidated in 2007 and reformed as Enfield 1893, later dropping the suffix; the current club plays below tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Spartan South Midlands Football League Premier Division, Step 5 (level 9), for 2026–27. This allocation belongs to the reformed Enfield.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Enfield_F.C.",
@@ -35178,6 +35438,10 @@
           "Enfield"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Enfield_F.C.",
@@ -35494,8 +35758,12 @@
         "trackedToSeason": 1985,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Combined Counties League Premier Division South, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Combined Counties Football League Premier Division South, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Epsom_%26_Ewell_F.C.",
@@ -35535,6 +35803,10 @@
           "Epsom & Ewell"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Epsom_%26_Ewell_F.C.",
@@ -36621,8 +36893,12 @@
         "trackedToSeason": 1988,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Wessex League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Wessex Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Fareham_Town_F.C.",
@@ -36651,6 +36927,10 @@
           "Fareham Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Fareham_Town_F.C.",
@@ -37624,9 +37904,13 @@
         "trackedFromSeason": 2015,
         "trackedToSeason": 2018,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/F.C._United_of_Manchester",
@@ -37655,6 +37939,10 @@
           "FC United of Manchester"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/F.C._United_of_Manchester",
@@ -38583,9 +38871,13 @@
         "trackedFromSeason": 2000,
         "trackedToSeason": 2002,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League South, Step 2 (level 6), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Folkestone_Invicta_F.C.",
@@ -38614,6 +38906,10 @@
           "Folkestone Invicta"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Folkestone_Invicta_F.C.",
@@ -38945,8 +39241,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Counties East League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Counties East Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Frickley_Athletic_F.C.",
@@ -38976,6 +39276,10 @@
           "Frickley Athletic"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Frickley_Athletic_F.C.",
@@ -39649,9 +39953,13 @@
         "trackedFromSeason": 1896,
         "trackedToSeason": 2017,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Gainsborough_Trinity_F.C.",
@@ -39717,6 +40025,10 @@
           "Gainsborough Trinity"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Gainsborough_Trinity_F.C.",
@@ -41076,8 +41388,12 @@
         "trackedToSeason": 1914,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists Glossop North End in the North West Counties League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: North West Counties League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Glossop_North_End_A.F.C.",
@@ -41130,6 +41446,10 @@
           "Glossop North End"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "former-efl-clubs-list",
             "sourceUrl": "https://en.wikipedia.org/wiki/List_of_former_English_Football_League_clubs"
@@ -41303,9 +41623,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Gloucester_City_A.F.C.",
@@ -41350,6 +41674,10 @@
           "Gloucester City"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Gloucester_City_A.F.C.",
@@ -41748,9 +42076,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2016,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Gosport_Borough_F.C.",
@@ -41806,6 +42138,10 @@
           "Gosport Borough"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Gosport_Borough_F.C.",
@@ -41960,8 +42296,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Renamed from Grantham in 1987 and currently active below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Midlands, Step 4 (level 8), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Grantham_Town_F.C.",
@@ -42059,6 +42399,10 @@
           "Grantham Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Grantham_Town_F.C.",
@@ -42212,8 +42556,12 @@
         "trackedToSeason": 2009,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Grays_Athletic_F.C.",
@@ -42251,6 +42599,10 @@
           "Grays Athletic"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Grays_Athletic_F.C.",
@@ -43199,9 +43551,13 @@
         "trackedFromSeason": 1994,
         "trackedToSeason": 2021,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Guiseley_A.F.C.",
@@ -43239,6 +43595,10 @@
           "Guiseley"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Guiseley_A.F.C.",
@@ -43401,9 +43761,13 @@
         "trackedFromSeason": 1990,
         "trackedToSeason": 2002,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Halesowen_Town_F.C.",
@@ -43440,6 +43804,10 @@
           "Halesowen Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Halesowen_Town_F.C.",
@@ -43995,9 +44363,13 @@
         "trackedFromSeason": 1998,
         "trackedToSeason": null,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League South, Step 2 (level 6), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hampton_%26_Richmond_Borough_F.C.",
@@ -44096,6 +44468,10 @@
           "Hampton & Richmond Borough"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hampton_%26_Richmond_Borough_F.C.",
@@ -44295,8 +44671,12 @@
         "trackedToSeason": 1984,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Spartan South Midlands League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Spartan South Midlands Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Harlow_Town_F.C.",
@@ -44333,6 +44713,10 @@
           "Harlow Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Harlow_Town_F.C.",
@@ -44642,8 +45026,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Harrow_Borough_F.C.",
@@ -44683,6 +45071,10 @@
           "Harrow Borough"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Harrow_Borough_F.C.",
@@ -45348,8 +45740,12 @@
         "trackedToSeason": 2002,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "The current club changed from Hastings Town to Hastings United in 2002 and Wikipedia lists it in the Isthmian League South East Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hastings_United_F.C.",
@@ -45429,6 +45825,10 @@
           "Hastings United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hastings_United_F.C.",
@@ -45716,9 +46116,13 @@
         "trackedFromSeason": 1999,
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Havant_%26_Waterlooville_F.C.",
@@ -45785,6 +46189,10 @@
           "Havant & Waterlooville"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Havant_%26_Waterlooville_F.C.",
@@ -46229,8 +46637,12 @@
         "trackedToSeason": 2015,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hayes_%26_Yeading_United_F.C.",
@@ -46260,6 +46672,10 @@
           "Hayes & Yeading United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hayes_%26_Yeading_United_F.C.",
@@ -46413,9 +46829,13 @@
         "trackedFromSeason": 1992,
         "trackedToSeason": 2015,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia records promotion to National League North after the 2025-26 season, a level 6 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League North, Step 2 (level 6), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hednesford_Town_F.C.",
@@ -46490,6 +46910,10 @@
           "Hednesford Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hednesford_Town_F.C.",
@@ -46797,8 +47221,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hendon_F.C.",
@@ -46838,6 +47266,10 @@
           "Hendon"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hendon_F.C.",
@@ -47467,8 +47899,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Essex Senior League, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Essex Senior League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Heybridge_Swifts_F.C.",
@@ -47497,6 +47933,10 @@
           "Heybridge Swifts"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Heybridge_Swifts_F.C.",
@@ -48015,8 +48455,12 @@
         "trackedToSeason": 2013,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the United Counties League Premier Division South, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: United Counties Football League Premier Division South, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Histon_F.C.",
@@ -48046,6 +48490,10 @@
           "Histon"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Histon_F.C.",
@@ -48169,9 +48617,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hitchin_Town_F.C.",
@@ -48216,6 +48668,10 @@
           "Hitchin Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hitchin_Town_F.C.",
@@ -48384,9 +48840,13 @@
         "trackedFromSeason": 2003,
         "trackedToSeason": null,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the National League, a level 5 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League, Step 1 (level 5), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hornchurch_F.C.",
@@ -48508,6 +48968,10 @@
           "Hornchurch"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hornchurch_F.C.",
@@ -48885,8 +49349,12 @@
         "trackedToSeason": 2008,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the United Counties League, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: United Counties Football League Premier Division North, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hucknall_Town_F.C.",
@@ -48915,6 +49383,10 @@
           "Hucknall Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hucknall_Town_F.C.",
@@ -50040,8 +50512,12 @@
         "trackedToSeason": 2022,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Division One South, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League South, Step 4 (level 8), for 2026–27. Relegated into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hungerford_Town_F.C.",
@@ -50070,6 +50546,10 @@
           "Hungerford Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hungerford_Town_F.C.",
@@ -50180,9 +50660,13 @@
         "trackedFromSeason": 1982,
         "trackedToSeason": 2014,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hyde_United_F.C.",
@@ -50263,6 +50747,10 @@
           "Hyde United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Hyde_United_F.C.",
@@ -51131,8 +51619,12 @@
         "trackedToSeason": 1982,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Founded as Netherfield, renamed Kendal Town in 2000, and currently active below tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Football League Division One, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Kendal_Town_F.C.",
@@ -51203,6 +51695,10 @@
           "Netherfield"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Kendal_Town_F.C.",
@@ -51304,9 +51800,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2022,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Kettering_Town_F.C.",
@@ -51373,6 +51873,10 @@
           "Kettering Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Kettering_Town_F.C.",
@@ -52253,8 +52757,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League South Central Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Kingstonian_F.C.",
@@ -52284,6 +52792,10 @@
           "Kingstonian"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Kingstonian_F.C.",
@@ -52606,9 +53118,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2006,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Lancaster_City_F.C.",
@@ -52656,6 +53172,10 @@
           "Lancaster City"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Lancaster_City_F.C.",
@@ -52799,9 +53319,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": null,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27. Relegated into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leamington_F.C.",
@@ -52965,6 +53489,10 @@
           "Leamington"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leamington_F.C.",
@@ -53152,9 +53680,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 1982,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leatherhead_F.C.",
@@ -53183,6 +53715,10 @@
           "Leatherhead"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leatherhead_F.C.",
@@ -53933,9 +54469,13 @@
         "trackedFromSeason": 1990,
         "trackedToSeason": 2000,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leek_Town_F.C.",
@@ -53965,6 +54505,10 @@
           "Leek Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leek_Town_F.C.",
@@ -54891,8 +55435,12 @@
         "trackedToSeason": 2007,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia records Leigh Genesis in the South Lancashire Counties Football League after the senior side folded and was later reintroduced, below current tracked coverage.",
+        "reasonLabel": "The club lists a Sunday first team (checked 3 December 2026). Its precise current division is unverified.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.leighgenesis.co.uk/teams"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leigh_Genesis_F.C.",
@@ -54985,6 +55533,10 @@
           "Leigh RMI"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.leighgenesis.co.uk/teams"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Leigh_Genesis_F.C.",
@@ -55173,9 +55725,13 @@
         "trackedFromSeason": 2004,
         "trackedToSeason": 2010,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Lewes_F.C.",
@@ -55205,6 +55761,10 @@
           "Lewes"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Lewes_F.C.",
@@ -57484,8 +58044,12 @@
         "trackedToSeason": 2015,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League North Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Lowestoft_Town_F.C.",
@@ -57514,6 +58078,10 @@
           "Lowestoft Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Lowestoft_Town_F.C.",
@@ -60736,8 +61304,12 @@
         "trackedToSeason": 2016,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League South East Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Margate_F.C.",
@@ -60854,6 +61426,10 @@
           "Thanet United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Margate_F.C.",
@@ -61254,8 +61830,12 @@
         "trackedToSeason": 1994,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Division One Central, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Central, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Marlow_F.C.",
@@ -61284,6 +61864,10 @@
           "Marlow"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Marlow_F.C.",
@@ -61395,8 +61979,12 @@
         "trackedToSeason": 1995,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One East, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Matlock_Town_F.C.",
@@ -61425,6 +62013,10 @@
           "Matlock Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Matlock_Town_F.C.",
@@ -63657,8 +64249,12 @@
         "trackedToSeason": 1981,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in Somerset County League Division One, below current tracked coverage.",
+        "reasonLabel": "2026–27 Somerset County League Division One.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://fulltime.thefa.com/index.html?league=3894227&selectedCompetition=0&selectedDivision=574039866&selectedFixtureGroupKey=1_949403374&selectedSeason=244246197"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Minehead_A.F.C.",
@@ -63687,6 +64283,10 @@
           "Minehead"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://fulltime.thefa.com/index.html?league=3894227&selectedCompetition=0&selectedDivision=574039866&selectedFixtureGroupKey=1_949403374&selectedSeason=244246197"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Minehead_A.F.C.",
@@ -63786,8 +64386,12 @@
         "trackedToSeason": 1995,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in Combined Counties League Division One, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Combined Counties Football League Division One, Step 6 (level 10), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Molesey_F.C.",
@@ -63816,6 +64420,10 @@
           "Molesey"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Molesey_F.C.",
@@ -64398,8 +65006,12 @@
         "trackedToSeason": 1992,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League West, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Mossley_A.F.C.",
@@ -64428,6 +65040,10 @@
           "Mossley"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Mossley_A.F.C.",
@@ -64559,9 +65175,13 @@
         "trackedFromSeason": 2024,
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Needham_Market_F.C.",
@@ -64590,6 +65210,10 @@
           "Needham Market"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Needham_Market_F.C.",
@@ -64683,8 +65307,12 @@
         "trackedToSeason": 1930,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the North West Counties League Premier Division, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: North West Counties League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Nelson_F.C.",
@@ -64714,6 +65342,10 @@
           "Nelson"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Nelson_F.C.",
@@ -66511,8 +67143,12 @@
         "trackedToSeason": 2001,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists Newport (Isle of Wight) in Wessex League Division One, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Wessex Football League Division One, Step 6 (level 10), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Newport_(IOW)_F.C.",
@@ -66541,6 +67177,10 @@
           "Newport (Isle of Wight)"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Newport_(IOW)_F.C.",
@@ -67242,8 +67882,12 @@
         "trackedToSeason": 2009,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Active below current tracked league coverage after leaving the Football League.",
+        "reasonLabel": "FA allocation of 14 May 2026: Midland Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Northwich_Victoria_F.C.",
@@ -67310,6 +67954,10 @@
           "Northwich Victoria"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Northwich_Victoria_F.C.",
@@ -67525,8 +68173,12 @@
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in Combined Counties League Premier Division North, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Combined Counties Football League Premier Division North, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Northwood_F.C.",
@@ -67555,6 +68207,10 @@
           "Northwood"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Northwood_F.C.",
@@ -69554,13 +70210,21 @@
       "clubId": "nuneaton-town",
       "canonicalName": "Nuneaton Town",
       "status": {
-        "current": "active",
+        "current": "renamed",
         "trackedFromSeason": 2010,
         "trackedToSeason": 2017,
         "hasUnexplainedGaps": false,
-        "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One Midlands, below current tracked coverage.",
+        "reason": "renamed",
+        "reasonLabel": "The Town side in the 2010–18 rows took the Borough name in 2018. Supporters created a new Town in 2024 after Borough withdrew.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.fchd.info/NUNEATOT.HTM"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.nuneatontownfc.co.uk/about"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Nuneaton_Town_F.C.",
@@ -69590,6 +70254,14 @@
           "Nuneaton Town"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.fchd.info/NUNEATOT.HTM"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.nuneatontownfc.co.uk/about"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Nuneaton_Town_F.C.",
@@ -71839,9 +72511,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2017,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Poole_Town_F.C.",
@@ -71886,6 +72562,10 @@
           "Poole Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Poole_Town_F.C.",
@@ -74073,9 +74753,13 @@
         "trackedFromSeason": 1997,
         "trackedToSeason": null,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in National League North, a level 6 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League North, Step 2 (level 6), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Radcliffe_F.C.",
@@ -74157,6 +74841,10 @@
           "Radcliffe Borough"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Radcliffe_F.C.",
@@ -74745,8 +75433,12 @@
         "trackedToSeason": 2004,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club below current tracked coverage after the Ford United name change to Redbridge in 2004.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Redbridge_F.C.",
@@ -74800,6 +75492,10 @@
           "Redbridge"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Redbridge_F.C.",
@@ -75215,9 +75911,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2010,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Redditch_United_F.C.",
@@ -75263,6 +75963,10 @@
           "Redditch United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Redditch_United_F.C.",
@@ -77149,8 +77853,12 @@
         "trackedToSeason": 1995,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Formerly VS Rugby and Rugby United, the club is currently active below tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: United Counties Football League Premier Division South, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Rugby_Town_F.C.",
@@ -77229,6 +77937,10 @@
           "VS Rugby"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Rugby_Town_F.C.",
@@ -77652,9 +78364,13 @@
         "trackedFromSeason": 2023,
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27. Moved laterally into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Rushall_Olympic_F.C.",
@@ -77683,6 +78399,10 @@
           "Rushall Olympic"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Rushall_Olympic_F.C.",
@@ -80714,8 +81434,12 @@
         "trackedToSeason": 1991,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Formerly Shepshed Charterhouse, restructured as Shepshed Dynamo in 1994, and currently active below tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Midlands, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shepshed_Dynamo_F.C.",
@@ -80781,6 +81505,10 @@
           "Shepshed Charterhouse"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shepshed_Dynamo_F.C.",
@@ -81249,8 +81977,12 @@
         "trackedToSeason": 1997,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Division One South-East, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League South East, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Sittingbourne_F.C.",
@@ -81287,6 +82019,10 @@
           "Sittingbourne"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Sittingbourne_F.C.",
@@ -84064,9 +84800,13 @@
         "trackedFromSeason": 1986,
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/St_Albans_City_F.C.",
@@ -84133,6 +84873,10 @@
           "St Albans City"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/St_Albans_City_F.C.",
@@ -84527,8 +85271,12 @@
         "trackedToSeason": 2010,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League West, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Rangers_F.C.",
@@ -84567,6 +85315,10 @@
           "Stafford Rangers"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Rangers_F.C.",
@@ -85009,8 +85761,12 @@
         "trackedToSeason": 2016,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League West, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Stalybridge_Celtic_F.C.",
@@ -85077,6 +85833,10 @@
           "Stalybridge Celtic"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Stalybridge_Celtic_F.C.",
@@ -86726,9 +87486,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 1983,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Stourbridge_F.C.",
@@ -86757,6 +87521,10 @@
           "Stourbridge"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Stourbridge_F.C.",
@@ -87693,8 +88461,12 @@
         "trackedToSeason": 1983,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club below current tracked coverage after relegation from the Southern League Premier Division.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Midlands, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Sutton_Coldfield_Town_F.C.",
@@ -87734,6 +88506,10 @@
           "Sutton Coldfield Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Sutton_Coldfield_Town_F.C.",
@@ -89407,9 +90183,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2023,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier South, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Taunton_Town_F.C.",
@@ -89457,6 +90237,10 @@
           "Taunton Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Taunton_Town_F.C.",
@@ -90395,8 +91179,12 @@
         "trackedToSeason": 1979,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club as active below current tracked coverage after its historical Southern League spell.",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League North, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tilbury_F.C.",
@@ -90425,6 +91213,10 @@
           "Tilbury"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tilbury_F.C.",
@@ -90517,9 +91309,13 @@
         "trackedFromSeason": 2001,
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in Southern League Premier Division South, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League South, Step 4 (level 8), for 2026–27. Relegated into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tiverton_Town_F.C.",
@@ -90548,6 +91344,10 @@
           "Tiverton Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tiverton_Town_F.C.",
@@ -90646,9 +91446,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": null,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in National League South, a level 6 league inside tracked but sparse coverage.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League South, Step 2 (level 6), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tonbridge_Angels_F.C.",
@@ -90734,6 +91538,10 @@
           "Tonbridge Angels"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tonbridge_Angels_F.C.",
@@ -90901,8 +91709,12 @@
         "trackedToSeason": 1988,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club as active below current tracked coverage after its Isthmian League history.",
+        "reasonLabel": "FA allocation of 14 May 2026: Combined Counties Football League Premier Division South, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tooting_%26_Mitcham_United_F.C.",
@@ -90931,6 +91743,10 @@
           "Tooting & Mitcham United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Tooting_%26_Mitcham_United_F.C.",
@@ -92465,8 +93281,16 @@
         "trackedToSeason": 1994,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the reformed club at Step 7 of the National League System, below current tracked coverage.",
+        "reasonLabel": "The club reformed in 1998. The reformed side is in the 2026–27 Wiltshire Senior League Premier Division.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://trowbridgetownfootballclub.co.uk/"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.wiltshireseniorleague.co.uk/Clubs"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Trowbridge_Town_F.C.",
@@ -92504,6 +93328,14 @@
           "Trowbridge Town"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://trowbridgetownfootballclub.co.uk/"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.wiltshireseniorleague.co.uk/Clubs"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Trowbridge_Town_F.C.",
@@ -92884,8 +93716,12 @@
         "trackedToSeason": 2013,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One West after resigning from the Football Conference.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League West, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vauxhall_Motors_F.C.",
@@ -92914,6 +93750,10 @@
           "Vauxhall Motors"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Vauxhall_Motors_F.C.",
@@ -93820,9 +94660,13 @@
         "trackedFromSeason": 1994,
         "trackedToSeason": 1999,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club as promoted from Southern League Premier Division South toward National League South status.",
+        "reason": "in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: National League South, Step 2 (level 6), for 2026–27. Promoted into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Walton_%26_Hersham_F.C.",
@@ -93859,6 +94703,10 @@
           "Walton & Hersham"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Walton_%26_Hersham_F.C.",
@@ -93975,9 +94823,13 @@
         "trackedFromSeason": 2023,
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Warrington_Town_F.C.",
@@ -94017,6 +94869,10 @@
           "Warrington Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Warrington_Town_F.C.",
@@ -94986,9 +95842,13 @@
         "trackedFromSeason": 1981,
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Welling_United_F.C.",
@@ -95018,6 +95878,10 @@
           "Welling United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Welling_United_F.C.",
@@ -96605,8 +97469,12 @@
         "trackedToSeason": 2024,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Division One South, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League South, Step 4 (level 8), for 2026–27. Relegated into this division.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Weymouth_F.C.",
@@ -96691,6 +97559,10 @@
           "Weymouth"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Weymouth_F.C.",
@@ -96912,9 +97784,13 @@
         "trackedFromSeason": 1998,
         "trackedToSeason": 2003,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Whitby_Town_F.C.",
@@ -96954,6 +97830,10 @@
           "Whitby Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Whitby_Town_F.C.",
@@ -97059,9 +97939,13 @@
         "trackedFromSeason": 2013,
         "trackedToSeason": 2017,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Whitehawk_F.C.",
@@ -97101,6 +97985,10 @@
           "Whitehawk"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Whitehawk_F.C.",
@@ -97206,8 +98094,12 @@
         "trackedToSeason": 1994,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in Northern League Division One, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Football League Division One, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Whitley_Bay_F.C.",
@@ -97236,6 +98128,10 @@
           "Whitley Bay"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Whitley_Bay_F.C.",
@@ -97809,13 +98705,21 @@
       "clubId": "willenhall-town",
       "canonicalName": "Willenhall Town",
       "status": {
-        "current": "active",
+        "current": "historical",
         "trackedFromSeason": 1984,
         "trackedToSeason": 1987,
         "hasUnexplainedGaps": false,
-        "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club as last playing in the West Midlands (Regional) League, below current tracked coverage.",
+        "reason": "resigned",
+        "reasonLabel": "Left the West Midlands (Regional) League after 2021–22. Competitive return unverified.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://fchd.info/WILLENHT.HTM"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.localgymsandfitness.com/XX/Unknown/1429930713956069/WTFC-Official"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Willenhall_Town_F.C.",
@@ -97844,6 +98748,14 @@
           "Willenhall Town"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://fchd.info/WILLENHT.HTM"
+          },
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.localgymsandfitness.com/XX/Unknown/1429930713956069/WTFC-Official"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Willenhall_Town_F.C.",
@@ -98472,8 +99384,12 @@
         "trackedToSeason": 1999,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club as active below current tracked coverage after its historical Northern Premier League spell.",
+        "reasonLabel": "FA allocation of 14 May 2026: Midland Football League Premier Division, Step 5 (level 9), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Winsford_United_F.C.",
@@ -98502,6 +99418,10 @@
           "Winsford United"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Winsford_United_F.C.",
@@ -98822,8 +99742,12 @@
         "trackedToSeason": 1996,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League West, Step 4 (level 8), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Witton_Albion_F.C.",
@@ -98853,6 +99777,10 @@
           "Witton Albion"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Witton_Albion_F.C.",
@@ -99002,8 +99930,12 @@
         "trackedToSeason": 1993,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Wikipedia lists the club as active below current tracked coverage after relegation from the Eastern Counties League Premier Division.",
+        "reasonLabel": "The club published its 2026–27 Eastern Counties First Division North fixtures after the May allocation.",
         "sourceRefs": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.wivenhoetownfc.com/news/202627-fixtures-released-2988931.html"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Wivenhoe_Town_F.C.",
@@ -99032,6 +99964,10 @@
           "Wivenhoe Town"
         ],
         "identitySources": [
+          {
+            "type": "club-status-evidence",
+            "sourceUrl": "https://www.wivenhoetownfc.com/news/202627-fixtures-released-2988931.html"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Wivenhoe_Town_F.C.",
@@ -99416,8 +100352,12 @@
         "trackedToSeason": 1994,
         "hasUnexplainedGaps": false,
         "reason": "not-in-tracked-leagues",
-        "reasonLabel": "Merged with Emmbrook Sports in 2004 as Wokingham & Emmbrook, returned to the Wokingham Town name in 2024, and remains below tracked coverage.",
+        "reasonLabel": "FA allocation of 14 May 2026: Combined Counties Football League Premier Division North, Step 5 (level 9), for 2026–27. The merged club resumed this name in 2024.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Wokingham_Town_F.C.",
@@ -99471,6 +100411,10 @@
           "Wokingham Town"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Wokingham_Town_F.C.",
@@ -100162,9 +101106,13 @@
         "trackedFromSeason": 1979,
         "trackedToSeason": 2016,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Worcester_City_F.C.",
@@ -100174,7 +101122,19 @@
       },
       "history": {
         "nameHistory": [],
-        "lifecycleEvents": [],
+        "lifecycleEvents": [
+          {
+            "type": "resigned",
+            "season": 2016,
+            "label": "Withdrew from Conference North at the end of 2016–17 and dropped to Step 5.",
+            "sourceRefs": [
+              {
+                "type": "club-history",
+                "sourceUrl": "https://worcestercityfc.org/club-history/"
+              }
+            ]
+          }
+        ],
         "trackedMembership": [
           {
             "fromSeason": 1979,
@@ -100194,6 +101154,14 @@
           "Worcester City"
         ],
         "identitySources": [
+          {
+            "type": "club-history",
+            "sourceUrl": "https://worcestercityfc.org/club-history/"
+          },
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Worcester_City_F.C.",
@@ -100404,9 +101372,13 @@
         "trackedFromSeason": 1951,
         "trackedToSeason": 2013,
         "hasUnexplainedGaps": false,
-        "reason": "possibly-missing-from-current-data",
-        "reasonLabel": "Wikipedia lists the club in the Northern Premier League Premier Division, a level 7 league inside tracked but sparse coverage.",
+        "reason": "not-in-tracked-leagues",
+        "reasonLabel": "FA allocation of 14 May 2026: Northern Premier League Premier, Step 3 (level 7), for 2026–27.",
         "sourceRefs": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Workington_A.F.C.",
@@ -100481,6 +101453,10 @@
           "Workington"
         ],
         "identitySources": [
+          {
+            "type": "fa-club-allocations",
+            "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx"
+          },
           {
             "type": "wikipedia-club-page",
             "sourceUrl": "https://en.wikipedia.org/wiki/Workington_A.F.C.",

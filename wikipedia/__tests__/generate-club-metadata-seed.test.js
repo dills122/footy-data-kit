@@ -22,6 +22,32 @@ import {
 } from '../data/suggest-club-status-reasons.js';
 
 describe('buildClubMetadataSeed', () => {
+  test('keeps a dated allocation separate from a sourced withdrawal and observed seasons', () => {
+    const teams = ['Worcester City', 'Folkestone Invicta', 'Nuneaton Town'];
+    const seed = buildClubMetadataSeed({
+      seasons: { 2010: { tier6: { table: teams.map((team) => ({ team })) } } },
+    });
+    expect(seed['worcester city'].history.lifecycleEvents).toEqual([
+      expect.objectContaining({
+        type: 'resigned',
+        season: 2016,
+        sourceRefs: [
+          expect.objectContaining({ sourceUrl: 'https://worcestercityfc.org/club-history/' }),
+        ],
+      }),
+    ]);
+    expect(seed['folkestone invicta'].history.lifecycleEvents).toEqual([]);
+    expect(seed['folkestone invicta'].derived.seasonsSeen).toEqual([2010]);
+    expect(seed['folkestone invicta'].status).toMatchObject({
+      current: 'active',
+      reason: 'in-tracked-leagues',
+      sourceRefs: expect.arrayContaining([
+        expect.objectContaining({ type: 'fa-club-allocations' }),
+      ]),
+    });
+    expect(seed['nuneaton town'].status).toMatchObject({ current: 'renamed', reason: 'renamed' });
+  });
+
   test('derives canonical club metadata from observed league table rows', () => {
     const seed = buildClubMetadataSeed({
       seasons: {
@@ -655,13 +681,13 @@ describe('buildClubMetadataSeed', () => {
       current: 'active',
       reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'Wikipedia lists Glossop North End in the North West Counties League Premier Division, below current tracked coverage.',
+        'FA allocation of 14 May 2026: North West Counties League Premier Division, Step 5 (level 9), for 2026–27.',
     });
     expect(seed['stalybridge celtic'].status).toMatchObject({
       current: 'active',
       reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'Wikipedia lists the club in the Northern Premier League Division One West, below current tracked coverage.',
+        'FA allocation of 14 May 2026: Northern Premier League West, Step 4 (level 8), for 2026–27.',
     });
     expect(seed['new brighton'].status).toMatchObject({
       current: 'defunct',
@@ -754,21 +780,21 @@ describe('buildClubMetadataSeed', () => {
     ]);
     expect(seed.cheshunt.status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'Wikipedia lists the club in the Isthmian League Premier Division, a level 7 league inside tracked but sparse coverage.',
+        'FA allocation of 14 May 2026: Isthmian League Premier, Step 3 (level 7), for 2026–27.',
     });
     expect(seed['rushall olympic'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'Wikipedia lists the club in the Southern League Premier Division Central, a level 7 league inside tracked but sparse coverage.',
+        'FA allocation of 14 May 2026: Southern League Premier Central, Step 3 (level 7), for 2026–27. Moved laterally into this division.',
     });
     expect(seed.weymouth.status).toMatchObject({
       current: 'active',
       reason: 'not-in-tracked-leagues',
       reasonLabel:
-        'Wikipedia lists the club in the Southern League Division One South, below current tracked coverage.',
+        'FA allocation of 14 May 2026: Southern League South, Step 4 (level 8), for 2026–27. Relegated into this division.',
     });
   });
 
@@ -915,7 +941,7 @@ describe('buildClubMetadataSeed', () => {
     });
     expect(seed['worcester city'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
 
     expect(seed['farnborough town'].derived.relationships).toEqual([
@@ -1034,7 +1060,7 @@ describe('buildClubMetadataSeed', () => {
     expect(seed.hornchurch.derived.aliases).toEqual(['AFC Hornchurch']);
     expect(seed.hornchurch.status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'in-tracked-leagues',
     });
     expect(seed.hornchurch.history.lifecycleEvents).toEqual([
       expect.objectContaining({ type: 'folded', season: 2004 }),
@@ -1045,7 +1071,7 @@ describe('buildClubMetadataSeed', () => {
     expect(seed.leamington.derived.aliases).toEqual(['AP Leamington']);
     expect(seed.leamington.status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed.leamington.history.lifecycleEvents).toEqual([
       expect.objectContaining({ type: 'renamed', season: 1984 }),
@@ -1055,7 +1081,7 @@ describe('buildClubMetadataSeed', () => {
 
     expect(seed['ashton united'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['aylesbury united'].status).toMatchObject({
       current: 'active',
@@ -1063,7 +1089,7 @@ describe('buildClubMetadataSeed', () => {
     });
     expect(seed['basingstoke town'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['bognor regis town'].status).toMatchObject({
       current: 'active',
@@ -1185,7 +1211,7 @@ describe('buildClubMetadataSeed', () => {
 
     expect(seed['carshalton athletic'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['colwyn bay'].status).toMatchObject({
       current: 'active',
@@ -1210,7 +1236,7 @@ describe('buildClubMetadataSeed', () => {
     ]);
     expect(seed['fc united of manchester'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
 
     expect(seed.dagenham.status).toMatchObject({ current: 'merged', reason: 'merged' });
@@ -1360,7 +1386,7 @@ describe('buildClubMetadataSeed', () => {
     });
     expect(seed['gosport borough'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['grays athletic'].status).toMatchObject({
       current: 'active',
@@ -1372,7 +1398,7 @@ describe('buildClubMetadataSeed', () => {
     });
     expect(seed['hednesford town'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'in-tracked-leagues',
     });
     expect(seed.histon.status).toMatchObject({
       current: 'active',
@@ -1494,11 +1520,11 @@ describe('buildClubMetadataSeed', () => {
 
     expect(seed['lancaster city'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['leek town'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['leigh genesis']).toBeDefined();
     expect(seed['leigh rmi']).toBeUndefined();
@@ -1514,7 +1540,7 @@ describe('buildClubMetadataSeed', () => {
     ]);
     expect(seed.lewes.status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['lowestoft town'].status).toMatchObject({
       current: 'active',
@@ -1526,7 +1552,7 @@ describe('buildClubMetadataSeed', () => {
     });
     expect(seed['poole town'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed.redbridge.status).toMatchObject({
       current: 'active',
@@ -1633,7 +1659,7 @@ describe('buildClubMetadataSeed', () => {
 
     expect(seed['redditch united'].status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['stafford rangers'].status).toMatchObject({
       current: 'active',
@@ -1645,7 +1671,7 @@ describe('buildClubMetadataSeed', () => {
     });
     expect(seed.whitehawk.status).toMatchObject({
       current: 'active',
-      reason: 'possibly-missing-from-current-data',
+      reason: 'not-in-tracked-leagues',
     });
     expect(seed['witton albion'].status).toMatchObject({
       current: 'active',
@@ -1983,15 +2009,15 @@ describe('buildClubMetadataSeed', () => {
       reason: 'successor-active',
     });
 
-    expect(seed.stourbridge.status.reason).toBe('possibly-missing-from-current-data');
-    expect(seed['tiverton town'].status.reason).toBe('possibly-missing-from-current-data');
-    expect(seed['walton and hersham'].status.reason).toBe('possibly-missing-from-current-data');
-    expect(seed['whitby town'].status.reason).toBe('possibly-missing-from-current-data');
+    expect(seed.stourbridge.status.reason).toBe('not-in-tracked-leagues');
+    expect(seed['tiverton town'].status.reason).toBe('not-in-tracked-leagues');
+    expect(seed['walton and hersham'].status.reason).toBe('in-tracked-leagues');
+    expect(seed['whitby town'].status.reason).toBe('not-in-tracked-leagues');
     expect(seed['sutton coldfield town'].status.reason).toBe('not-in-tracked-leagues');
     expect(seed.tilbury.status.reason).toBe('not-in-tracked-leagues');
     expect(seed['tooting and mitcham united'].status.reason).toBe('not-in-tracked-leagues');
     expect(seed['whitley bay'].status.reason).toBe('not-in-tracked-leagues');
-    expect(seed['willenhall town'].status.reason).toBe('not-in-tracked-leagues');
+    expect(seed['willenhall town'].status.reason).toBe('resigned');
     expect(seed['winsford united'].status.reason).toBe('not-in-tracked-leagues');
     expect(seed['wivenhoe town'].status.reason).toBe('not-in-tracked-leagues');
   });
@@ -2716,7 +2742,7 @@ describe('suggestClubStatusReasonFromWikipediaHtml', () => {
       wikipediaCurrentLeague: 'Northern Premier League Division One',
       wikipediaCurrentLeagueLevel: 8,
       wikipediaTrackingCoverageStatus: 'below-tracked-coverage',
-      trackedLeagueLevelLimit: 7,
+      trackedLeagueLevelLimit: 6,
       evidenceSourceUrl: 'https://en.wikipedia.org/wiki/Example_Town_F.C.',
       evidenceSourceLabel: 'infobox',
     });
