@@ -6,7 +6,15 @@ Run `pnpm wiki:verify` to report warnings or `node wikipedia/data/verify-footbal
 
 The season-rule configuration currently gives explicit tier counts for 1989 tier 2 and 2019 tiers 3 and 4. Elsewhere the verifier compares individual movements with membership when the adjacent level is covered. The Alliance Premier League awarded two points for a home win and three for an away win from 1983–84 through 1985–86. Total wins in the export constrain the possible points to that interval. [League announcement](https://www.wfchistory.com/wp-content/uploads/2020/06/19830823_Wealdstone_v_Yeovil_Town_Match_Programme.pdf#page=15)
 
-The 1890–91 promotion export repeats the entire tier 1 club list in tier 2, including Sunderland. Tier 2 should describe a distinct competition. The two-point registration deduction applies to Sunderland in tier 1 on both source pages. The duplicate tier 2 row remains open and has a separate expected-failure membership test. [Football League revision 1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719)
+Of the original 185 points observations, row-linked deductions explain 180 and source-specific adjustments explain three. The corrected Football Alliance table resolves one duplicate row. Only Solihull Moors remains open: the table prints 56 against 60 earned, and the footnote explains three points. [Solihull follow-up #162](https://github.com/dills122/footy-data-kit/issues/162)
+
+## Duplicate Sunderland row resolved by #164
+
+The original promotion export repeated the 1890–91 Football League table in tier 2. Sunderland’s two-point penalty belonged in tier 1. The corrected tier 2 table now lists the Football Alliance clubs. [Table correction #164](https://github.com/dills122/footy-data-kit/pull/164)
+
+| Season | Tier  | Division | Club       | Check  | Expected | Actual | Exports   | Source revision                                                     |
+| ------ | ----- | -------- | ---------- | ------ | -------- | ------ | --------- | ------------------------------------------------------------------- |
+| 1890   | tier2 | —        | Sunderland | points | 25       | 23     | promotion | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 
 ## Open observations
 
@@ -17,8 +25,6 @@ The 1890–91 promotion export repeats the entire tier 1 club list in tier 2, in
 | 1890   | tier2 | —                | Darwen                  | promoted-list        | false                 | true                  | combined, overview | [1340095383](https://en.wikipedia.org/w/index.php?oldid=1340095383) |
 | 1890   | tier2 | —                | Darwen                  | promoted-membership  | outside tier1         | present               | combined, overview | [1340095383](https://en.wikipedia.org/w/index.php?oldid=1340095383) |
 | 1919   | tier2 | —                | Lincoln City            | relegated-membership | in tier3              | absent                | combined, overview | [1340095458](https://en.wikipedia.org/w/index.php?oldid=1340095458) |
-| 1973   | tier2 | —                | Preston North End       | points               | 32                    | 31                    | combined, overview | [1340095631](https://en.wikipedia.org/w/index.php?oldid=1340095631) |
-| 1973   | tier4 | —                | Scunthorpe United       | points               | 40                    | 42                    | combined, overview | [1340095631](https://en.wikipedia.org/w/index.php?oldid=1340095631) |
 | 1980   | tier6 | isthmian-premier | Enfield                 | promoted-membership  | outside tier5         | present               | combined, overview | [1344892718](https://en.wikipedia.org/w/index.php?oldid=1344892718) |
 | 1980   | tier6 | isthmian-premier | Dagenham                | tiebreak-order       | above Hayes           | below Hayes           | combined, overview | [1344892718](https://en.wikipedia.org/w/index.php?oldid=1344892718) |
 | 1980   | tier6 | isthmian-premier | Dagenham                | promoted-membership  | outside tier5         | present               | combined, overview | [1344892718](https://en.wikipedia.org/w/index.php?oldid=1344892718) |
@@ -117,7 +123,6 @@ The 1890–91 promotion export repeats the entire tier 1 club list in tier 2, in
 | 1890   | tier2 | —                | Wolverhampton Wanderers | promoted-membership  | outside tier1         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier2 | —                | Bolton Wanderers        | promoted-membership  | outside tier1         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier2 | —                | Blackburn Rovers        | promoted-membership  | outside tier1         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
-| 1890   | tier2 | —                | Sunderland              | points               | 25                    | 23                    | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier2 | —                | Sunderland              | promoted-membership  | outside tier1         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier2 | —                | Burnley                 | promoted-membership  | outside tier1         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier2 | —                | Aston Villa             | promoted-membership  | outside tier1         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
@@ -145,7 +150,6 @@ The 1890–91 promotion export repeats the entire tier 1 club list in tier 2, in
 | 1896   | tier1 | —                | Burnley                 | relegated-membership | outside tier2         | present               | promotion          | [1383171976](https://en.wikipedia.org/w/index.php?oldid=1383171976) |
 | 1939   | tier2 | —                | Plymouth Argyle         | tiebreak-order       | above Leicester City  | below Leicester City  | promotion          | [1382812158](https://en.wikipedia.org/w/index.php?oldid=1382812158) |
 | 1939   | tier2 | —                | Millwall                | tiebreak-order       | above Manchester City | below Manchester City | promotion          | [1382812158](https://en.wikipedia.org/w/index.php?oldid=1382812158) |
-| 1973   | tier2 | —                | Preston North End       | points               | 32                    | 31                    | promotion          | [1389309038](https://en.wikipedia.org/w/index.php?oldid=1389309038) |
 | 1987   | tier1 | —                | Chelsea                 | relegated-membership | outside tier2         | present               | promotion          | [1384533447](https://en.wikipedia.org/w/index.php?oldid=1384533447) |
 | 1989   | tier2 | —                | Swindon Town            | promoted-membership  | in tier1              | absent                | promotion          | [1365423749](https://en.wikipedia.org/w/index.php?oldid=1365423749) |
 
@@ -335,3 +339,16 @@ The linked standings explain these previously reported differences. Expected and
 | 2025   | tier2 | —                | Sheffield Wednesday    | points | 18       | 0      | combined, overview | [1380365367](https://en.wikipedia.org/w/index.php?oldid=1380365367) |
 | 1990   | tier1 | —                | Arsenal                | points | 85       | 83     | promotion          | [1384533371](https://en.wikipedia.org/w/index.php?oldid=1384533371) |
 | 1990   | tier1 | —                | Manchester United      | points | 60       | 59     | promotion          | [1384533371](https://en.wikipedia.org/w/index.php?oldid=1384533371) |
+
+## Reviewed points adjustments
+
+The corrected 1889–90 promotion table introduced one further observation beyond the original 185. Sunderland Albion earned 26 points from 12 wins and two draws and received two more when Birmingham St George’s declined an ordered replay. [Alliance revision 1338138164](https://en.wikipedia.org/w/index.php?oldid=1338138164)
+
+Preston lost one point for fielding Dave Carrick before registration. The overview prints 31 points and the Football League table template documents the penalty. Scunthorpe received two points when Exeter failed to attend their scheduled match. [Overview revision](https://en.wikipedia.org/w/index.php?oldid=1340095631) · [Football League revision](https://en.wikipedia.org/w/index.php?oldid=1389309038)
+
+| Season | Tier  | Division | Club              | Check  | Expected | Actual | Exports            | Source revision                                                     |
+| ------ | ----- | -------- | ----------------- | ------ | -------- | ------ | ------------------ | ------------------------------------------------------------------- |
+| 1889   | tier2 | —        | Sunderland Albion | points | 26       | 28     | promotion          | [1338138164](https://en.wikipedia.org/w/index.php?oldid=1338138164) |
+| 1973   | tier2 | —        | Preston North End | points | 32       | 31     | combined, overview | [1340095631](https://en.wikipedia.org/w/index.php?oldid=1340095631) |
+| 1973   | tier4 | —        | Scunthorpe United | points | 40       | 42     | combined, overview | [1340095631](https://en.wikipedia.org/w/index.php?oldid=1340095631) |
+| 1973   | tier2 | —        | Preston North End | points | 32       | 31     | promotion          | [1389309038](https://en.wikipedia.org/w/index.php?oldid=1389309038) |

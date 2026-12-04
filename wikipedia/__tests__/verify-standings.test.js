@@ -53,6 +53,19 @@ test('checks historical averages and exact explained deductions', () => {
   expect(ids(scan(1984, 'tier5', [row('A', { points: 4 })]))).toContain('points');
 });
 
+test.each([
+  [1980, 'tier4', 4, 4],
+  [1981, 'tier4', 6, 6],
+  [1983, 'tier5', 4, 6],
+  [1985, 'tier5', 4, 6],
+  [1986, 'tier5', 6, 6],
+])('checks the scoring boundaries for %i %s', (year, tier, low, high) => {
+  for (let points = low - 1; points <= high + 1; points++) {
+    const findings = scan(year, tier, [row('A', { won: 2, lost: 0, points })]);
+    expect(ids(findings).includes('points')).toBe(points < low || points > high);
+  }
+});
+
 test('orders equal points by era, and curtailed tables by points per game', () => {
   const rows = [
     row('A', { goalsFor: 5, goalsAgainst: 5 }),
@@ -100,10 +113,10 @@ test.each(['all-seasons', 'wiki_promotion_relegations_by_season'])(
     const dataset = { seasons: { 1890: { tier1: { ...tier1, table: [club] } } } };
     expect(club.notes).toBe('2 points deducted');
     expect(ids(verifyStandings(dataset, []))).not.toContain('points');
-    club.notes = null;
-    expect(ids(verifyStandings(dataset, []))).toContain('points');
-    expect(ids(verifyStandings(dataset))).not.toContain('points');
     club.points = 22;
+    expect(ids(verifyStandings(dataset))).toContain('points');
+    club.points = 23;
+    club.notes = null;
     expect(ids(verifyStandings(dataset))).toContain('points');
   }
 );
@@ -175,7 +188,10 @@ test('CLI reports findings by default and fails in strict mode', () => {
 
 // A correction turns its individual expected failure red, prompting removal of the ledger entry.
 const ledger = fs.readFileSync(new URL('../../docs/verifier-findings.md', import.meta.url), 'utf8');
-const [openLedger, resolvedLedger] = ledger.split('## Resolved row-linked points deductions');
+const [deductionsLedger, reviewedLedger] = ledger.split('## Reviewed points adjustments');
+const [openLedger, resolvedLedger] = deductionsLedger.split(
+  '## Resolved row-linked points deductions'
+);
 const ledgerCases = (section) =>
   section
     .split('\n')
@@ -187,6 +203,9 @@ const ledgerCases = (section) =>
         .map((value) => value.trim())
     );
 const actual = new Map();
+const unadjusted = new Map();
+const findingKey = (f) =>
+  JSON.stringify([f.season, f.tier, f.division || '—', f.club || '—', f.id, f.expected, f.actual]);
 for (const [kind, file] of [
   ['combined', 'all-seasons'],
   ['overview', 'wiki_overview_tables_by_season'],
@@ -195,22 +214,8 @@ for (const [kind, file] of [
   const dataset = JSON.parse(
     fs.readFileSync(new URL('../../data-output/' + file + '.min.json', import.meta.url), 'utf8')
   );
-  actual.set(
-    kind,
-    new Set(
-      verifyStandings(dataset).map((f) =>
-        JSON.stringify([
-          f.season,
-          f.tier,
-          f.division || '—',
-          f.club || '—',
-          f.id,
-          f.expected,
-          f.actual,
-        ])
-      )
-    )
-  );
+  actual.set(kind, new Set(verifyStandings(dataset).map(findingKey)));
+  unadjusted.set(kind, new Set(verifyStandings(dataset, []).map(findingKey)));
 }
 const observations = (section) =>
   ledgerCases(section).flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)]));
@@ -234,10 +239,16 @@ function checkObservation(kind, ...observation) {
   expect(actual.get(kind).has(JSON.stringify(observation))).toBe(false);
 }
 const invariantTitle = '%s %s %s %s %s %s should satisfy the invariant (%s / %s)';
-test.each([...observations(resolvedLedger), ...observations(openLedger).filter(resolvedStanding)])(
-  invariantTitle,
-  checkObservation
-);
+for (const [section, warnsWithoutException] of [
+  [resolvedLedger, false],
+  [reviewedLedger, true],
+]) {
+  test.each(observations(section))(invariantTitle, (kind, ...observation) => {
+    expect(unadjusted.get(kind).has(JSON.stringify(observation))).toBe(warnsWithoutException);
+    checkObservation(kind, ...observation);
+  });
+}
+test.each(observations(openLedger).filter(resolvedStanding))(invariantTitle, checkObservation);
 test.failing.each(observations(openLedger).filter((row) => !resolvedStanding(row)))(
   invariantTitle,
   checkObservation
