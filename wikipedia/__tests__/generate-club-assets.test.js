@@ -75,12 +75,14 @@ describe('generateClubAssets', () => {
       reviewOutput: reviewOutputFile,
       cache: cacheFile,
       requestDelayMs: 0,
-      cwd: process.cwd(),
+      cwd: tmpDir,
     });
 
     const output = JSON.parse(fs.readFileSync(outputFile, 'utf8'));
     const review = JSON.parse(fs.readFileSync(reviewOutputFile, 'utf8'));
 
+    expect(output.metadata.sourceFiles).toEqual(['club-metadata.json']);
+    expect(output.metadata.buildOptions.input).toBe('club-metadata.json');
     expect(result.processedClubCount).toBe(1);
     expect(output.clubs['example fc'].assets.crest).toMatchObject({
       preferred: 'wikipedia-pageimage-free:Example_FC_crest.svg',

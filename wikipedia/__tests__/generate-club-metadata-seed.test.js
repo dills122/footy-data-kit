@@ -5,6 +5,7 @@ import { jest } from '@jest/globals';
 import {
   buildClubMetadataSeed,
   buildClubMetadataReviewReport,
+  classifyClubTableNoteForContinuity,
   writeClubMetadataSeedFile,
 } from '../data/generate-club-metadata-seed.js';
 import {
@@ -22,6 +23,16 @@ import {
 } from '../data/suggest-club-status-reasons.js';
 
 describe('buildClubMetadataSeed', () => {
+  test('keeps appended standings deductions out of continuity evidence', () => {
+    expect(classifyClubTableNoteForContinuity('7 points deducted')).toBeNull();
+    expect(
+      classifyClubTableNoteForContinuity('Resigned from league; 7 points deducted')
+    ).toMatchObject({
+      eventType: 'resigned-from-league',
+      description: 'Resigned from league',
+    });
+  });
+
   test('keeps a dated allocation separate from a sourced withdrawal and observed seasons', () => {
     const teams = ['Worcester City', 'Folkestone Invicta', 'Nuneaton Town'];
     const seed = buildClubMetadataSeed({
@@ -3010,11 +3021,16 @@ describe('writeClubMetadataSeedFile', () => {
     const result = writeClubMetadataSeedFile({
       input: inputFile,
       output: outputFile,
-      cwd: process.cwd(),
+      cwd: tmpDir,
     });
 
     const saved = JSON.parse(fs.readFileSync(outputFile, 'utf8'));
     expect(result.clubCount).toBe(1);
+    expect(saved.metadata.sourceFiles).toEqual([
+      'all-seasons.json',
+      'data/club-name-history-evidence.json',
+    ]);
+    expect(saved.metadata.buildOptions.input).toBe('all-seasons.json');
     expect(saved.metadata.generator).toBe('club-metadata-seed');
     expect(saved.clubs.arsenal.derived.seasonsSeen).toEqual([2024]);
   });

@@ -15,7 +15,6 @@ import type {
 import { Command } from 'commander';
 import * as fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { WIKIPEDIA_GENERATORS } from '../config.js';
 import {
   CLUB_RELATIONSHIP_RULES,
@@ -65,7 +64,8 @@ const relationshipRules: readonly {
   label?: string;
   sourceRefs: readonly ClubSourceRef[];
 }[] = CLUB_RELATIONSHIP_RULES;
-const nameHistoryEvidenceFile = new URL('../../data/club-name-history-evidence.json', import.meta.url);
+const nameHistoryEvidencePath = 'data/club-name-history-evidence.json';
+const nameHistoryEvidenceFile = new URL(`../../${nameHistoryEvidencePath}`, import.meta.url);
 type CitedNamePeriod = ClubNamePeriod & { sourceRefs: { notes: string; sourceUrl: string }[] };
 const nameHistoryEvidence = new Map(
   Object.entries<CitedNamePeriod[]>(JSON.parse(fs.readFileSync(nameHistoryEvidenceFile, 'utf8')))
@@ -366,7 +366,8 @@ export function classifyClubTableNoteForContinuity(note: unknown) {
   const outsideTrackedSignal = {
     absenceReason: OUTSIDE_TRACKED_COVERAGE_REASON,
     basis: TABLE_NOTE_BASIS,
-    description: noteText,
+    // Standings deductions appended to a row describe points, not the club's exit.
+    description: noteText.replace(/(?:; \d+ points? deducted)+$/i, ''),
   };
 
   if (/failed re-?election/i.test(noteText)) {
@@ -914,15 +915,18 @@ function applyClubRelationshipRules(clubs: Map<string, Accumulator>) {
 }
 
 export function buildClubMetadataSeedDataset(inputFile: string, options: { cwd?: string } = {}) {
-  const dataset = loadFootballData(inputFile);
+  const cwd = options.cwd || process.cwd();
+  const resolvedInput = path.resolve(cwd, inputFile);
+  const input = path.relative(cwd, resolvedInput).split(path.sep).join('/');
+  const dataset = loadFootballData(resolvedInput);
   const clubs = buildClubMetadataSeed(dataset);
 
   return {
     metadata: buildDatasetMetadata({
       generator: WIKIPEDIA_GENERATORS.clubMetadataSeed,
-      sourceFiles: [path.resolve(options.cwd || process.cwd(), inputFile), fileURLToPath(nameHistoryEvidenceFile)],
+      sourceFiles: [input, nameHistoryEvidencePath],
       buildOptions: {
-        input: inputFile,
+        input,
       },
     }),
     clubs,

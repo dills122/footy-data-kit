@@ -2,15 +2,15 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "club-assets",
-    "generatedAt": "2026-12-04T05:09:10.707Z",
-    "gitSha": "db51624",
+    "generatedAt": "2026-12-04T05:18:23.098Z",
+    "gitSha": "8d57034",
     "sourceFiles": [
-      "/tmp/fdk69-f2f412a/all-seasons.json",
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-69/data/club-name-history-evidence.json",
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-69/data/club-metadata.json"
+      "data-output/all-seasons.json",
+      "data/club-name-history-evidence.json",
+      "data/club-metadata.json"
     ],
     "buildOptions": {
-      "input": "./data/club-metadata.json",
+      "input": "data/club-metadata.json",
       "limit": 5,
       "clubLimit": null,
       "clubKeys": null,
