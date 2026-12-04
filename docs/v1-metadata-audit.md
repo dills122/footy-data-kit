@@ -61,7 +61,16 @@ Row-level season outcomes:
 
 The following semantics are stable enough for v1 consumers:
 
-- The sidecar is keyed by `clubId`.
+- The keys of `clubs` are club map keys. Resolve `derived.relationships[].clubKey`
+  directly against that map. For a target absent from the export, display the
+  relationship label as text with its own source references. Index the values by
+  `record.clubId` to join evidence keyed by ID. [Audited keys and external targets](https://github.com/dills122/footy-data-kit/blob/985687a8f0f0ad958441150b2e3427b87c76f05a/docs/metadata-field-audit.md)
+- Import `buildClubMetadataLookup` from `wikipedia/data/club-metadata-lookup.js`
+  and pass it the sidecar’s `clubs` map. Use `byId.get(id)` for evidence and
+  `resolveRelationship(edge)` for internal records or cited text. Use
+  `findByAlias(name)` for all candidate records. With a season start year,
+  `findByAlias(name, year)` returns only records with that spelling observed
+  in that season. An empty array means no matching observation. [Shared spellings and season evidence](https://github.com/dills122/footy-data-kit/issues/149)
 - `canonicalName` is the display name used for the metadata record.
 - `trackedFromSeason` and `trackedToSeason` describe observed generated coverage.
 - `status.current` is a current/high-level metadata status, separate from
