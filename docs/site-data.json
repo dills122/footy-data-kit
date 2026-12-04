@@ -231,7 +231,7 @@
     {
       "file": "club-metadata.json",
       "description": "Club identity sidecar metadata.",
-      "size": "2.5M",
+      "size": "2.6M",
       "links": [
         {
           "label": "json",
