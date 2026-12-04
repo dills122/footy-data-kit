@@ -48,3 +48,33 @@ test.each([
     }
   }
 );
+
+test('overview forwards explicit years and rebuild flags through the public entry point', async () => {
+  const previous = process.listeners('SIGINT');
+  const argv = jest.replaceProperty(process, 'argv', [
+    'node',
+    'wiki-league',
+    'overview',
+    '-s',
+    '1939',
+    '-e',
+    '1946',
+    '-f',
+    '--include-war-placeholders',
+  ]);
+  try {
+    await jest.isolateModulesAsync(() => import('../cli/index.js'));
+    expect(overview).toHaveBeenCalledWith(
+      1939,
+      1946,
+      expect.stringMatching(/wiki_overview_tables_by_season\.json$/),
+      { updateOnly: false, forceUpdate: true, ignoreWarYears: false, includeWarPlaceholders: true }
+    );
+  } finally {
+    argv.restore();
+    for (const listener of process.listeners('SIGINT')) {
+      if (!previous.includes(listener)) process.removeListener('SIGINT', listener);
+    }
+    jest.clearAllMocks();
+  }
+});

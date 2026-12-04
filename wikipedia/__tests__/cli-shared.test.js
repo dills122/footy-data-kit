@@ -52,3 +52,7 @@ describe('cli-shared helpers', () => {
     expect(command.opts().output).toBe(WIKIPEDIA_DEFAULT_OUTPUT_DIR);
   });
 });
+
+test('year parsing retains numeric prefixes and yields NaN for a missing endpoint', () => {
+  expect(parseSeasonRange({ start: '1910-11' })).toEqual({ startYear: 1910, endYear: NaN });
+});
