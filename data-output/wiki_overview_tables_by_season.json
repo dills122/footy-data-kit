@@ -153924,6 +153924,7 @@
         "season": 1987,
         "table": [],
         "relegated": [
+          "Chelsea",
           "Portsmouth",
           "Watford",
           "Oxford United"
@@ -154317,7 +154318,7 @@
             "goalAverage": null,
             "points": 42,
             "notes": "Qualified for Second Division play-offs",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -154386,6 +154387,7 @@
           }
         ],
         "relegated": [
+          "Chelsea",
           "Portsmouth",
           "Watford",
           "Oxford United"

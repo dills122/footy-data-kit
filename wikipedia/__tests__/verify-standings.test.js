@@ -168,6 +168,40 @@ test.each([
   );
 });
 
+test.each([
+  'all-seasons',
+  'wiki_overview_tables_by_season',
+  'wiki_promotion_relegations_by_season',
+])('final test-match and play-off movements appear in rows and lists in %s', (file) => {
+  const { seasons } = JSON.parse(
+    fs.readFileSync(new URL('../../data-output/' + file + '.json', import.meta.url), 'utf8')
+  );
+  for (const [year, club] of [
+    [1892, 'Notts County'],
+    [1893, 'Darwen'],
+    [1893, 'Newton Heath'],
+    [1894, 'Liverpool'],
+    [1895, 'Small Heath'],
+    [1896, 'Burnley'],
+    [1987, 'Chelsea'],
+  ]) {
+    const { tier1, seasonInfo } = seasons[year];
+    expect(tier1.table).toContainEqual(expect.objectContaining({ team: club, wasRelegated: true }));
+    expect(tier1.relegated).toContain(club);
+    expect(seasonInfo.relegated).toContain(club);
+    expect(seasons[year + 1].tier2.table.map((row) => row.team)).toContain(club);
+  }
+  const { tier2, seasonInfo } = seasons[1989];
+  const promoted = ['Leeds United', 'Sheffield United', 'Sunderland'];
+  expect(tier2.table.filter((row) => row.wasPromoted).map((row) => row.team)).toEqual(promoted);
+  expect(tier2.promoted).toEqual(promoted);
+  expect(seasonInfo.promoted).toEqual(expect.arrayContaining(promoted));
+  expect(seasonInfo.promoted).toHaveLength(promoted.length);
+  expect(tier2.table).toContainEqual(
+    expect.objectContaining({ team: 'Swindon Town', wasPromoted: false })
+  );
+});
+
 test('CLI reports findings by default and fails in strict mode', () => {
   const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
   const log = jest.spyOn(console, 'log').mockImplementation(() => {});
@@ -178,7 +212,9 @@ test('CLI reports findings by default and fails in strict mode', () => {
       runCli(['node', 'verify', option, 'data-output/all-seasons.min.json']);
       expect(process.exitCode).toBe(option === '--strict' ? 1 : 0);
     }
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Warning [relegated-membership]'));
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('Warning [points] 2012 tier6 north Solihull Moors')
+    );
   } finally {
     process.exitCode = initial;
     log.mockRestore();
@@ -192,8 +228,11 @@ const [pointsLedger, movementLedger] = ledger.split(
   '## Reviewed membership and tiebreak observations'
 );
 const [deductionsLedger, reviewedLedger] = pointsLedger.split('## Reviewed points adjustments');
-const [openLedger, resolvedLedger] = deductionsLedger.split(
+const [membershipSections, resolvedLedger] = deductionsLedger.split(
   '## Resolved row-linked points deductions'
+);
+const [openLedger, builderLedger] = membershipSections.split(
+  '## Resolved builder membership observations'
 );
 const ledgerCases = (section) =>
   section
@@ -224,13 +263,14 @@ const observations = (section) =>
   ledgerCases(section).flatMap((c) => c[7].split(', ').map((kind) => [kind, ...c.slice(0, 7)]));
 function resolvedStanding([kind, year, tier, , club, check]) {
   if (check === 'outcome-note') return true;
-  if (kind === 'promotion' && Number(year) >= 1888 && Number(year) <= 1891) {
-    return (
-      (tier === 'tier1' && check === 'relegated-membership' && Number(year) <= 1890) ||
-      (tier === 'tier2' && check === 'promoted-membership') ||
-      (year === '1890' && tier === 'tier2' && club === 'Sunderland' && check === 'points')
-    );
-  }
+  if (
+    kind === 'promotion' &&
+    year === '1890' &&
+    tier === 'tier2' &&
+    club === 'Sunderland' &&
+    check === 'points'
+  )
+    return true;
   return (
     year === '1890' &&
     tier === 'tier2' &&
@@ -244,6 +284,7 @@ function checkObservation(kind, ...observation) {
 const invariantTitle = '%s %s %s %s %s %s should satisfy the invariant (%s / %s)';
 for (const [section, warnsWithoutException] of [
   [resolvedLedger, false],
+  [builderLedger, false],
   [reviewedLedger, true],
 ]) {
   test.each(observations(section))(invariantTitle, (kind, ...observation) => {

@@ -18,14 +18,21 @@ The original promotion export repeated the 1890–91 Football League table in ti
 
 ## Open observations
 
+| Season | Tier  | Division, if any | Club                | Check         | Expected by invariant | Observed export value | Exports            | Source revision                                                     |
+| ------ | ----- | ---------------- | ------------------- | ------------- | --------------------- | --------------------- | ------------------ | ------------------------------------------------------------------- |
+| 1890   | tier2 | —                | Stoke               | promoted-list | false                 | true                  | combined, overview | [1340095383](https://en.wikipedia.org/w/index.php?oldid=1340095383) |
+| 1890   | tier2 | —                | Darwen              | promoted-list | false                 | true                  | combined, overview | [1340095383](https://en.wikipedia.org/w/index.php?oldid=1340095383) |
+| 2004   | tier5 | —                | Forest Green Rovers | outcome-note  | outcome explanation   | absent                | combined, overview | [1379544982](https://en.wikipedia.org/w/index.php?oldid=1379544982) |
+| 2012   | tier6 | north            | Solihull Moors      | points        | 60                    | 56                    | combined, overview | [1377841759](https://en.wikipedia.org/w/index.php?oldid=1377841759) |
+| 2018   | tier5 | —                | Aldershot Town      | outcome-note  | outcome explanation   | absent                | combined, overview | [1374529061](https://en.wikipedia.org/w/index.php?oldid=1374529061) |
+
+## Resolved builder membership observations
+
+Of the 93 observations, #164 resolved 84 duplicate-table comparisons in 1888–91. The six 1892–96 promotion-source test-match rows and both 1987 Chelsea source rows now use the relegation marker from the table legend. In 1989 the promotion source records Swindon Town as the play-off winner but disqualifies it from promotion in a footnote. Sunderland carries the promotion marker. [Builder follow-up #163](https://github.com/dills122/footy-data-kit/issues/163)
+
 | Season | Tier  | Division, if any | Club                    | Check                | Expected by invariant | Observed export value | Exports            | Source revision                                                     |
 | ------ | ----- | ---------------- | ----------------------- | -------------------- | --------------------- | --------------------- | ------------------ | ------------------------------------------------------------------- |
-| 1890   | tier2 | —                | Stoke                   | promoted-list        | false                 | true                  | combined, overview | [1340095383](https://en.wikipedia.org/w/index.php?oldid=1340095383) |
-| 1890   | tier2 | —                | Darwen                  | promoted-list        | false                 | true                  | combined, overview | [1340095383](https://en.wikipedia.org/w/index.php?oldid=1340095383) |
 | 1987   | tier1 | —                | Chelsea                 | relegated-membership | outside tier2         | present               | combined, overview | [1368673641](https://en.wikipedia.org/w/index.php?oldid=1368673641) |
-| 2004   | tier5 | —                | Forest Green Rovers     | outcome-note         | outcome explanation   | absent                | combined, overview | [1379544982](https://en.wikipedia.org/w/index.php?oldid=1379544982) |
-| 2012   | tier6 | north            | Solihull Moors          | points               | 60                    | 56                    | combined, overview | [1377841759](https://en.wikipedia.org/w/index.php?oldid=1377841759) |
-| 2018   | tier5 | —                | Aldershot Town          | outcome-note         | outcome explanation   | absent                | combined, overview | [1374529061](https://en.wikipedia.org/w/index.php?oldid=1374529061) |
 | 1888   | tier1 | —                | Preston North End       | relegated-membership | outside tier2         | present               | promotion          | [1372347065](https://en.wikipedia.org/w/index.php?oldid=1372347065) |
 | 1888   | tier1 | —                | Aston Villa             | relegated-membership | outside tier2         | present               | promotion          | [1372347065](https://en.wikipedia.org/w/index.php?oldid=1372347065) |
 | 1888   | tier1 | —                | Wolverhampton Wanderers | relegated-membership | outside tier2         | present               | promotion          | [1372347065](https://en.wikipedia.org/w/index.php?oldid=1372347065) |
@@ -330,8 +337,6 @@ The membership review found the following.
 - Canvey Island resigned to Isthmian Division One North. Grays Athletic also moved to that division. Salisbury City, Kettering Town and Hereford United went to the Southern Premier. Each destination was below the covered level six in the following season.
 - Newport County and Darlington appear under the same printed names in the Conference immediately after relegation. Their identity keys change at those boundaries. Wimbledon appears as Milton Keynes Dons in the following season's League One. The verifier checks each specific destination identity.
 - Fourteen rows explicitly record a reprieve and retain the v1 relegation flag. Each club appears at its original level the following season. This also covers clubs in parallel divisions through the verifier's level-wide membership index.
-
-Of the 93 original membership observations referred for builder repair, #164 resolved the 84 caused by duplicate promotion-source tables in 1888–91. Nine original observations remain. Six concern relegations decided by test matches in 1892–96. Two concern Chelsea's relegation through the 1987 play-offs across the source families, and one concerns Swindon's withdrawn 1989 promotion. The linked follow-up lists the affected exports and pinned evidence. [Builder follow-up #163](https://github.com/dills122/footy-data-kit/issues/163)
 
 | Season | Tier  | Division         | Club               | Check                | Expected              | Actual                | Exports            | Source revision                                                     |
 | ------ | ----- | ---------------- | ------------------ | -------------------- | --------------------- | --------------------- | ------------------ | ------------------------------------------------------------------- |

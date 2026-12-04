@@ -166,6 +166,9 @@ function applyReferencedOutcome(row, references) {
     const named = reference.match(subject);
     if (!named) continue;
     const predicate = reference.slice(named.index + named[0].length);
+    if (/^(?:were|was) disqualified from promotion\b/i.test(predicate)) {
+      row.wasPromoted = false;
+    }
     const action = predicate.match(
       /^(?:resigned|(?:were |was )(?:subsequently )?expelled)\b|^(?:were deducted|were docked) [^.!?;]+? and (?:later |subsequently )?(resigned|expelled)\b/i
     );
@@ -290,10 +293,13 @@ export function parseLeagueTableRows($, tableEl, options = {}) {
     row.wasReprieved = wasReprieved(row.notes);
 
     const teamIndex = idxOf('team');
-    // Test-match qualification is shared by winners and losers. The team legend
+    // Test-match and play-off qualification are shared by winners and losers. The team legend
     // records which participants actually went down.
     const useLegend =
-      !suppressPromotionFlags || /\bqualification for test matches\b/i.test(row.notes || '');
+      !suppressPromotionFlags ||
+      /\b(?:qualification for test matches|qualified for second division play-offs)\b/i.test(
+        row.notes || ''
+      );
     if (useLegend && legendMap && teamIndex !== -1 && cellElements[teamIndex]) {
       const symbols = extractLegendSymbols($, $(cellElements[teamIndex]));
       symbols.forEach((symbol) => {

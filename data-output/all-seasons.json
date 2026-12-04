@@ -154306,7 +154306,7 @@
             "goalAverage": null,
             "points": 42,
             "notes": "Qualified for Second Division play-offs",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -154375,6 +154375,7 @@
           }
         ],
         "relegated": [
+          "Chelsea",
           "Portsmouth",
           "Watford",
           "Oxford United"
@@ -295992,10 +295993,10 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-combined",
-    "generatedAt": "2026-12-04T05:03:25.327Z",
-    "gitSha": "a145fa8",
+    "generatedAt": "2026-12-04T05:31:14.602Z",
+    "gitSha": "9eb7691",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-64/data-output/wiki_overview_tables_by_season.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-71/data-output/wiki_overview_tables_by_season.json"
     ],
     "buildOptions": {
       "includeEmpty": false,
