@@ -131,3 +131,54 @@ Before tagging v1:
 - Spot-check any changed lineage-watchlist club against the cited source.
 - Document unresolved ambiguity in release notes rather than encoding a weak
   assertion.
+
+## Tracing an active status to the observed season
+
+In the 2025–26 export, 157 records have `status.current === "active"` with no
+status reason or direct status citation. Their evidence is the open-ended
+`history.trackedMembership` stint with `basis: "observed"`. The v1 status
+object has no basis property. Use `derived.lastSeenSeason` for the observation
+year, find that year in `derived.tierSeasons`, and look up the corresponding
+tier in `data-output/all-seasons.json`. Match the club's observed name to the
+table row and use the tier's `metadata.sourceUrl` to cite its membership.
+This supports participation in that season only. Reviewed status claims carry
+their own reasons and citations. [Sidecar at the recount][status-recount] ·
+[Season input][observed-input] · [2025–26 English football tables][english-tables] ·
+[2025–26 National League tables][national-tables]
+
+## Searching lifecycle events in v1
+
+The schema accepts a string for `history.lifecycleEvents[].type`. A consumer
+searching for failed re-election can match `not-re-elected` (18 table-note
+events) and `notReElected` (2 curated events). For league resignations, match
+`resigned-from-league` (7) and `resigned` (12). The latter includes Worcester
+City's withdrawal from Conference North. The initial audit counted 11 under
+`resigned`. Retain the league, season, original wording and source references
+when displaying a result. The separate types `withdrew`, `expelled` and
+`deniedPromotion` remain independently searchable. [Published event records][status-recount] ·
+[Worcester City history][worcester-history] · [V1 schema][club-schema]
+
+```js
+const types = new Set(['not-re-elected', 'notReElected']);
+const matches = Object.values(clubs).flatMap(({ clubId, history }) =>
+  (history.lifecycleEvents ?? [])
+    .filter((event) => types.has(event.type))
+    .map((event) => ({ clubId, event }))
+);
+```
+
+Release builds list their input files relative to the checkout root in
+`metadata.sourceFiles`. The sidecar path identifies the seed consumed by the
+asset enrichment step, which writes its result to the same path. The season
+input supplies observed membership and competition pauses. The name-history
+evidence file supplies curated periods. [Seed generator][seed-generator] ·
+[Asset enrichment][asset-generator]
+
+[status-recount]: https://github.com/dills122/footy-data-kit/blob/db5162408c277f8fca0b92b94bfc9c399791f2aa/data/club-metadata.json
+[observed-input]: https://github.com/dills122/footy-data-kit/blob/db5162408c277f8fca0b92b94bfc9c399791f2aa/data-output/all-seasons.json
+[club-schema]: https://github.com/dills122/footy-data-kit/blob/db5162408c277f8fca0b92b94bfc9c399791f2aa/schemas/club-metadata.schema.json
+[english-tables]: https://en.wikipedia.org/wiki/2025%E2%80%9326_in_English_football
+[national-tables]: https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League
+[worcester-history]: https://worcestercityfc.org/club-history/
+[seed-generator]: https://github.com/dills122/footy-data-kit/blob/main/wikipedia/data/generate-club-metadata-seed.ts
+[asset-generator]: https://github.com/dills122/footy-data-kit/blob/main/wikipedia/data/generate-club-assets.ts

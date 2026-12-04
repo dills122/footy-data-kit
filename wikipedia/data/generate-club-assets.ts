@@ -197,12 +197,13 @@ export async function generateClubAssets({
   }
 
   const spacing = compact ? 0 : 2;
+  const inputId = path.relative(cwd, inputPath).split(path.sep).join('/');
   const outputData = {
     metadata: buildDatasetMetadata({
       generator: GENERATOR_ID,
-      sourceFiles: buildSourceFiles(inputData, inputPath),
+      sourceFiles: buildSourceFiles(inputData, inputId),
       buildOptions: {
-        input,
+        input: inputId,
         limit,
         clubLimit,
         clubKeys: clubKeys?.length || null,
