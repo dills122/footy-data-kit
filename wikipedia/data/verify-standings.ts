@@ -20,22 +20,51 @@ type Finding = {
 };
 
 export type StandingsException = Finding & { reason: string; status: 'unreviewed' | 'reviewed' };
+// Match the export source URL as well as both totals. The historical pins document the delta.
 export const standingsExceptions: readonly StandingsException[] = [
-  'https://en.wikipedia.org/wiki/1890–91_in_English_football',
-  'https://en.wikipedia.org/wiki/1890-91_Football_League',
-].map((source) => ({
-  id: 'points',
-  season: '1890',
-  tier: 'tier1',
-  division: '',
-  club: 'Sunderland',
-  expected: '25',
-  actual: '23',
-  source,
-  status: 'unreviewed' as const,
-  reason:
-    'Two points deducted for fielding Ned Doig before registration. See https://en.wikipedia.org/wiki/1890%E2%80%9391_Sunderland_A.F.C._season',
-}));
+  {
+    id: 'points',
+    season: '1889',
+    tier: 'tier2',
+    division: '',
+    club: 'Sunderland Albion',
+    expected: '26',
+    actual: '28',
+    source: 'https://en.wikipedia.org/wiki/1889–90_Football_Alliance',
+    status: 'reviewed',
+    reason:
+      'Two points awarded when Birmingham St George’s declined an ordered replay. See https://en.wikipedia.org/w/index.php?oldid=1338138164.',
+  },
+  ...[
+    'https://en.wikipedia.org/wiki/1973–74_in_English_football',
+    'https://en.wikipedia.org/wiki/1973-74_Football_League',
+  ].map((source) => ({
+    id: 'points',
+    season: '1973',
+    tier: 'tier2',
+    division: '',
+    club: 'Preston North End',
+    expected: '32',
+    actual: '31',
+    source,
+    status: 'reviewed' as const,
+    reason:
+      'One point deducted for fielding Dave Carrick before registration. The overview prints 31 (https://en.wikipedia.org/w/index.php?oldid=1340095631). The Football League table template documents the penalty (https://en.wikipedia.org/w/index.php?oldid=1389309038).',
+  })),
+  {
+    id: 'points',
+    season: '1973',
+    tier: 'tier4',
+    division: '',
+    club: 'Scunthorpe United',
+    expected: '40',
+    actual: '42',
+    source: 'https://en.wikipedia.org/wiki/1973–74_in_English_football',
+    status: 'reviewed',
+    reason:
+      'Two points awarded for an unplayed fixture after Exeter failed to attend. See https://en.wikipedia.org/w/index.php?oldid=1340095631.',
+  },
+];
 const overrides: Readonly<Record<number, WikipediaSeasonOutcomeOverride>> =
   WIKIPEDIA_OVERVIEW_SEASON_OUTCOME_OVERRIDES;
 const movements = [
