@@ -1,10 +1,8 @@
-# From v1.2.0 to v2.0
+# From v1.3.0 to v2.0
 
-**Recommendation:** ship v1.3 first. Use it to corroborate lower-tier results, strengthen fixtures and give consumers a pinned v1 release. Reserve v2.0 for changes to how readers join clubs and leagues and interpret movement. Level 7 can follow independently.
+Prepare [v1.4.0](./release-notes/v1.4.0.md) as a compatible minor release. It corrects the five test-match relegations listed as a known limitation in the published [v1.3.0 baseline](./release-notes/v1.3.0.md#known-limitations). The rebuild also restores Notts County’s 1892–93 relegation, bringing the total to five changed season records. Both JSON schemas and the generated club metadata are unchanged. Reserve v2.0 for changes to how readers join clubs and leagues and interpret movement.
 
-## Shipped baseline
-
-[v1.2.0](./release-notes/v1.2.0.md) is the published baseline. The v1.3 batch is merged on main. The release comparison found one changed season, 2018–19, against the [shipped assets](https://github.com/dills122/footy-data-kit/releases/tag/v1.2.0).
+Combined Wikipedia unit and release CLI tests cover 95.21% statements (5,250/5,514), 83.42% branches, 98.94% functions and 97.28% lines. Saved fixtures cover 138/138 starting seasons (100%). [Coverage basis](./next-work.md#coverage-baseline)
 
 ### Completed in the v1.3 batch
 
@@ -16,12 +14,12 @@
 
 ### TypeScript remainder
 
-The overview parser, classic division table selector and header finder, data contracts, persistence, verifiers, diff/notes and club generators already have typed implementations.
+The Wikipedia CLI, utilities, infobox parser, overview parser, classic division table selector and header finder, data contracts, persistence, verifiers, diff/notes and club generators already have typed implementations.
 
 | Order                                 | Remaining JavaScript files (names relative to the indicated directory)                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1. Parser implementations and helpers | `wikipedia/utils.js`; `parser-core/{league-table-parser,page-fetcher}.js` and `parsers/parse-wiki-infobox.js` under `wikipedia/`.                                                                                                                                                                                                                                                                                                                                                                            |
-| 2. Builders then CLI                  | Under `wikipedia/`: `builders/{parse-ext-season-overview-pages,parse-season-pages}.js`, then `cli/{index,shared}.js`. Preserve resumable builds and existing CLI paths.                                                                                                                                                                                                                                                                                                                                      |
+| 1. Parser implementations and helpers | `wikipedia/parser-core/{league-table-parser,page-fetcher}.js`.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 2. Builders                           | Under `wikipedia/`: `builders/{parse-ext-season-overview-pages,parse-season-pages}.js`. Preserve resumable builds and existing CLI paths.                                                                                                                                                                                                                                                                                                                                                                    |
 | 3. Release and site tooling           | Under `scripts/`: `build-docs-site.js`, `create-jsonhero-release-links.js`, `minify-json.js`, `release-dry-run-data.js`, `report-integration-coverage.js`. `validate-release-notes.js` already fronts TypeScript.                                                                                                                                                                                                                                                                                            |
 | Retain compatible entry points        | Under `wikipedia/`: `config.js`, `data/assets/club-assets.js`, and `data/{build-release-notes,club-identity-config,combine-output-files,compare-football-data,data-quality-config,dataset-store,generate-club-assets,generate-club-metadata-seed,suggest-club-status-reasons,verify-club-continuity,verify-football-data,verify-json-schemas}.js` front typed modules. Keep `data/verify-json-schemas-loader.js` working on supported Node versions. `shared/{index,utils}.js` are public import boundaries. |
 
@@ -29,7 +27,7 @@ Use separate behavior-preserving PRs with strict typecheck, focused fixtures and
 
 ## Release gates
 
-**v1.3 — compatible hardening.** Review the Aldershot fix and reprieve fixtures against the revision ledger. Review the four non-license crest findings and confirm credential ownership, expiry and rotation before the pre-release merge. Statement coverage on the combined candidate is below the 95% target.
+**v1.4 — compatible corrections.** Check the five changed seasons against the published v1.3.0 assets. Confirm credential ownership, expiry and repository permissions before merging the pre-release PR.
 
 **Done for v1.3:** both existing schemas accept regenerated assets, legacy readers and CLI paths pass fixtures, and each changed row or metadata record has an explained diff. Run unit/integration tests, typecheck, lint, formatting, data verification, release checks and the clean rebuild dry run. Review notes against the diff before tagging. Consumers can continue reading v1 fields and pin the v1.3 assets.
 
@@ -51,14 +49,14 @@ These are proposed requirements. The fixture column specifies evidence to build 
 
 ## Parallel work and handoffs
 
-- **Parser and fixture owners** deliver the upcoming Aldershot correction, preserve pandemic reprieves and capture the two 2004–05 cases before deciding whether to change the flags. [Disputed rows](./source-audit-v1.3.md#disputed-rows-and-owner-hand-off)
-- **Release integrator** reviews the rebuilt season and sidecar assets, checksums and row-level diff against v1.2.0. The v1.2.0 shipped diff and authored notes disagree on changed seasons, so verify the comparison baseline before accepting a generated draft. Refresh the [provisional measurements](./next-work.md#coverage-baseline) last.
+- **Parser and fixture owners** preserve the shipped Aldershot correction and pandemic reprieves, and review the two 2004–05 cases before deciding whether to change the flags. [Disputed rows](./source-audit-v1.3.md#disputed-rows-and-owner-hand-off)
+- **Release integrator** reviews the rebuilt season and sidecar assets, checksums and row-level diff against the published v1.3.0 assets. See the [candidate measurements](./next-work.md#coverage-baseline).
 - **Release tooling owner** rehearses credential rotation and verifies storage permissions and checksums before staging idempotent uploads. Upload the manifest last and update indexes after verification. [Archive plan](./cloudflare-r2-release-archive-plan.md)
 - **Metadata and contract owners** use the cited history inputs to review duplicate observations and precedence, and prepare paired v1/v2 fixtures for the schema decisions above. The site owner can build version selection and reader adapters against the agreed pairs.
 
 ## Maintainer decisions
 
-1. **Ship v1.3 first or go directly to v2?** Ship v1.3 first for a vetted, schema-compatible migration baseline.
+1. **Which release comes next?** Ship the compatible v1.4 corrections before implementing the proposed v2 contracts.
 2. **Which changes warrant v2?** Require row and league identities and formalize final movement. Include history overrides only once provenance and precedence pass the fixture gate. Keep wartime enrichment compatible where the existing season record suffices.
 3. **Include true level 7?** Defer until a complete representative season and its level 6 transitions have been vetted.
 4. **Which version should the consumer site open?** Default to the latest stable tag, show the selected data version, and retain a pinned v1.3 view when v2 launches.

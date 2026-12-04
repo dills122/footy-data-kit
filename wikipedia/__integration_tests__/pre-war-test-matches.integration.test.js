@@ -11,6 +11,7 @@ const overview = !sources || sources.has('overview') ? describe : describe.skip;
 
 // Departures independently pinned by the early promotion checkpoint suite.
 const departures = [
+  [1892, 'Notts County'],
   [1893, 'Darwen'],
   [1893, 'Newton Heath'],
   [1894, 'Liverpool'],

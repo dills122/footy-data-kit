@@ -1,5 +1,13 @@
 [
   {
+    "tag": "v1.4.0",
+    "title": "First Division test-match relegations",
+    "date": "2026-12-03",
+    "type": "data",
+    "schemaCompatibility": "compatible",
+    "summary": "Records six First Division relegations after test matches in five seasons from 1892–93 through 1896–97. Both JSON schemas are unchanged."
+  },
+  {
     "tag": "v1.3.0",
     "title": "Aldershot Town’s National League reprieve",
     "date": "2026-12-02",

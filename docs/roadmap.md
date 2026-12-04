@@ -33,12 +33,12 @@ Operating principles:
 
 ## Current Baseline
 
-[v1.2.0](./release-notes/v1.2.0.md) shipped the tier 5/6 audit, historical movement corrections, fixture expansion and TypeScript migration. The [next release plan](./next-release-plan.md) proposes v1.3 and the path to v2.0.
+[v1.3.0](./release-notes/v1.3.0.md) shipped the Aldershot reprieve. The [v1.4.0 candidate](./release-notes/v1.4.0.md) resolves its remaining movement limitation: five missing pre-WWI test-match relegations. The rebuild also restored Notts County’s 1892–93 relegation.
 
 - The overview scraper supplies the maintained dataset. Data checks cover schema shape, standings, club membership across seasons and historical absence reasons.
 - Release automation checks rebuild completeness, generates diffs, publishes assets and deploys docs.
 - Row-level administrative outcomes use `outcomeStatus`. The audit distinguishes same-level placements, denied promotions, reprieves and club closures.
-- The [coverage baseline](./next-work.md#coverage-baseline) holds the v1.3.0 release candidate measurements.
+- Combined Wikipedia unit and release CLI tests cover 95.21% statements (5,250/5,514), 83.42% branches, 98.94% functions and 97.28% lines. Saved fixtures cover 138/138 starting seasons (100%). [Coverage basis](./next-work.md#coverage-baseline)
 - Strict TypeScript now covers shared config, season rules, schema verification, persistence, normalizers, the overview parser, release diff and notes, football-data and club continuity verification, and club metadata and asset generation. Several parser and builder implementations remain JavaScript.
 - Club metadata has a documented v1 contract and audit boundary, including which
   fields are generated observations, curated/source-backed history, derived
@@ -259,11 +259,11 @@ TypeScript:
 
 - **Tier 5/6 vetting — partial.** The audit covers 1979–2025, with corrected standings and fixtures for the disputed outcomes. Later modern checks used saved standings and subsequent membership after live comparisons reached 2016–17. The v1.3 audit subsequently checked the outstanding seasons.
 - **Weird cases and season matrix — expanded.** Fixtures cover elections, war boundaries, regional splits and transfers, playoff and restructure placements, deductions, reprieves, expulsions and COVID points per game. New cases compare adjacent seasons and check early promotion build finalization. The fixture inventory measures the starting seasons represented.
-- **Maintained-code coverage — below target.** The v1.2 release missed the statement target. The v1.3 test batch subsequently met it.
+- **Maintained-code coverage — below target.** The v1.2 release missed the statement target. The v1.4 candidate subsequently met it.
 - **TypeScript — core paths covered.** Data contracts, shared config, normalization, persistence and the Wikipedia data verifiers now have strict implementations. Remaining JavaScript parser and builder boundaries are follow-up work.
 - **Validation.** See the [v1.2.0 release notes](./release-notes/v1.2.0.md) for the shipped baseline.
 
-## V1.3 batch on main
+## V1.3 (Released)
 
 - The v1.3.0 candidate measured 93.74% statements (5,099/5,439), 81.95% branches, 97.56% functions and 95.82% lines. The 95% target was missed. Jest collects JavaScript and TypeScript under `wikipedia/` and `scripts/`, excluding test directories, two type-only models and five archived CSV scripts. Two new release CLIs contributed 74 statements. A separate Node suite tests those CLIs. Saved fixtures cover 138/138 starting seasons (100%) and every structural category below. [Coverage baseline](./next-work.md#coverage-baseline)
 - The classic First and Second Division table selector and header finder now use strict TypeScript and retain their JavaScript exports. [Parser migration](https://github.com/dills122/footy-data-kit/pull/110)

@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-overview",
-    "generatedAt": "2026-12-04T00:18:33.554Z",
-    "gitSha": "0ae1e79",
+    "generatedAt": "2026-12-04T01:22:41.177Z",
+    "gitSha": "da26a12",
     "buildOptions": {
       "startYear": 1888,
       "endYear": 2025,
@@ -1719,7 +1719,9 @@
       "seasonInfo": {
         "season": 1892,
         "table": [],
-        "relegated": [],
+        "relegated": [
+          "Notts County"
+        ],
         "promoted": [
           "Sheffield United",
           "Darwen"
@@ -2014,7 +2016,7 @@
             "goalAverage": 0.869,
             "points": 24,
             "notes": "Qualification for test matches",
-            "wasRelegated": false,
+            "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
             "wasReElected": false,
@@ -2062,7 +2064,9 @@
             "outcomeStatus": null
           }
         ],
-        "relegated": [],
+        "relegated": [
+          "Notts County"
+        ],
         "promoted": [],
         "metadata": {
           "source": "wikipedia-overview",

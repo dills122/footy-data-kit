@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>v1.4.0 release notes | footy-data-kit</title>
+    <meta
+      name="description"
+      content="Records six First Division relegations after test matches in five seasons from 1892–93 through 1896–97. Both JSON schemas are unchanged."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <p class="eyebrow">release notes</p>
+        <h1>v1.4.0</h1>
+        <p class="lede">
+          Records six First Division relegations after test matches in five seasons from 1892–93
+          through 1896–97. Both JSON schemas are unchanged.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Release</h2>
+        <ul class="release-meta">
+          <li><span>title</span><strong>First Division test-match relegations</strong></li>
+          <li><span>date</span><strong>2026-12-03</strong></li>
+          <li><span>type</span><strong>data</strong></li>
+          <li><span>schema</span><strong>compatible</strong></li>
+        </ul>
+      </section>
+
+      <section class="panel release-notes-body">
+        <h2>Summary</h2>
+        <p>
+          The early First Division tables now show which clubs went down after playing a test match
+          to decide their division for the following season.
+        </p>
+        <h2>Data Changes</h2>
+        <p>Season comparison: 138 before, 138 after, 0 added, 0 removed, 5 changed.</p>
+        <p>
+          Notts County (1892–93), Darwen and Newton Heath (1893–94), Liverpool (1894–95), Small
+          Heath (1895–96) and Burnley (1896–97) all played in the Second Division the next season.
+          Each now has <code>wasRelegated: true</code> and appears in the First Division’s
+          relegation list. Accrington’s 1892–93 departure remains a resignation. Positions and
+          points are unchanged. This resolves the limitation documented in v1.3.0.
+        </p>
+        <h2>Compatibility</h2>
+        <p>Both JSON schemas are unchanged. Existing v1 readers need no migration.</p>
+        <h2>Parser and Verification</h2>
+        <p>
+          Ten cited history events document eight more clubs. All 375 club records match v1.3.0.
+        </p>
+        <p>
+          The Wikipedia CLI now uses TypeScript, and the R2 archive tooling can rehearse and verify
+          a release offline.
+        </p>
+        <p>
+          Combined Wikipedia unit and native release CLI tests covered 5,250/5,514 statements
+          (95.21%). The measurement counts JavaScript and TypeScript under
+          <code>wikipedia/</code> and <code>scripts/</code>, excluding test directories, two
+          type-only models and five archived CSV scripts. Separately, saved fixtures cover 138/138
+          starting seasons (100%), from 1888–89 through 2025–26.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Links</h2>
+        <nav class="link-grid" aria-label="release links">
+          <a class="button-link button-link--secondary" href="./index.html">release history</a>
+          <a class="button-link button-link--secondary" href="../index.html">docs home</a>
+          <a
+            class="button-link button-link--secondary"
+            href="https://github.com/dills122/footy-data-kit/releases/tag/v1.4.0"
+            >github release</a
+          >
+          <a
+            class="button-link button-link--primary"
+            href="https://github.com/dills122/footy-data-kit/releases/download/v1.4.0/footy-data-kit-v1.4.0-data.zip"
+            >data zip</a
+          >
+        </nav>
+      </section>
+
+      <footer>
+        <span>v1.4.0</span>
+        <a href="./index.html">release history</a>
+      </footer>
+    </main>
+  </body>
+</html>
