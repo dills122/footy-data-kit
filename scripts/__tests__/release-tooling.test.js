@@ -71,6 +71,17 @@ test('archive rehearsal orders and verifies immutable objects across reruns', (t
   const raw = '{"metadata":{"schemaVersion":1},"seasons":{"1888":{}}}';
   writeFileSync(join(dir, name), raw);
   writeFileSync(join(dir, 'notes.md'), 'Notes');
+  const assets = join(dir, 'downloaded');
+  mkdirSync(assets);
+  writeFileSync(join(assets, name), raw);
+  const rehearsal = JSON.parse(run('rehearse-archive.js', ['v1.2.0', assets], dir));
+  assert.deepEqual(rehearsal, {
+    tag: 'v1.2.0',
+    verified: 3,
+    assets: 1,
+    seasons: 1,
+    rerun: 'all skipped',
+  });
   const prefix = join(dir, 'snapshot');
   mkdirSync(prefix);
   const cli = (args) => run('archive-release.js', args, dir);
