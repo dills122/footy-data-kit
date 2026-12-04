@@ -89,22 +89,35 @@ test('checks movement flags, division lists, source notes and configured counts'
   ).toContainEqual(expect.objectContaining({ id: 'promoted-list', club: 'B', division: 'north' }));
 });
 
-test('an exception only matches its documented observation', () => {
-  const dataset = {
-    seasons: {
-      1890: {
-        tier1: {
-          metadata: { sourceUrl: 'https://en.wikipedia.org/wiki/1890–91_in_English_football' },
-          table: [row('Sunderland', { won: 12, drawn: 1, points: 23 })],
-        },
-      },
-    },
-  };
-  expect(ids(verifyStandings(dataset, []))).toContain('points');
-  expect(ids(verifyStandings(dataset))).not.toContain('points');
-  dataset.seasons[1890].tier1.table[0].points = 22;
-  expect(ids(verifyStandings(dataset))).toContain('points');
-});
+test.each(['all-seasons', 'wiki_promotion_relegations_by_season'])(
+  'recognizes the Sunderland deduction in %s',
+  (file) => {
+    const { seasons } = JSON.parse(
+      fs.readFileSync(new URL('../../data-output/' + file + '.min.json', import.meta.url), 'utf8')
+    );
+    const tier1 = seasons[1890].tier1;
+    const club = tier1.table.find((row) => row.team === 'Sunderland');
+    const dataset = { seasons: { 1890: { tier1: { ...tier1, table: [club] } } } };
+    expect(ids(verifyStandings(dataset, []))).toContain('points');
+    expect(ids(verifyStandings(dataset))).not.toContain('points');
+    club.points = 22;
+    expect(ids(verifyStandings(dataset))).toContain('points');
+  }
+);
+
+test.failing(
+  'the 1890 promotion export should have distinct first and second tier memberships',
+  () => {
+    const { seasons } = JSON.parse(
+      fs.readFileSync(
+        new URL('../../data-output/wiki_promotion_relegations_by_season.min.json', import.meta.url),
+        'utf8'
+      )
+    );
+    const clubs = (tier) => seasons[1890][tier].table.map((row) => row.team).sort();
+    expect(clubs('tier2')).not.toEqual(clubs('tier1'));
+  }
+);
 
 test('CLI reports findings by default and fails in strict mode', () => {
   const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});

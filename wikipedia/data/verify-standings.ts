@@ -21,20 +21,21 @@ type Finding = {
 
 export type StandingsException = Finding & { reason: string; status: 'unreviewed' | 'reviewed' };
 export const standingsExceptions: readonly StandingsException[] = [
-  {
-    id: 'points',
-    season: '1890',
-    tier: 'tier1',
-    division: '',
-    club: 'Sunderland',
-    expected: '25',
-    actual: '23',
-    source: 'https://en.wikipedia.org/wiki/1890–91_in_English_football',
-    status: 'unreviewed',
-    reason:
-      'Two points deducted for fielding Ned Doig before registration. See https://en.wikipedia.org/wiki/1890%E2%80%9391_Sunderland_A.F.C._season',
-  },
-];
+  'https://en.wikipedia.org/wiki/1890–91_in_English_football',
+  'https://en.wikipedia.org/wiki/1890-91_Football_League',
+].map((source) => ({
+  id: 'points',
+  season: '1890',
+  tier: 'tier1',
+  division: '',
+  club: 'Sunderland',
+  expected: '25',
+  actual: '23',
+  source,
+  status: 'unreviewed' as const,
+  reason:
+    'Two points deducted for fielding Ned Doig before registration. See https://en.wikipedia.org/wiki/1890%E2%80%9391_Sunderland_A.F.C._season',
+}));
 const overrides: Readonly<Record<number, WikipediaSeasonOutcomeOverride>> =
   WIKIPEDIA_OVERVIEW_SEASON_OUTCOME_OVERRIDES;
 const movements = [

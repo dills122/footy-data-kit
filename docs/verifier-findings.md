@@ -6,6 +6,8 @@ Run `pnpm wiki:verify` to report warnings or `node wikipedia/data/verify-footbal
 
 The season-rule configuration currently gives explicit tier counts for 1989 tier 2 and 2019 tiers 3 and 4. Elsewhere the verifier compares individual movements with membership when the adjacent level is covered. The Alliance Premier League awarded two points for a home win and three for an away win from 1983–84 through 1985–86. Total wins in the export constrain the possible points to that interval. [League announcement](https://www.wfchistory.com/wp-content/uploads/2020/06/19830823_Wealdstone_v_Yeovil_Town_Match_Programme.pdf#page=15)
 
+The 1890–91 promotion export repeats the entire tier 1 club list in tier 2, including Sunderland. Tier 2 should describe a distinct competition. The two-point registration deduction applies to Sunderland in tier 1 on both source pages. The duplicate tier 2 row remains open and has a separate expected-failure membership test. [Football League revision 1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719)
+
 ## Open observations
 
 | Season | Tier  | Division         | Club                    | Check                | Expected              | Actual                | Exports            | Source revision                                                     |
@@ -281,7 +283,6 @@ The season-rule configuration currently gives explicit tier counts for 1989 tier
 | 1890   | tier1 | —                | Wolverhampton Wanderers | relegated-membership | outside tier2         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier1 | —                | Bolton Wanderers        | relegated-membership | outside tier2         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier1 | —                | Blackburn Rovers        | relegated-membership | outside tier2         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
-| 1890   | tier1 | —                | Sunderland              | points               | 25                    | 23                    | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier1 | —                | Sunderland              | relegated-membership | outside tier2         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier1 | —                | Burnley                 | relegated-membership | outside tier2         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
 | 1890   | tier1 | —                | Aston Villa             | relegated-membership | outside tier2         | present               | promotion          | [1367075719](https://en.wikipedia.org/w/index.php?oldid=1367075719) |
