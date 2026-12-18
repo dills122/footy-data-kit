@@ -600,6 +600,59 @@ describe('parseOverviewLeagueTables', () => {
     expect(seasonRecord.tier2.promoted).toEqual([]);
   });
 
+  // Football League revisions 1372347065 (5–0) and 1391255893 (4–0).
+  const originalPair = [
+    {
+      pos: 3,
+      team: 'Wolverhampton Wanderers',
+      goalsFor: 51,
+      goalsAgainst: 37,
+      goalDifference: 14,
+      goalAverage: 1.378,
+    },
+    {
+      pos: 8,
+      team: 'Everton',
+      goalsFor: 35,
+      goalsAgainst: 47,
+      goalDifference: -12,
+      goalAverage: 0.745,
+    },
+  ];
+  const editedPair = [
+    { ...originalPair[0], goalsFor: 50, goalDifference: 13, goalAverage: 1.351 },
+    { ...originalPair[1], goalsAgainst: 46, goalDifference: -11, goalAverage: 0.761 },
+  ];
+
+  function buildLeague(rows, year = 1888) {
+    return buildSeasonOverviewSeasonRecord({
+      seasonKey: String(year),
+      seasonYear: year,
+      seasonSlug: year + '–' + String(year + 1).slice(-2) + '_in_English_football',
+      tables: [{ title: 'The Football League', id: 'The_Football_League', tableIndex: 0, rows }],
+    });
+  }
+
+  test('restores only the disputed 1888 goal and accepts an upstream restoration', () => {
+    const source = editedPair.map((row) => ({ ...row, goalDifference: null }));
+    const leader = { pos: 1, team: 'Preston North End', played: 22, points: 40 };
+    expect(buildLeague([leader, ...source]).tier1.table).toMatchObject([leader, ...originalPair]);
+    expect(buildLeague(editedPair).tier1.table).toMatchObject(originalPair);
+    expect(buildLeague(originalPair).tier1.table).toMatchObject(originalPair);
+    expect(buildLeague(editedPair, 1889).tier1.table).toMatchObject(editedPair);
+  });
+
+  test.each([
+    ['mixed revisions', [originalPair[0], editedPair[1]]],
+    ['missing Everton', [editedPair[0]]],
+    ['duplicate Wolves', [...editedPair, editedPair[0]]],
+    ['different goals', [editedPair[0], { ...editedPair[1], goalsFor: 36 }]],
+    ['different average', [{ ...editedPair[0], goalAverage: 1.35 }, editedPair[1]]],
+    ['inconsistent goal difference', [editedPair[0], { ...editedPair[1], goalDifference: -10 }]],
+  ])('rejects unexpected 1888 data (%s)', (_, rows) => {
+    expect(() => buildLeague(rows)).toThrow(/WIKI-SRC-0003/);
+  });
+
   test('keeps the single 1888 Football League table as tier1', () => {
     const seasonRecord = buildSeasonOverviewSeasonRecord({
       seasonKey: '1888',
@@ -610,7 +663,7 @@ describe('parseOverviewLeagueTables', () => {
           title: 'The Football League',
           id: 'The_Football_League',
           tableIndex: 0,
-          rows: [{ pos: 1, team: 'Preston North End', played: 22, points: 40 }],
+          rows: [{ pos: 1, team: 'Preston North End', played: 22, points: 40 }, ...originalPair],
         },
       ],
     });
