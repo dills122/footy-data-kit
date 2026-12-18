@@ -20,7 +20,7 @@ repository User-Agent and reads revision IDs from HTML. This pins the rendering
 used for the committed exports. The library API can render deduction notes
 differently and hides rate-limit headers. HTTP 429 waits for the greater of Retry-After (seconds
 or HTTP date) and 1, 2 or 4 seconds, plus up to 999 ms jitter. After three retries
-the run stops fetching. Let a rate limit clear before retrying.
+or a requested wait above five minutes, the run stops fetching without retrying early. Let a rate limit clear before retrying.
 
 ## Reading a failure
 
@@ -30,7 +30,7 @@ The job summary previews five groups and five source links. A missing file or
 fetch failure calls for investigating the rebuild before accepting any changes.
 A failed setup, invalid JSON or timeout can prevent report creation.
 
-The [draft-07 report schema](../schemas/wiki-drift.schema.json) defines version 1.
+The [draft-07 report schema](../scripts/wiki-drift.schema.json) defines version 1.
 
 - `version` is the integer 1. `drift` is true when at least one group differs.
   `missing` lists unavailable rebuilt files. The comparator exits 2 for missing files,

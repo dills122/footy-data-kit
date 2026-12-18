@@ -9,7 +9,7 @@ import { fetchHtmlForSlug } from '../utils.js';
 import { WIKIPEDIA_DEFAULT_USER_AGENT } from '../config.js';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const schema = read('schemas/wiki-drift.schema.json');
+const schema = read('scripts/wiki-drift.schema.json');
 const validate = new Ajv().compile(schema);
 const files = schema.definitions.file.enum;
 const season = { tier1: { table: [{ gf: 51, ga: 47 }] } };
@@ -112,6 +112,7 @@ test('retry delay respects HTTP dates, seconds and exponential fallback with jit
   jest.spyOn(Date, 'now').mockReturnValue(0);
   jest.spyOn(Math, 'random').mockReturnValue(0.5);
   expect(retryDelay(new Date(9000).toUTCString(), 0)).toBe(9500);
+  expect(retryDelay('300', 0)).toBe(300500);
   expect(retryDelay('10', 0)).toBe(10500);
   expect(retryDelay('bad', 2)).toBe(4500);
 });
@@ -136,11 +137,11 @@ test('reads MediaWiki revision metadata and propagates article errors', async ()
   expect(read(log).id).toBe('123');
   await expect(fetchHtmlForSlug('Missing')).rejects.toThrow('404');
 });
-test('stops subsequent requests when Retry-After exceeds timer capacity', async () => {
+test('stops subsequent requests when Retry-After exceeds five minutes', async () => {
   process.env.WIKI_DRIFT_REVISIONS = log;
   const fetch = jest
     .spyOn(globalThis, 'fetch')
-    .mockResolvedValue(new Response(null, { status: 429, headers: { 'retry-after': '3000000' } }));
+    .mockResolvedValue(new Response(null, { status: 429, headers: { 'retry-after': '3600' } }));
   await expect(fetchHtmlForSlug('League')).rejects.toThrow('retry limit');
   await expect(fetchHtmlForSlug('Other')).rejects.toThrow('stopped');
   expect(fetch).toHaveBeenCalledTimes(1);

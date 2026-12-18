@@ -2,9 +2,12 @@ import { appendFileSync, existsSync } from 'node:fs';
 import { WIKIPEDIA_DEFAULT_USER_AGENT, WIKIPEDIA_FETCH_DELAY_MS } from './config.js';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+const MAX_RETRY_WAIT_MS = 5 * 60 * 1000;
+
 export function retryDelay(header: string | null, attempt: number) {
   const seconds = Number(header);
   const delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(header!) - Date.now();
+  if (delay > MAX_RETRY_WAIT_MS) return null;
   return (
     Math.max(delay || 0, WIKIPEDIA_FETCH_DELAY_MS * 2 ** attempt) + Math.floor(Math.random() * 1000)
   );
@@ -22,7 +25,7 @@ async function request(url: string, log: string) {
     if (response.status !== 429) return response;
     await response.body?.cancel();
     const delay = retryDelay(response.headers.get('retry-after'), attempt);
-    if (attempt >= 3 || delay > 2147483647) {
+    if (attempt >= 3 || delay === null) {
       appendFileSync(stop, '429\n');
       throw new Error('Wikipedia HTTP 429 retry limit');
     }
