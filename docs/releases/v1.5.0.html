@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>v1.5.0 release notes | footy-data-kit</title>
+    <meta
+      name="description"
+      content="Corrects standings and movement in 52 seasons and adds cited name histories for 77 clubs. Both JSON schemas are unchanged."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <p class="eyebrow">release notes</p>
+        <h1>v1.5.0</h1>
+        <p class="lede">
+          Corrects standings and movement in 52 seasons and adds cited name histories for 77 clubs.
+          Both JSON schemas are unchanged.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Release</h2>
+        <ul class="release-meta">
+          <li>
+            <span>title</span><strong>Points deductions, relegations and club histories</strong>
+          </li>
+          <li><span>date</span><strong>2026-12-18</strong></li>
+          <li><span>type</span><strong>data</strong></li>
+          <li><span>schema</span><strong>compatible</strong></li>
+        </ul>
+      </section>
+
+      <section class="panel release-notes-body">
+        <h2>Summary</h2>
+        <p>Standings explain more deductions, relegations and reprieves.</p>
+        <h2>Data Changes</h2>
+        <p>Season comparison: 138 before, 138 after, 0 added, 0 removed, 52 changed.</p>
+        <ul>
+          <li>
+            Chelsea join the 1987–88 First Division relegation list after losing the play-off.
+            Tables record Conference reprieves and show that Aldershot (1991–92) and Maidstone
+            United (1992–93) resigned and folded.
+          </li>
+          <li>
+            Notes record deductions, including Conference penalties during 2004–17. The 1920–21
+            Third Division regains all 22 goal averages.
+          </li>
+          <li>
+            The 1890–91 table records Stoke and Darwen’s election. The promotion export corrects
+            promotion and relegation lists for seasons starting in 1888–96, 1987 and 1989.
+          </li>
+        </ul>
+        <p>
+          <strong>Metadata changes.</strong> The 375 records include 172 cited name periods for 77
+          clubs, status research for 117 clubs, corrected relationships and season-specific aliases.
+          Status evidence is documented, lifecycle terms standardized and source paths portable.
+          Separate research adds 23 cited lineage events. Repository crest data flags placeholders.
+        </p>
+        <h2>Compatibility</h2>
+        <p>
+          Both schemas are unchanged. Deductions can stand alone in <code>notes</code> or append
+          <code>; N points deducted</code>.
+        </p>
+        <h2>Parser and Verification</h2>
+        <p>
+          Audits covered every tier 3–4 row and every 2004–17 tier 5–6 row. New checks verify
+          arithmetic, order and movement.
+        </p>
+        <p>
+          Wikipedia unit and release CLI tests covered 5,539/5,795 statements (95.58%) across
+          JavaScript and TypeScript in <code>wikipedia/</code> and <code>scripts/</code>, excluding
+          tests, two type-only models and five archived CSV scripts. Saved fixtures cover 138/138
+          seasons.
+        </p>
+        <h2>Known Limitations</h2>
+        <p>
+          One Solihull Moors point remains unexplained in 2012–13 (<a
+            href="https://github.com/dills122/footy-data-kit/issues/162"
+            >#162</a
+          >). V1 cannot represent play-off ineligibility or cross-division finals. Both await v2.
+          Level 7 remains outside coverage.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Links</h2>
+        <nav class="link-grid" aria-label="release links">
+          <a class="button-link button-link--secondary" href="./index.html">release history</a>
+          <a class="button-link button-link--secondary" href="../index.html">docs home</a>
+          <a
+            class="button-link button-link--secondary"
+            href="https://github.com/dills122/footy-data-kit/releases/tag/v1.5.0"
+            >github release</a
+          >
+          <a
+            class="button-link button-link--primary"
+            href="https://github.com/dills122/footy-data-kit/releases/download/v1.5.0/footy-data-kit-v1.5.0-data.zip"
+            >data zip</a
+          >
+        </nav>
+      </section>
+
+      <footer>
+        <span>v1.5.0</span>
+        <a href="./index.html">release history</a>
+      </footer>
+    </main>
+  </body>
+</html>
