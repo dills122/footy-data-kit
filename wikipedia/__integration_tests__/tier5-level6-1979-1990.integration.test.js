@@ -32,6 +32,7 @@ const tables = new Map(
 );
 
 const sourceStatuses = new Map([
+  ['resigned to the wessex league', 'resigned'],
   ['reprieved from relegation', 'reprieved'],
   ['demoted to division one', 'demoted'],
   ['demoted to the southern league premier division', 'demoted'],

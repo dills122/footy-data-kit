@@ -144785,7 +144785,7 @@
             "goalDifference": -31,
             "goalAverage": null,
             "points": 33,
-            "notes": "Relegation to the Northern Premier League",
+            "notes": "Relegation to the Northern Premier League; 1 point deducted",
             "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
@@ -149469,7 +149469,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               },
               {
                 "pos": 17,
@@ -176228,7 +176228,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               }
             ],
             "relegated": [
@@ -191561,7 +191561,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               },
               {
                 "pos": 14,
@@ -295993,10 +295993,10 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-combined",
-    "generatedAt": "2026-12-04T05:31:14.602Z",
-    "gitSha": "9eb7691",
+    "generatedAt": "2026-12-18T19:59:32.842Z",
+    "gitSha": "55505fe",
     "sourceFiles": [
-      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-71/data-output/wiki_overview_tables_by_season.json"
+      "/Users/dsteele/.ao/data/worktrees/footy-data-kit/footy-data-kit-73/data-output/wiki_overview_tables_by_season.json"
     ],
     "buildOptions": {
       "includeEmpty": false,

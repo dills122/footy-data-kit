@@ -2,8 +2,8 @@
   "metadata": {
     "schemaVersion": 1,
     "generator": "wikipedia-overview",
-    "generatedAt": "2026-12-04T05:03:23.709Z",
-    "gitSha": "a145fa8",
+    "generatedAt": "2026-12-18T19:59:27.720Z",
+    "gitSha": "55505fe",
     "buildOptions": {
       "startYear": 1888,
       "endYear": 2025,
@@ -144797,7 +144797,7 @@
             "goalDifference": -31,
             "goalAverage": null,
             "points": 33,
-            "notes": "Relegation to the Northern Premier League",
+            "notes": "Relegation to the Northern Premier League; 1 point deducted",
             "wasRelegated": true,
             "wasPromoted": false,
             "isExpansionTeam": false,
@@ -149481,7 +149481,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               },
               {
                 "pos": 17,
@@ -176240,7 +176240,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               }
             ],
             "relegated": [
@@ -191573,7 +191573,7 @@
                 "isExpansionTeam": false,
                 "wasReElected": false,
                 "wasReprieved": false,
-                "outcomeStatus": null
+                "outcomeStatus": "resigned"
               },
               {
                 "pos": 14,
