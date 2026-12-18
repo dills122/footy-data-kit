@@ -174,6 +174,10 @@ export function cellText($: CheerioAPI, cell: Parameters<CheerioAPI>[0]) {
 // 2) wikipedia.html(slug)
 // 3) direct GET of https://en.wikipedia.org/wiki/<encoded slug>
 export async function fetchHtmlForSlug(slug: string) {
+  if (process.env.WIKI_DRIFT_REVISIONS) {
+    const { fetchDriftHtml } = await import('./drift-fetch.ts');
+    return fetchDriftHtml(slug, process.env.WIKI_DRIFT_REVISIONS);
+  }
   const wikipedia = await getWikipediaClient();
 
   // 1) try page().html()
