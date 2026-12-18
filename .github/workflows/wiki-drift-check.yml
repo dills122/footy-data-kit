@@ -1,0 +1,48 @@
+name: Wikipedia Drift Check
+
+on:
+  schedule:
+    - cron: '23 4 * * 3,6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki-drift-check
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rebuild and verify release data
+        id: rebuild
+        env:
+          WIKI_DRIFT_REVISIONS: ${{ runner.temp }}/revisions.jsonl
+        run: |
+          pnpm release:dry-run-data --output "$RUNNER_TEMP/rebuilt"
+          test ! -f "$WIKI_DRIFT_REVISIONS.blocked"
+      - name: Compare even if release verification failed
+        if: ${{ !cancelled() && steps.rebuild.outcome != 'skipped' }}
+        env:
+          WIKI_DRIFT_REVISIONS: ${{ runner.temp }}/revisions.jsonl
+        run: node scripts/wiki-drift.ts "$RUNNER_TEMP/rebuilt"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: wiki-drift
+          path: wiki-drift.json
+          if-no-files-found: error

@@ -174,6 +174,11 @@ export function cellText($: CheerioAPI, cell: Parameters<CheerioAPI>[0]) {
 // 2) wikipedia.html(slug)
 // 3) direct GET of https://en.wikipedia.org/wiki/<encoded slug>
 export async function fetchHtmlForSlug(slug: string) {
+  const url = buildWikipediaArticleUrl(encodeURIComponent(slug));
+  if (process.env.WIKI_DRIFT_REVISIONS) {
+    const { fetchDriftHtml } = await import('./drift-fetch.ts');
+    return fetchDriftHtml(url, slug, process.env.WIKI_DRIFT_REVISIONS);
+  }
   const wikipedia = await getWikipediaClient();
 
   // 1) try page().html()
@@ -198,7 +203,6 @@ export async function fetchHtmlForSlug(slug: string) {
   }
 
   // 3) direct fetch of the article HTML
-  const url = buildWikipediaArticleUrl(encodeURIComponent(slug));
   const headers = {
     'User-Agent': process.env.WIKIPEDIA_USER_AGENT || WIKIPEDIA_DEFAULT_USER_AGENT,
   };
