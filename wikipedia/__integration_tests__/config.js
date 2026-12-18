@@ -1002,7 +1002,7 @@ export const testPages = /** @type {TestPages} */ ([
     source: 'overview',
     tests: {
       promoted: ['Millwall', 'Aston Villa', 'Middlesbrough'],
-      relegated: ['Portsmouth', 'Watford', 'Oxford United'],
+      relegated: ['Chelsea', 'Portsmouth', 'Watford', 'Oxford United'],
       tableEntries: [
         {
           tier: 'tier1',
