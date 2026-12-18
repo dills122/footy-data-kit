@@ -83,7 +83,7 @@
   ],
   "latestRelease": {
     "tag": "v1.5.0",
-    "summary": "Corrects standings and movement in 52 seasons and adds cited name histories for 77 clubs. Both JSON schemas are unchanged.",
+    "summary": "Corrects standings and promotion and relegation lists and adds cited name histories for 77 clubs. Both JSON schemas are unchanged.",
     "notesUrl": "https://github.com/dills122/footy-data-kit/releases/latest",
     "zipUrl": "https://github.com/dills122/footy-data-kit/releases/latest/download/footy-data-kit-v1.5.0-data.zip"
   },

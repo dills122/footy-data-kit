@@ -5,7 +5,7 @@
     "date": "2026-12-18",
     "type": "data",
     "schemaCompatibility": "compatible",
-    "summary": "Corrects standings and movement in 52 seasons and adds cited name histories for 77 clubs. Both JSON schemas are unchanged."
+    "summary": "Corrects standings and promotion and relegation lists and adds cited name histories for 77 clubs. Both JSON schemas are unchanged."
   },
   {
     "tag": "v1.4.0",
