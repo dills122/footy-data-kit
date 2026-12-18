@@ -15,9 +15,10 @@ update data.
 Budget tens of minutes on one Ubuntu runner per run (90-minute timeout), with
 sequential Wikipedia requests covering 138 seasons and 122 lower-tier source pages.
 The builders retain their one-second page delay. For this run the shared client
-requests the same parsed revisions as the Wikipedia library, including revision IDs,
-using the project's generic repository User-Agent. The direct article fallback
-also observes rate limits. HTTP 429 waits for the greater of Retry-After (seconds
+uses the release builder's direct article HTML route with the project's generic
+repository User-Agent and reads revision IDs from HTML. This pins the rendering
+used for the committed exports. The library API can render deduction notes
+differently and hides rate-limit headers. HTTP 429 waits for the greater of Retry-After (seconds
 or HTTP date) and 1, 2 or 4 seconds, plus up to 999 ms jitter. After three retries
 the run stops fetching. Let a rate limit clear before retrying.
 

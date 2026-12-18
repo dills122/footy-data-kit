@@ -119,19 +119,17 @@ test('records revision ids and uses the repository agent', async () => {
   process.env.WIKI_DRIFT_REVISIONS = log;
   const fetch = jest
     .spyOn(globalThis, 'fetch')
-    .mockResolvedValue(
-      Response.json({ query: { pages: { 1: { revisions: [{ revid: 3, '*': 'html' }] } } } })
-    );
-  await expect(fetchHtmlForSlug('1888')).resolves.toBe('html');
+    .mockResolvedValue(new Response('Special:Redirect/revision/3'));
+  await expect(fetchHtmlForSlug('1888')).resolves.toBe('Special:Redirect/revision/3');
+  expect(fetch.mock.calls[0][0]).toBe('https://en.wikipedia.org/wiki/1888');
   expect(fetch.mock.calls[0][1].headers['User-Agent']).toBe(WIKIPEDIA_DEFAULT_USER_AGENT);
   expect(read(log)).toEqual({ slug: '1888', id: '3' });
 });
-test('falls back to article HTML and propagates article errors', async () => {
+test('reads MediaWiki revision metadata and propagates article errors', async () => {
   process.env.WIKI_DRIFT_REVISIONS = log;
   const failed = () => new Response(null, { status: 404 });
   jest
     .spyOn(globalThis, 'fetch')
-    .mockResolvedValueOnce(failed())
     .mockResolvedValueOnce(new Response('wgRevisionId":123'))
     .mockImplementation(async () => failed());
   await fetchHtmlForSlug('League');

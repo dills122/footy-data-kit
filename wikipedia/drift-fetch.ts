@@ -1,9 +1,5 @@
 import { appendFileSync, existsSync } from 'node:fs';
-import {
-  buildWikipediaArticleUrl,
-  WIKIPEDIA_DEFAULT_USER_AGENT,
-  WIKIPEDIA_FETCH_DELAY_MS,
-} from './config.js';
+import { WIKIPEDIA_DEFAULT_USER_AGENT, WIKIPEDIA_FETCH_DELAY_MS } from './config.js';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 export function retryDelay(header: string | null, attempt: number) {
@@ -35,31 +31,11 @@ async function request(url: string, log: string) {
   }
 }
 
-export async function fetchDriftHtml(slug: string, log: string): Promise<string> {
-  // Match wikipedia.html's parsed revision query, adding ids for permanent links.
-  const url = new URL('/w/api.php', buildWikipediaArticleUrl(''));
-  url.search = new URLSearchParams({
-    action: 'query',
-    prop: 'revisions',
-    rvprop: 'content|ids',
-    rvlimit: '1',
-    rvparse: '',
-    titles: slug,
-    redirects: '',
-    format: 'json',
-  }).toString();
-  const response = await request(url.href, log);
-  const data = response.ok ? await response.json() : null;
-  const pages = data?.query?.pages;
-  const revision = pages?.[Object.keys(pages)[0]!]?.revisions?.[0];
-  let html = revision?.['*'];
-  let id = revision?.revid;
-  if (!html) {
-    const article = await request(buildWikipediaArticleUrl(encodeURIComponent(slug)), log);
-    if (!article.ok) throw new Error('HTTP ' + article.status);
-    html = await article.text();
-    id = html.match(/(?:wgRevisionId":|Special:Redirect\/revision\/)(\d+)/)?.[1];
-  }
-  if (id) appendFileSync(log, JSON.stringify({ slug, id: String(id) }) + '\n');
+export async function fetchDriftHtml(url: string, slug: string, log: string): Promise<string> {
+  const article = await request(url, log);
+  if (!article.ok) throw new Error('HTTP ' + article.status);
+  const html = await article.text();
+  const id = html.match(/(?:wgRevisionId":|Special:Redirect\/revision\/)(\d+)/)?.[1];
+  if (id) appendFileSync(log, JSON.stringify({ slug, id }) + '\n');
   return html;
 }
