@@ -98,6 +98,7 @@ overview('Saved tier 5 and level 6 competition tables', () => {
             'demoted',
             'reprieved',
             'folded',
+            'resigned',
             'resigned-and-folded',
             'restructure-placement',
           ].includes(outcome)

@@ -1,5 +1,13 @@
 [
   {
+    "tag": "v1.5.0",
+    "title": "Points deductions, relegations and club histories",
+    "date": "2026-12-18",
+    "type": "data",
+    "schemaCompatibility": "compatible",
+    "summary": "Corrects 52 seasons, including Gateshead’s points deduction and three Southern League resignations, and adds cited name histories for 77 clubs. Both JSON schemas are unchanged."
+  },
+  {
     "tag": "v1.4.0",
     "title": "First Division test-match relegations",
     "date": "2026-12-03",

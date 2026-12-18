@@ -337,6 +337,44 @@ function buildOverviewTierMetadata({
   };
 }
 
+// WIKI-SRC-0003: contemporary reports give Wolves 5–0 Everton on 26 January 1889.
+function restoreWolvesEvertonGoal(rows) {
+  const wolvesRows = rows.filter((row) => row.team === 'Wolverhampton Wanderers');
+  const evertonRows = rows.filter((row) => row.team === 'Everton');
+  if (wolvesRows.length !== 1 || evertonRows.length !== 1) {
+    throw new Error('WIKI-SRC-0003: expected one Wolves and one Everton row in 1888 tier 1');
+  }
+  const [wolves] = wolvesRows;
+  const [everton] = evertonRows;
+  const goals = (goalsFor, goalsAgainst) => ({
+    goalsFor,
+    goalsAgainst,
+    goalDifference: goalsFor - goalsAgainst,
+    goalAverage: Number((goalsFor / goalsAgainst).toFixed(3)),
+  });
+  // The source prints goal average but can omit goal difference.
+  const matches = (row, expected) =>
+    row.goalsFor === expected.goalsFor &&
+    row.goalsAgainst === expected.goalsAgainst &&
+    (row.goalDifference == null || row.goalDifference === expected.goalDifference) &&
+    row.goalAverage === expected.goalAverage;
+
+  const originalWolves = goals(51, 37);
+  const originalEverton = goals(35, 47);
+  if (matches(wolves, originalWolves) && matches(everton, originalEverton)) return rows;
+  if (!matches(wolves, goals(50, 37)) || !matches(everton, goals(35, 46))) {
+    throw new Error(
+      'WIKI-SRC-0003: unexpected 1888 tier 1 goal totals or ratios for Wolves and Everton'
+    );
+  }
+
+  return rows.map((row) => {
+    if (row === wolves) return { ...row, ...originalWolves };
+    if (row === everton) return { ...row, ...originalEverton };
+    return row;
+  });
+}
+
 function buildOverviewTableTier({
   table,
   safeSeason,
@@ -346,8 +384,9 @@ function buildOverviewTableTier({
   tableCount,
   leagueLevel,
 }) {
-  const rows =
-    tierKey === 'tier2' ? withTopFlightPromotionFlags(table.rows, safeSeason) : table.rows;
+  let rows = table.rows;
+  if (tierKey === 'tier2') rows = withTopFlightPromotionFlags(rows, safeSeason);
+  if (safeSeason === 1888 && tierKey === 'tier1') rows = restoreWolvesEvertonGoal(rows);
   return buildTierData(safeSeason, rows, {
     relegated: tierKey === 'tier1' ? collectTopFlightRelegations(table) : undefined,
     metadata: {
