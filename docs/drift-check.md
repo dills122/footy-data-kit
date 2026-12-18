@@ -30,9 +30,19 @@ The job summary previews five groups and five source links. A missing file or
 fetch failure calls for investigating the rebuild before accepting any changes.
 A failed setup, invalid JSON or timeout can prevent report creation.
 
+### Report states
+
+- `clean` means all outputs match and no correction fired. This includes Wikipedia restoring the expected figures.
+- `known_disputed` means all outputs match after WIKI-SRC-0003 restored Wolves goals for from 50 to 51 and Everton goals against from 46 to 47. Exit 0. Deduplicate repeats by `guard.fingerprint` (`WIKI-SRC-0003:1888:50-46:51-47`), independent of revision changes.
+- `drift` takes precedence for any output difference, missing output or rejected guard input. Even when regeneration aborts before writing exports, unexpected totals, ratios or duplicate/missing teams fail the check. A rejected guard includes 1888 in `seasons`, has null `restored` and fingerprints the rejected rows with SHA-256.
+
+The nullable `guard` records the issue ID, article slug, revision ID when available, fingerprint and `raw` and `restored` goal fields. Raw values are parsed numbers before correction. The builder does not expose pre-normalization cell hashes or the revision of a transcluded table. The revision belongs to the fetched season page. Use a fresh log path for each rebuild because the guard saves a companion `.guard` file.
+
+### JSON contract
+
 The [draft-07 report schema](../scripts/wiki-drift.schema.json) defines version 1.
 
-- `version` is the integer 1. `drift` is true when at least one group differs.
+- `version` is the integer 1. `drift` is true exactly for status `drift`.
   `missing` lists unavailable rebuilt files. The comparator exits 2 for missing files,
   otherwise 1 for drift and 0 for a complete match.
 - `seasons` lists unique changed start years as sorted strings. `groups` follows
@@ -44,7 +54,7 @@ The [draft-07 report schema](../scripts/wiki-drift.schema.json) defines version 
   committed `before` and rebuilt `after`. An absent side means addition or deletion.
   Null is a value. Added, removed or replaced containers count once and use
   `[object]` or `[array]` markers. Array order matters. Whitespace and object key order do not.
-- `revisions` maps fetched article slugs starting with a changed year to permanent
+- `revisions` maps fetched article slugs for a changed year or a guard event to permanent
   links when available. These identify pages read during the rebuild. Follow their
   history and check transcluded tables to locate the responsible edit.
 - Season exports ignore only top-level metadata fields `generatedAt`, `gitSha`

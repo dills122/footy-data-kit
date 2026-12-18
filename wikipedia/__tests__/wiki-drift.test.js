@@ -3,6 +3,7 @@ import Ajv from 'ajv';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { buildSeasonOverviewSeasonRecord } from '../builders/parse-ext-season-overview-pages.js';
 import { run } from '../../scripts/wiki-drift.ts';
 import { retryDelay } from '../drift-fetch.ts';
 import { fetchHtmlForSlug } from '../utils.js';
@@ -156,3 +157,69 @@ test('backs off three times before giving up on repeated 429s', async () => {
   await expect(fetchHtmlForSlug('League')).rejects.toThrow('retry limit');
   expect(fetch).toHaveBeenCalledTimes(4);
 }, 15000);
+
+function build1888(gf, ga) {
+  process.env.WIKI_DRIFT_REVISIONS = log;
+  return buildSeasonOverviewSeasonRecord({
+    seasonKey: '1888',
+    seasonYear: 1888,
+    seasonSlug: '1888_league',
+    tables: [
+      {
+        title: 'The Football League',
+        id: 'The_Football_League',
+        tableIndex: 0,
+        rows: [
+          {
+            team: 'Wolverhampton Wanderers',
+            goalsFor: gf,
+            goalsAgainst: 37,
+            goalAverage: Number((gf / 37).toFixed(3)),
+          },
+          {
+            team: 'Everton',
+            goalsFor: 35,
+            goalsAgainst: ga,
+            goalAverage: Number((35 / ga).toFixed(3)),
+          },
+        ],
+      },
+    ],
+  });
+}
+test('upstream restoration is clean', () => {
+  build1888(51, 47);
+  expect(check(0)).toMatchObject({ status: 'clean', guard: null, drift: false });
+});
+test('known dispute deduplicates across revisions but cannot mask output drift', () => {
+  writeFileSync(log, '{"slug":"1888_league","id":"42"}');
+  build1888(50, 46);
+  const result = check(0);
+  expect(result).toMatchObject({
+    status: 'known_disputed',
+    drift: false,
+    seasons: [],
+    guard: {
+      id: 'WIKI-SRC-0003',
+      revisionId: '42',
+      raw: [{ goalsFor: 50 }, { goalsAgainst: 46 }],
+      restored: [{ goalsFor: 51 }, { goalsAgainst: 47 }],
+    },
+  });
+  expect(result.revisions['1888_league']).toContain('oldid=42');
+  writeFileSync(log, '{"slug":"1888_league","id":"43"}');
+  expect(check(0).guard.fingerprint).toBe(result.guard.fingerprint);
+  write(files[0], { seasons: {} });
+  expect(check(1).status).toBe('drift');
+});
+test('unknown pair fails even if no output differs', () => {
+  expect(() => build1888(49, 46)).toThrow(/WIKI-SRC-0003/);
+  expect(check(1)).toMatchObject({
+    status: 'drift',
+    drift: true,
+    seasons: ['1888'],
+    guard: { raw: [{ goalsFor: 49 }, { goalsAgainst: 46 }], restored: null },
+  });
+  rmSync(join(output, files[0]));
+  expect(check(2).status).toBe('drift');
+});

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -86,18 +87,38 @@ export function compare(root: string, output: string, log?: string) {
     }
     check(null, '', baseline, rebuilt);
   }
+  const event =
+    log && existsSync(log + '.guard') ? JSON.parse(readFileSync(log + '.guard', 'utf8')) : null;
+  const rejected = event?.restored === null;
+  if (rejected) years.add('1888');
   const seasons = [...years].sort();
+  let revisionId: string | null = null;
   const revisions = new Map<string, string>();
   if (log && existsSync(log)) {
     for (const line of readFileSync(log, 'utf8').split('\n').filter(Boolean)) {
       const { slug, id } = JSON.parse(line);
-      if (years.has(slug.slice(0, 4)) && /^\d+$/.test(id))
+      if (!/^\d+$/.test(id)) continue;
+      if (slug === event?.slug) revisionId = String(id);
+      if (years.has(slug.slice(0, 4)) || slug === event?.slug)
         revisions.set(slug, 'https://en.wikipedia.org/w/index.php?oldid=' + id);
     }
   }
+  const guard = event && {
+    ...event,
+    revisionId,
+    fingerprint:
+      event.id +
+      ':' +
+      (rejected
+        ? createHash('sha256').update(JSON.stringify(event.raw)).digest('hex')
+        : '1888:50-46:51-47'),
+  };
+  const drift = groups.length > 0 || rejected || missing.length > 0;
   return {
     version: 1,
-    drift: groups.length > 0,
+    status: drift ? 'drift' : guard ? 'known_disputed' : 'clean',
+    guard,
+    drift,
     missing,
     seasons,
     groups,
@@ -116,7 +137,15 @@ export function run(
   writeFileSync(report, JSON.stringify(result, null, 2) + '\n');
   const { seasons, groups, missing, revisions } = result;
   const lines = [
-    '## Wikipedia drift check',
+    '## Wikipedia drift check — ' + result.status,
+    ...(result.guard
+      ? [
+          result.guard.id +
+            (result.guard.restored
+              ? ' — Wolves GF 50 → 51, Everton GA 46 → 47'
+              : ' — unexpected input, correction rejected'),
+        ]
+      : []),
     'Changed seasons (' + seasons.length + '): ' + (seasons.join(', ') || 'none'),
     'Missing outputs: ' + (missing.join(', ') || 'none'),
     'Changed groups: ' + groups.length + ' (see wiki-drift.json for details)',

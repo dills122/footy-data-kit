@@ -3,7 +3,7 @@
   "title": "Wikipedia drift report v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "drift", "missing", "seasons", "groups", "revisions"],
+  "required": ["version", "drift", "missing", "seasons", "groups", "revisions", "status", "guard"],
   "properties": {
     "version": { "const": 1 },
     "drift": { "type": "boolean" },
@@ -44,7 +44,9 @@
         "type": "string",
         "pattern": "^https://en[.]wikipedia[.]org/w/index[.]php[?]oldid=[0-9]+$"
       }
-    }
+    },
+    "status": { "enum": ["clean", "known_disputed", "drift"] },
+    "guard": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/guard" }] }
   },
   "definitions": {
     "file": {
@@ -64,6 +66,56 @@
         { "type": "boolean" },
         { "type": "null" }
       ]
+    },
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slug", "revisionId", "fingerprint", "raw", "restored"],
+      "properties": {
+        "id": { "const": "WIKI-SRC-0003" },
+        "slug": { "type": "string" },
+        "revisionId": {
+          "anyOf": [{ "type": "string", "pattern": "^[0-9]+$" }, { "type": "null" }]
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^WIKI-SRC-0003:(1888:50-46:51-47|[a-f0-9]{64})$"
+        },
+        "raw": { "$ref": "#/definitions/rows" },
+        "restored": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/rows" }] }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["team"],
+        "properties": {
+          "team": { "type": "string" },
+          "goalsFor": { "$ref": "#/definitions/value" },
+          "goalsAgainst": { "$ref": "#/definitions/value" },
+          "goalDifference": { "$ref": "#/definitions/value" },
+          "goalAverage": { "$ref": "#/definitions/value" }
+        }
+      }
     }
-  }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": { "const": "clean" },
+        "drift": { "const": false },
+        "guard": { "type": "null" }
+      }
+    },
+    {
+      "properties": {
+        "status": { "const": "known_disputed" },
+        "drift": { "const": false },
+        "guard": { "type": "object", "properties": { "restored": { "type": "array" } } }
+      }
+    },
+    { "properties": { "status": { "const": "drift" }, "drift": { "const": true } } }
+  ]
 }
