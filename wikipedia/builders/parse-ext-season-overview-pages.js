@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import * as path from 'node:path';
 import { namesReprievedClub } from '../utils.js';
@@ -375,6 +376,39 @@ function restoreWolvesEvertonGoal(rows) {
   });
 }
 
+// Record the guard decision before a rejected input can abort generation.
+function guardedGoals(rows, slug) {
+  const log = process.env.WIKI_DRIFT_REVISIONS;
+  if (!log) return restoreWolvesEvertonGoal(rows);
+  const values = (table) =>
+    table
+      .filter(({ team }) => team === 'Wolverhampton Wanderers' || team === 'Everton')
+      .map(({ team, goalsFor, goalsAgainst, goalDifference, goalAverage }) => ({
+        team,
+        goalsFor,
+        goalsAgainst,
+        goalDifference,
+        goalAverage,
+      }));
+  let restored;
+  try {
+    restored = restoreWolvesEvertonGoal(rows);
+    return restored;
+  } finally {
+    if (restored !== rows) {
+      writeFileSync(
+        log + '.guard',
+        JSON.stringify({
+          id: 'WIKI-SRC-0003',
+          slug,
+          raw: values(rows),
+          restored: restored ? values(restored) : null,
+        })
+      );
+    }
+  }
+}
+
 function buildOverviewTableTier({
   table,
   safeSeason,
@@ -386,7 +420,7 @@ function buildOverviewTableTier({
 }) {
   let rows = table.rows;
   if (tierKey === 'tier2') rows = withTopFlightPromotionFlags(rows, safeSeason);
-  if (safeSeason === 1888 && tierKey === 'tier1') rows = restoreWolvesEvertonGoal(rows);
+  if (safeSeason === 1888 && tierKey === 'tier1') rows = guardedGoals(rows, seasonSlug);
   return buildTierData(safeSeason, rows, {
     relegated: tierKey === 'tier1' ? collectTopFlightRelegations(table) : undefined,
     metadata: {
